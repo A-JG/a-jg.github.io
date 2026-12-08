@@ -226,7 +226,6 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--f-display);
@@ -234,15 +233,6 @@ body {
   font-size: 1.05rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
-}
-
-.brand-mark {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 14px var(--accent);
-  transition: background-color 400ms var(--ease), box-shadow 400ms var(--ease);
 }
 
 .nav-links {
@@ -813,10 +803,7 @@ footer {
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top" data-jump="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>Alexander Grigorovich</span>
-    </a>
+    <a class="brand" href="#top" data-jump="#top">Alexander Grigorovich</a>
 
     <nav class="nav-links" aria-label="Primary">
       <a href="#technologies" data-jump="#technologies">Technologies</a>
