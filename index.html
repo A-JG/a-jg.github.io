@@ -37,11 +37,11 @@
   --accent: #4BE0B4;
   --accent-2: #96F2D6;
   --accent-soft: rgba(75, 224, 180, 0.14);
-  --accent-glow: rgba(75, 224, 180, 0.12);
-  --glow-2: rgba(150, 242, 214, 0.065);
-  --spot-lift: rgba(226, 252, 244, 0.145);
-  --spot-core: rgba(75, 224, 180, 0.26);
-  --spot-halo: rgba(75, 224, 180, 0.085);
+  --accent-glow: rgba(75, 224, 180, 0.11);
+  --glow-2: rgba(150, 242, 214, 0.06);
+  --spot-lift: rgba(218, 255, 243, 0.22);
+  --spot-core: rgba(75, 224, 180, 0.34);
+  --spot-halo: rgba(45, 184, 143, 0.13);
 
   --f-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -83,7 +83,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   font-family: var(--f-sans);
   font-size: 1.05rem;
@@ -92,11 +92,11 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle ambient tone and directional searchlight pool behind text */
+/* Subtle ambient tone and directional searchlight pool behind text and cards */
 .ambient {
   position: fixed;
   inset: -12vh -8vw;
-  z-index: -2;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(48vw 42vh at 18% calc(16% + var(--scroll-p) * 18%), var(--accent-glow), transparent 70%),
@@ -108,11 +108,12 @@ body {
 .searchlight {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(235px circle at var(--spot-x) var(--spot-y), var(--spot-lift), transparent 72%),
-    radial-gradient(480px circle at var(--spot-x) var(--spot-y), var(--spot-core), var(--spot-halo) 42%, transparent 74%);
+    radial-gradient(190px circle at var(--spot-x) var(--spot-y), var(--spot-lift), transparent 72%),
+    radial-gradient(440px circle at var(--spot-x) var(--spot-y), var(--spot-core), var(--spot-halo) 46%, transparent 74%),
+    radial-gradient(720px circle at var(--spot-x) var(--spot-y), rgba(75, 224, 180, 0.08), transparent 72%);
   will-change: background;
 }
 
@@ -202,6 +203,8 @@ button:focus-visible {
 }
 
 main {
+  position: relative;
+  z-index: 2;
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 var(--gutter);
@@ -373,7 +376,8 @@ main {
   gap: 24px;
   padding: 26px 28px;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  background-color: color-mix(in srgb, var(--surface) 76%, transparent);
+  background-image: radial-gradient(460px circle at var(--card-spot-x, 50%) var(--card-spot-y, 50%), rgba(75, 224, 180, calc(0.18 * var(--card-spot-a, 0))), transparent 68%);
   border: 1px solid var(--border);
   transition:
     opacity 440ms var(--ease),
@@ -384,7 +388,7 @@ main {
 
 .product-card:hover {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+  background-color: color-mix(in srgb, var(--surface-2) 82%, transparent);
 }
 
 .product-info {
@@ -597,7 +601,8 @@ main {
 .tech-card {
   padding: 20px 22px;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  background-color: color-mix(in srgb, var(--surface) 76%, transparent);
+  background-image: radial-gradient(360px circle at var(--card-spot-x, 50%) var(--card-spot-y, 50%), rgba(75, 224, 180, calc(0.2 * var(--card-spot-a, 0))), transparent 68%);
   border: 1px solid var(--border);
   transition:
     opacity 440ms var(--ease),
@@ -609,7 +614,7 @@ main {
 .tech-card:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+  background-color: color-mix(in srgb, var(--surface-2) 82%, transparent);
 }
 
 .tech-name {
@@ -640,7 +645,8 @@ main {
   gap: 6px;
   padding: 22px 24px;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  background-color: color-mix(in srgb, var(--surface) 76%, transparent);
+  background-image: radial-gradient(360px circle at var(--card-spot-x, 50%) var(--card-spot-y, 50%), rgba(75, 224, 180, calc(0.2 * var(--card-spot-a, 0))), transparent 68%);
   border: 1px solid var(--border);
   text-decoration: none;
   color: var(--ink);
@@ -657,7 +663,7 @@ main {
 .connect-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
-  background: var(--surface-2);
+  background-color: color-mix(in srgb, var(--surface-2) 84%, transparent);
 }
 
 .connect-label {
@@ -675,6 +681,8 @@ main {
 }
 
 footer {
+  position: relative;
+  z-index: 2;
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 24px var(--gutter) 54px;
@@ -1589,16 +1597,21 @@ dialog.lightbox::backdrop {
   }
 
   /*
-   * Directional Searchlight Spotlight & Optical Cast Text Shadows
-   * Illuminates the dark Mint canvas behind text and casts realistic multi-layer directional
-   * shadows away from the light beam on visible headings, titles, and theses.
+   * Directional Searchlight Spotlight, Card Rim Lighting & Optical Cast Shadows
+   * Illuminates the dark Mint canvas and nearby card surfaces behind text, highlights
+   * cursor-facing edges, and casts realistic multi-layer directional shadows away from
+   * the pointer on visible headings, titles, and cards.
    */
   const litTargets = Array.from(
     document.querySelectorAll(".intro-band h1, .section-title, .product-head h3, .thesis, .tech-name, .connect-val")
   );
-  const SPOT_RADIUS = 540;
-  let spotTargetX = Math.round(window.innerWidth * 0.3);
-  let spotTargetY = 200;
+  const litCards = Array.from(
+    document.querySelectorAll(".product-card, .tech-card, .connect-card, .ops-note")
+  );
+  const SPOT_RADIUS = 680;
+  const CARD_RADIUS = 760;
+  let spotTargetX = Math.round(window.innerWidth * 0.34);
+  let spotTargetY = 220;
   let spotX = spotTargetX;
   let spotY = spotTargetY;
   let spotRaf = 0;
@@ -1623,7 +1636,7 @@ dialog.lightbox::backdrop {
     const vh = window.innerHeight;
     for (const el of litTargets) {
       const rect = el.getBoundingClientRect();
-      if (rect.bottom < -120 || rect.top > vh + 120) {
+      if (rect.bottom < -160 || rect.top > vh + 160) {
         if (el.dataset.lit === "1") {
           el.style.textShadow = "";
           el.dataset.lit = "";
@@ -1647,19 +1660,64 @@ dialog.lightbox::backdrop {
 
       const t = 1 - dist / SPOT_RADIUS;
       const strength = t * (2 - t);
-      const nx = dx / (dist + 42);
-      const ny = dy / (dist + 42);
-      const castLen = Math.min(22, 5 + (dist / SPOT_RADIUS) * 18);
+      const nx = dx / (dist + 36);
+      const ny = dy / (dist + 36);
+      const castLen = Math.min(28, 7 + (dist / SPOT_RADIUS) * 22);
       const sx = nx * castLen;
       const sy = ny * castLen;
-      const blur = 7 + (dist / SPOT_RADIUS) * 10;
+      const blur = 6 + (dist / SPOT_RADIUS) * 12;
 
       el.style.textShadow =
-        (sx * 0.38).toFixed(1) + "px " + (sy * 0.38).toFixed(1) + "px 2px rgba(0, 0, 0, " + (0.94 * strength).toFixed(2) + "), " +
-        sx.toFixed(1) + "px " + sy.toFixed(1) + "px " + blur.toFixed(1) + "px rgba(0, 0, 0, " + (0.78 * strength).toFixed(2) + "), " +
-        (sx * 1.48).toFixed(1) + "px " + (sy * 1.48).toFixed(1) + "px 20px rgba(0, 0, 0, " + (0.48 * strength).toFixed(2) + "), " +
-        (-nx * 0.9).toFixed(1) + "px " + (-ny * 0.9).toFixed(1) + "px 0px color-mix(in srgb, var(--accent-2) " + Math.round(28 * strength) + "%, transparent)";
+        (sx * 0.36).toFixed(1) + "px " + (sy * 0.36).toFixed(1) + "px 2px rgba(0, 0, 0, " + (0.98 * strength).toFixed(2) + "), " +
+        sx.toFixed(1) + "px " + sy.toFixed(1) + "px " + blur.toFixed(1) + "px rgba(0, 0, 0, " + (0.86 * strength).toFixed(2) + "), " +
+        (sx * 1.55).toFixed(1) + "px " + (sy * 1.55).toFixed(1) + "px 22px rgba(0, 0, 0, " + (0.58 * strength).toFixed(2) + "), " +
+        (-nx * 1.1).toFixed(1) + "px " + (-ny * 1.1).toFixed(1) + "px 1px color-mix(in srgb, var(--accent-2) " + Math.round(38 * strength) + "%, transparent)";
       el.dataset.lit = "1";
+    }
+
+    for (const card of litCards) {
+      const rect = card.getBoundingClientRect();
+      if (rect.bottom < -220 || rect.top > vh + 220) {
+        if (card.dataset.lit === "1") {
+          card.style.boxShadow = "";
+          card.style.setProperty("--card-spot-a", "0");
+          card.dataset.lit = "";
+        }
+        continue;
+      }
+
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const dx = cx - lx;
+      const dy = cy - ly;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist >= CARD_RADIUS) {
+        if (card.dataset.lit === "1") {
+          card.style.boxShadow = "";
+          card.style.setProperty("--card-spot-a", "0");
+          card.dataset.lit = "";
+        }
+        continue;
+      }
+
+      const t = 1 - dist / CARD_RADIUS;
+      const strength = t * (2 - t);
+      const nx = dx / (dist + 64);
+      const ny = dy / (dist + 64);
+      const castLen = Math.min(34, 10 + (dist / CARD_RADIUS) * 26);
+      const sx = nx * castLen;
+      const sy = ny * castLen;
+
+      card.style.setProperty("--card-spot-x", (lx - rect.left).toFixed(1) + "px");
+      card.style.setProperty("--card-spot-y", (ly - rect.top).toFixed(1) + "px");
+      card.style.setProperty("--card-spot-a", strength.toFixed(3));
+      card.style.boxShadow =
+        "inset " + (-nx * 1.6).toFixed(1) + "px " + (-ny * 1.6).toFixed(1) + "px 0px rgba(150, 242, 214, " + (0.34 * strength).toFixed(2) + "), " +
+        "inset " + (-nx * 9).toFixed(1) + "px " + (-ny * 9).toFixed(1) + "px 22px rgba(75, 224, 180, " + (0.14 * strength).toFixed(2) + "), " +
+        (sx * 0.52).toFixed(1) + "px " + (sy * 0.52).toFixed(1) + "px 16px rgba(0, 0, 0, " + (0.72 * strength).toFixed(2) + "), " +
+        sx.toFixed(1) + "px " + sy.toFixed(1) + "px 36px rgba(0, 0, 0, " + (0.58 * strength).toFixed(2) + ")";
+      card.dataset.lit = "1";
     }
   }
 
@@ -1670,8 +1728,8 @@ dialog.lightbox::backdrop {
     const moving = Math.hypot(dx, dy) > 0.45;
 
     if (moving) {
-      spotX += dx * 0.2;
-      spotY += dy * 0.2;
+      spotX += dx * 0.22;
+      spotY += dy * 0.22;
       paintSearchlight(spotX, spotY);
       spotDirty = false;
       scheduleSpotFrame();
@@ -1696,25 +1754,27 @@ dialog.lightbox::backdrop {
   function refreshSearchlight() {
     spotDirty = true;
     if (reducedMotion.matches) {
-      paintSearchlight(spotTargetX, spotTargetY);
+      spotX = spotTargetX;
+      spotY = spotTargetY;
+      paintSearchlight(spotX, spotY);
       spotDirty = false;
       return;
     }
     scheduleSpotFrame();
   }
 
-  window.addEventListener("pointermove", (e) => {
-    if (reducedMotion.matches || e.pointerType === "touch") return;
+  function onPointer(e) {
+    if (e.pointerType === "touch") return;
+    if (e.clientX === spotTargetX && e.clientY === spotTargetY) return;
     spotTargetX = e.clientX;
     spotTargetY = e.clientY;
     refreshSearchlight();
-  }, { passive: true });
+  }
+
+  window.addEventListener("pointermove", onPointer, { passive: true });
+  window.addEventListener("mousemove", onPointer, { passive: true });
 
   window.addEventListener("resize", () => {
-    if (reducedMotion.matches) {
-      spotTargetX = Math.round(window.innerWidth * 0.3);
-      spotTargetY = 200;
-    }
     refreshSearchlight();
   }, { passive: true });
 
