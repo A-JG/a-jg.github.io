@@ -4,10 +4,10 @@ Single-file, zero-build dark-mode portfolio for GitHub Pages (`https://a-jg.gith
 
 ## Highlights
 
-- **Single dark mode defaulting to Mint Green (5 playable palettes):** Mint (default), Ember, Cobalt, Plum, and Sandstone (clickable header swatches or keys `1` to `5`, persisted in `localStorage` under `ag-palette-v2`).
-- **Directional searchlight & optical cast shadows:** A smooth pointer-tracked radial light beam illuminates the dark canvas behind the typography and casts realistic directional umbra/penumbra text shadows away from the light source (with static hero fallback on touch and `prefers-reduced-motion`).
-- **Floating momentum wheel-scroll:** Active scroll-wheel input smoothly ramps acceleration and decelerates with viscous inertia once input stops, while preserving native scrollbar, touch, keyboard, and `prefers-reduced-motion` accessibility.
-- **Concise builder structure:** Headline of technologies built, product theses (Actual Factual, First Mate, Mokosh, SHMEDLY), and direct X, LinkedIn, GitHub, and Email links.
+- **Single dark mode with Mint Green accents:** Clean, understated typography with zero light/dark toggle, zero palette selector clutter, and zero decorative helper tooltips.
+- **Products first, then technologies and methods:** Opens with Actual Factual, First Mate, Mokosh, and SHMEDLY (each with interactive state and feature-interaction architecture diagrams plus sanitized synthetic screenshots), followed by the technologies and methods used across them.
+- **Directional searchlight & optical cast shadows:** Pointer-tracked radial light pool illuminating the dark canvas behind text and casting directional umbra/penumbra text shadows away from the light source (with static fallback on touch and `prefers-reduced-motion`).
+- **Floating momentum wheel-scroll:** Smoothly accelerates on active scroll-wheel input and decelerates with viscous inertia once input stops, preserving native scrollbar, touch, keyboard, and reduced-motion accessibility.
 
 ## Local preview
 

@@ -1,30 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="mint">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alexander Grigorovich | Applied AI &amp; Forward Deployed Engineer</title>
-<meta name="description" content="Self-directed builder turning messy operational bottlenecks into formally verified AI systems, multi-tenant Postgres security, voice agents, and offline-first field software.">
-<meta property="og:title" content="Alexander Grigorovich | Applied AI &amp; Forward Deployed Engineer" />
-<meta property="og:description" content="Self-directed builder turning messy operational bottlenecks into formally verified AI systems, multi-tenant Postgres security, voice agents, and offline-first field software." />
+<title>Alexander Grigorovich</title>
+<meta name="description" content="Software, formal verification, and applied AI. Products, architecture diagrams, and methods by Alexander Grigorovich.">
+<meta property="og:title" content="Alexander Grigorovich" />
+<meta property="og:description" content="Software, formal verification, and applied AI. Products, architecture diagrams, and methods by Alexander Grigorovich." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://a-jg.github.io/" />
 <meta property="og:image" content="https://a-jg.github.io/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://a-jg.github.io/assets/og-image.png" />
 <meta name="color-scheme" content="dark">
-<script>
-  /* Apply saved dark palette before first paint (v2 defaults cleanly to Mint). */
-  (function () {
-    var valid = { mint: 1, ember: 1, cobalt: 1, plum: 1, sandstone: 1 };
-    try {
-      var saved = localStorage.getItem("ag-palette-v2");
-      if (saved && valid[saved]) {
-        document.documentElement.setAttribute("data-palette", saved);
-      }
-    } catch (e) {}
-  })();
-</script>
 <script type="module" src="https://ui-sdk.dev/web.js"></script>
 <link rel="stylesheet" href="https://ui-sdk.dev/web.css" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -34,13 +22,13 @@
 <style>
 @layer ui-sdk;
 
-/* Single dark mode defaulting to Mint Green with 5 playable high-contrast palettes */
 :root {
   color-scheme: dark;
 
   --bg: #0A110F;
   --surface: #111B18;
   --surface-2: #172621;
+  --surface-3: #0D1613;
   --ink: #EEF5F2;
   --ink-2: #B0C5BC;
   --ink-3: #839B91;
@@ -49,8 +37,8 @@
   --accent: #4BE0B4;
   --accent-2: #96F2D6;
   --accent-soft: rgba(75, 224, 180, 0.14);
-  --accent-glow: rgba(75, 224, 180, 0.13);
-  --glow-2: rgba(150, 242, 214, 0.07);
+  --accent-glow: rgba(75, 224, 180, 0.12);
+  --glow-2: rgba(150, 242, 214, 0.065);
   --spot-lift: rgba(226, 252, 244, 0.145);
   --spot-core: rgba(75, 224, 180, 0.26);
   --spot-halo: rgba(75, 224, 180, 0.085);
@@ -59,18 +47,17 @@
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --max-w: 1080px;
+  --max-w: 1120px;
   --gutter: clamp(20px, 4.5vw, 48px);
-  --nav-h: 64px;
+  --nav-h: 60px;
   --radius: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --scroll-v: 0;
   --scroll-p: 0;
   --spot-x: 32vw;
-  --spot-y: 230px;
+  --spot-y: 210px;
 
-  /* Map ui-sdk tokens cleanly to active dark palette */
   --ui-background: var(--bg);
   --ui-foreground: var(--ink);
   --ui-muted: var(--surface);
@@ -86,82 +73,6 @@
   --ui-font-mono: var(--f-mono);
 }
 
-:root[data-palette="ember"] {
-  --bg: #0D0E10;
-  --surface: #15171B;
-  --surface-2: #1C1F25;
-  --ink: #F2EFE9;
-  --ink-2: #B9B5AC;
-  --ink-3: #8E8A82;
-  --border: rgba(242, 239, 233, 0.11);
-  --border-strong: rgba(242, 239, 233, 0.24);
-  --accent: #E8704A;
-  --accent-2: #F0AC6B;
-  --accent-soft: rgba(232, 112, 74, 0.14);
-  --accent-glow: rgba(232, 112, 74, 0.13);
-  --glow-2: rgba(240, 172, 107, 0.07);
-  --spot-lift: rgba(255, 240, 228, 0.1);
-  --spot-core: rgba(232, 112, 74, 0.21);
-  --spot-halo: rgba(232, 112, 74, 0.07);
-}
-
-:root[data-palette="cobalt"] {
-  --bg: #0A0D16;
-  --surface: #111624;
-  --surface-2: #182034;
-  --ink: #EDF1FA;
-  --ink-2: #AEB8D0;
-  --ink-3: #828FA9;
-  --border: rgba(237, 241, 250, 0.11);
-  --border-strong: rgba(237, 241, 250, 0.25);
-  --accent: #6E9DFF;
-  --accent-2: #A6C2FF;
-  --accent-soft: rgba(110, 157, 255, 0.15);
-  --accent-glow: rgba(110, 157, 255, 0.13);
-  --glow-2: rgba(166, 194, 255, 0.07);
-  --spot-lift: rgba(230, 240, 255, 0.1);
-  --spot-core: rgba(110, 157, 255, 0.22);
-  --spot-halo: rgba(110, 157, 255, 0.07);
-}
-
-:root[data-palette="plum"] {
-  --bg: #100C14;
-  --surface: #191320;
-  --surface-2: #231B2D;
-  --ink: #F4EEF8;
-  --ink-2: #C2B5CD;
-  --ink-3: #9587A3;
-  --border: rgba(244, 238, 248, 0.11);
-  --border-strong: rgba(244, 238, 248, 0.24);
-  --accent: #CE84F4;
-  --accent-2: #F0AAD6;
-  --accent-soft: rgba(206, 132, 244, 0.15);
-  --accent-glow: rgba(206, 132, 244, 0.13);
-  --glow-2: rgba(240, 170, 214, 0.07);
-  --spot-lift: rgba(248, 236, 255, 0.1);
-  --spot-core: rgba(206, 132, 244, 0.21);
-  --spot-halo: rgba(206, 132, 244, 0.07);
-}
-
-:root[data-palette="sandstone"] {
-  --bg: #110F0C;
-  --surface: #1A1712;
-  --surface-2: #242019;
-  --ink: #F5F0E6;
-  --ink-2: #C5BCA9;
-  --ink-3: #988F7D;
-  --border: rgba(245, 240, 230, 0.11);
-  --border-strong: rgba(245, 240, 230, 0.24);
-  --accent: #E2AE55;
-  --accent-2: #D48C63;
-  --accent-soft: rgba(226, 174, 85, 0.15);
-  --accent-glow: rgba(226, 174, 85, 0.13);
-  --glow-2: rgba(212, 140, 99, 0.07);
-  --spot-lift: rgba(255, 246, 226, 0.1);
-  --spot-core: rgba(226, 174, 85, 0.21);
-  --spot-halo: rgba(226, 174, 85, 0.07);
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -175,14 +86,13 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--f-sans);
-  font-size: 1.0625rem;
-  line-height: 1.58;
+  font-size: 1.05rem;
+  line-height: 1.56;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  transition: background-color 480ms var(--ease), color 360ms var(--ease);
 }
 
-/* Subtle ambient glow + interactive searchlight pool behind text */
+/* Subtle ambient tone and directional searchlight pool behind text */
 .ambient {
   position: fixed;
   inset: -12vh -8vw;
@@ -192,7 +102,6 @@ body {
     radial-gradient(48vw 42vh at 18% calc(16% + var(--scroll-p) * 18%), var(--accent-glow), transparent 70%),
     radial-gradient(44vw 38vh at 84% calc(72% - var(--scroll-p) * 20%), var(--glow-2), transparent 72%);
   transform: translate3d(0, calc(var(--scroll-v) * -14px), 0);
-  transition: background 600ms var(--ease);
   will-change: transform;
 }
 
@@ -202,16 +111,9 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(230px circle at var(--spot-x) var(--spot-y), var(--spot-lift), transparent 72%),
-    radial-gradient(470px circle at var(--spot-x) var(--spot-y), var(--spot-core), var(--spot-halo) 42%, transparent 74%);
+    radial-gradient(235px circle at var(--spot-x) var(--spot-y), var(--spot-lift), transparent 72%),
+    radial-gradient(480px circle at var(--spot-x) var(--spot-y), var(--spot-core), var(--spot-halo) 42%, transparent 74%);
   will-change: background;
-}
-
-/* Cards stay slightly translucent so the searchlight pool illuminates behind them */
-.tech-card,
-.product-card,
-.connect-card {
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
 }
 
 /* Scroll progress hairline */
@@ -222,9 +124,9 @@ body {
   right: 0;
   height: 2px;
   z-index: 60;
-  background: transparent;
   pointer-events: none;
 }
+
 .progress-bar {
   height: 100%;
   width: 100%;
@@ -234,17 +136,16 @@ body {
   will-change: transform;
 }
 
-/* Minimal sticky header */
+/* Clean sticky top bar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--nav-h);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   border-bottom: 1px solid var(--border);
-  transition: background-color 480ms var(--ease), border-color 400ms var(--ease);
 }
 
 .topbar-inner {
@@ -259,8 +160,6 @@ body {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--f-display);
@@ -296,76 +195,22 @@ body {
   color: var(--accent);
 }
 
-/* Playable palette switcher */
-.palette-dock {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 12px 6px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
-}
-
-.palette-label {
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  min-width: 72px;
-  text-align: right;
-  user-select: none;
-}
-
-.swatches {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.swatch {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.24);
-  background: var(--sw);
-  padding: 0;
-  cursor: pointer;
-  position: relative;
-  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
-}
-
-.swatch:hover {
-  transform: scale(1.18);
-  border-color: rgba(255, 255, 255, 0.7);
-}
-
-.swatch[aria-pressed="true"] {
-  transform: scale(1.15);
-  border-color: var(--ink);
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--sw);
-}
-
-.swatch:focus-visible,
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Main float wrapper */
 main {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-/* Section transitions and floating inertia */
+/* Section rhythm and floating momentum */
 .band {
   position: relative;
-  padding: clamp(68px, 11vh, 116px) 0;
+  padding: clamp(52px, 8.5vh, 96px) 0;
   transform: translate3d(0, calc(var(--scroll-v) * -9px), 0);
   will-change: transform;
 }
@@ -384,7 +229,7 @@ main {
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0;
   transform: scaleX(0.25);
-  transition: transform 850ms var(--ease), opacity 700ms var(--ease);
+  transition: transform 820ms var(--ease), opacity 660ms var(--ease);
   pointer-events: none;
 }
 
@@ -394,11 +239,9 @@ main {
 }
 
 .reveal {
-  opacity: 0.12;
-  transform: translate3d(0, 20px, 0) scale(0.99);
-  transition:
-    opacity 460ms var(--ease),
-    transform 520ms var(--ease);
+  opacity: 0.14;
+  transform: translate3d(0, 18px, 0) scale(0.992);
+  transition: opacity 440ms var(--ease), transform 500ms var(--ease);
   transition-delay: var(--d, 0ms);
 }
 
@@ -408,70 +251,54 @@ main {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Hero */
-.hero {
-  padding-top: clamp(56px, 9vh, 96px);
-  padding-bottom: clamp(60px, 9vh, 96px);
+/* Compact, understated identity header */
+.intro-band {
+  padding-top: clamp(44px, 7vh, 72px);
+  padding-bottom: clamp(32px, 5vh, 52px);
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--f-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 18px;
+.intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.hero h1 {
+.intro-band h1 {
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(2.35rem, 5.4vw, 4.1rem);
-  line-height: 1.06;
+  font-size: clamp(2.25rem, 4.8vw, 3.45rem);
+  line-height: 1.04;
   letter-spacing: -0.028em;
   color: var(--ink);
-  margin: 0 0 22px;
-  max-width: 18ch;
-  text-wrap: balance;
+  margin: 0 0 10px;
 }
 
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent-2);
-  font-weight: 400;
-}
-
-.hero-lead {
-  font-size: clamp(1.08rem, 1.8vw, 1.24rem);
-  line-height: 1.55;
+.intro-sub {
+  font-size: 1.08rem;
   color: var(--ink-2);
-  max-width: 58ch;
-  margin: 0 0 34px;
+  margin: 0;
 }
 
-/* Social link row */
 .social-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 52px;
+  gap: 9px;
 }
 
 .link-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
   font-family: inherit;
@@ -502,25 +329,25 @@ main {
 }
 
 .link-pill svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
-/* Technologies built headline grid */
+/* Section headers */
 .section-kicker {
   font-family: var(--f-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .section-title {
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
   line-height: 1.14;
   letter-spacing: -0.02em;
   margin: 0 0 10px;
@@ -530,77 +357,41 @@ main {
 .section-sub {
   color: var(--ink-2);
   margin: 0 0 32px;
-  max-width: 56ch;
+  max-width: 60ch;
 }
 
-.tech-grid {
+/* Products showcase cards */
+.product-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.product-card {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.tech-card {
-  padding: 20px 22px;
+  grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.35fr);
+  gap: 24px;
+  padding: 26px 28px;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
   border: 1px solid var(--border);
   transition:
-    opacity 460ms var(--ease),
-    transform 460ms var(--ease),
+    opacity 440ms var(--ease),
+    transform 440ms var(--ease),
     border-color 280ms var(--ease),
     background-color 340ms var(--ease);
 }
 
-.tech-card:hover {
-  transform: translateY(-4px);
+.product-card:hover {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
 }
 
-.tech-name {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: 1.08rem;
-  color: var(--ink);
-  margin: 0 0 6px;
-}
-
-.tech-desc {
-  font-size: 0.92rem;
-  color: var(--ink-2);
-  margin: 0;
-  line-height: 1.48;
-}
-
-/* Product theses */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.product-card {
+.product-info {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  padding: 26px 28px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition:
-    opacity 460ms var(--ease),
-    transform 460ms var(--ease),
-    border-color 280ms var(--ease),
-    background-color 340ms var(--ease),
-    box-shadow 340ms var(--ease);
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-  background: var(--surface-2);
-  box-shadow: 0 18px 44px -26px var(--accent-glow);
 }
 
 .product-head {
@@ -614,16 +405,16 @@ main {
 .product-head h3 {
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: 1.42rem;
-  letter-spacing: -0.015em;
+  font-size: 1.5rem;
+  letter-spacing: -0.018em;
   margin: 0;
   color: var(--ink);
 }
 
 .status-tag {
   font-family: var(--f-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 3px 9px;
   border-radius: 999px;
@@ -633,10 +424,10 @@ main {
 }
 
 .thesis {
-  font-size: 1.02rem;
+  font-size: 1.03rem;
   color: var(--ink);
   margin: 0 0 10px;
-  line-height: 1.48;
+  line-height: 1.46;
   font-weight: 500;
 }
 
@@ -651,14 +442,15 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
 .stack-line {
   font-family: var(--f-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--ink-3);
 }
 
@@ -676,13 +468,115 @@ main {
   text-underline-offset: 3px;
 }
 
+/* Interactive visual panel inside each product card */
+.product-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.visual-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vtab {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), color 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.vtab:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.vtab[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+
+.visual-stage {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  padding: 14px;
+  min-height: 215px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.visual-pane {
+  width: 100%;
+  display: none;
+}
+
+.visual-pane.active {
+  display: block;
+}
+
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.shot-img {
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+
+.shot-img.phone {
+  max-height: 320px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.shot-caption {
+  margin: 8px 0 0;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  text-align: left;
+}
+
 /* Compact prior ops line */
 .ops-note {
   margin-top: 22px;
   padding: 18px 22px;
   border-radius: var(--radius);
   border: 1px dashed var(--border-strong);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
   color: var(--ink-2);
   font-size: 0.94rem;
   line-height: 1.52;
@@ -691,6 +585,46 @@ main {
 .ops-note strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* Technologies and methods grid */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tech-card {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border: 1px solid var(--border);
+  transition:
+    opacity 440ms var(--ease),
+    transform 440ms var(--ease),
+    border-color 280ms var(--ease),
+    background-color 340ms var(--ease);
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+}
+
+.tech-name {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.tech-desc {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin: 0;
+  line-height: 1.48;
 }
 
 /* Connect band */
@@ -706,7 +640,7 @@ main {
   gap: 6px;
   padding: 22px 24px;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
   border: 1px solid var(--border);
   text-decoration: none;
   color: var(--ink);
@@ -714,7 +648,7 @@ main {
   text-align: left;
   font-family: inherit;
   transition:
-    opacity 460ms var(--ease),
+    opacity 440ms var(--ease),
     transform 420ms var(--ease),
     border-color 260ms var(--ease),
     background-color 300ms var(--ease);
@@ -754,12 +688,6 @@ footer {
   color: var(--ink-3);
 }
 
-.scroll-hint {
-  font-family: var(--f-mono);
-  font-size: 0.74rem;
-  color: var(--ink-3);
-}
-
 .top-btn {
   background: transparent;
   border: 1px solid var(--border);
@@ -777,7 +705,60 @@ footer {
   color: var(--ink);
 }
 
-/* Floating status pill for palette / copy feedback */
+/* Lightbox dialog for zoomed screenshots */
+dialog.lightbox {
+  max-width: min(94vw, 1180px);
+  max-height: 92vh;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(5, 9, 8, 0.84);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lightbox-cap {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.lightbox-close {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--accent);
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 78vh;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+/* Subtle copy confirmation pill */
 .live-pill {
   position: fixed;
   right: 22px;
@@ -802,23 +783,17 @@ footer {
   transform: translate3d(0, 0, 0);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 920px) {
+  .product-card { grid-template-columns: 1fr; }
   .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .products-grid { grid-template-columns: 1fr; }
-  .connect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
   .nav-links { display: none; }
-  .palette-label { display: none; }
-  .topbar-inner { gap: 10px; }
-  .brand { font-size: 0.94rem; gap: 8px; }
-  .palette-dock { padding: 5px 8px; gap: 0; }
-  .swatches { gap: 6px; }
-  .swatch { width: 15px; height: 15px; }
+  .brand { font-size: 0.98rem; }
   .tech-grid { grid-template-columns: 1fr; }
   .connect-grid { grid-template-columns: 1fr; }
-  .product-card { padding: 22px 20px; }
+  .product-card { padding: 20px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -842,175 +817,468 @@ footer {
     <a class="brand" href="#top" data-jump="#top">Alexander Grigorovich</a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="#technologies" data-jump="#technologies">Technologies</a>
       <a href="#products" data-jump="#products">Products</a>
+      <a href="#technologies" data-jump="#technologies">Technologies</a>
       <a href="#connect" data-jump="#connect">Connect</a>
     </nav>
-
-    <div class="palette-dock" role="group" aria-label="Playable dark color palettes">
-      <span class="palette-label" id="palette-name">Mint</span>
-      <div class="swatches">
-        <button class="swatch" type="button" data-set-palette="mint" data-label="Mint" style="--sw:#4BE0B4" aria-label="Mint Green palette" aria-pressed="true" title="Mint Green (1)"></button>
-        <button class="swatch" type="button" data-set-palette="ember" data-label="Ember" style="--sw:#E8704A" aria-label="Obsidian Ember palette" aria-pressed="false" title="Obsidian Ember (2)"></button>
-        <button class="swatch" type="button" data-set-palette="cobalt" data-label="Cobalt" style="--sw:#6E9DFF" aria-label="Abyssal Cobalt palette" aria-pressed="false" title="Abyssal Cobalt (3)"></button>
-        <button class="swatch" type="button" data-set-palette="plum" data-label="Plum" style="--sw:#CE84F4" aria-label="Velvet Plum palette" aria-pressed="false" title="Velvet Plum (4)"></button>
-        <button class="swatch" type="button" data-set-palette="sandstone" data-label="Sandstone" style="--sw:#E2AE55" aria-label="Sandstone Gold palette" aria-pressed="false" title="Sandstone Gold (5)"></button>
-      </div>
-    </div>
   </div>
 </header>
 
 <main id="top">
-  <section class="band hero in-view" id="hero">
-    <p class="eyebrow reveal" style="--d:0ms">Forward Deployed Engineer &middot; Applied AI Systems</p>
-    <h1 class="reveal" style="--d:70ms">I build <em>verified AI systems</em> that hold up in messy operations.</h1>
-    <p class="hero-lead reveal" style="--d:140ms">
-      I walk into live workflows, cut broken steps before automating, and ship software backed by formal models, database security, and automated evals.
-    </p>
+  <section class="band intro-band in-view" id="intro">
+    <div class="intro-row">
+      <div>
+        <h1 class="reveal" style="--d:0ms">Alexander Grigorovich</h1>
+        <p class="intro-sub reveal" style="--d:60ms">Software, formal verification, and applied AI. Des Moines, IA.</p>
+      </div>
 
-    <div class="social-row reveal" style="--d:210ms">
-      <a class="link-pill primary" href="https://x.com/BlessedMachine_" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span>@BlessedMachine_</span>
-      </a>
-      <a class="link-pill" href="https://www.linkedin.com/in/alexander-grigorovich/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        <span>LinkedIn</span>
-      </a>
-      <a class="link-pill" href="https://github.com/A-JG" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-        <span>GitHub</span>
-      </a>
-      <button class="link-pill" type="button" data-copy-email>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <span>alexander@grinnellhomes.com</span>
-      </button>
-    </div>
-
-    <div id="technologies">
-      <p class="section-kicker reveal" style="--d:250ms">Technologies Built</p>
-      <div class="tech-grid">
-        <article class="tech-card reveal" style="--d:290ms">
-          <h2 class="tech-name">Formal Verification</h2>
-          <p class="tech-desc">Quint temporal-logic specs and fast-check stateful property tests verifying sync and queue invariants.</p>
-        </article>
-        <article class="tech-card reveal" style="--d:340ms">
-          <h2 class="tech-name">Multi-Tenant Postgres RLS</h2>
-          <p class="tech-desc">Database-enforced row-level isolation and RBAC proven by exhaustive role-matrix suites.</p>
-        </article>
-        <article class="tech-card reveal" style="--d:390ms">
-          <h2 class="tech-name">Dual-Verifier Doc Pipelines</h2>
-          <p class="tech-desc">OCR and structured LLM extraction checked by deterministic grounding assertions with HITL routing.</p>
-        </article>
-        <article class="tech-card reveal" style="--d:440ms">
-          <h2 class="tech-name">Hybrid RAG &amp; MCP Servers</h2>
-          <p class="tech-desc">BM25 plus semantic retrieval wired through Model Context Protocol into live operational tooling.</p>
-        </article>
-        <article class="tech-card reveal" style="--d:490ms">
-          <h2 class="tech-name">Voice Agents &amp; CI Evals</h2>
-          <p class="tech-desc">Local Whisper pipelines, spoken confirmation gates, OpenTelemetry traces, and regression eval harnesses.</p>
-        </article>
-        <article class="tech-card reveal" style="--d:540ms">
-          <h2 class="tech-name">Offline Sync &amp; Compute Routing</h2>
-          <p class="tech-desc">SQLite outbox sync for dead-zone field work and Tailscale orchestration across Linux nodes.</p>
-        </article>
+      <div class="social-row reveal" style="--d:110ms">
+        <a class="link-pill primary" href="https://x.com/BlessedMachine_" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>@BlessedMachine_</span>
+        </a>
+        <a class="link-pill" href="https://www.linkedin.com/in/alexander-grigorovich/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="link-pill" href="https://github.com/A-JG" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="link-pill" type="button" data-copy-email>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>alexander@grinnellhomes.com</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <section class="band" id="products">
+  <section class="band in-view" id="products">
     <p class="section-kicker reveal" style="--d:0ms">Products &amp; Theses</p>
-    <h2 class="section-title reveal" style="--d:70ms">What I am building</h2>
-    <p class="section-sub reveal" style="--d:130ms">
-      Each project starts from a concrete operational failure mode and a clear thesis about what deterministic software should own.
+    <h2 class="section-title reveal" style="--d:50ms">Products I am building</h2>
+    <p class="section-sub reveal" style="--d:90ms">
+      Each product starts from a concrete failure mode, a thesis on what deterministic software should own, and explicit state machines governing how its features interact.
     </p>
 
-    <div class="products-grid">
-      <article class="product-card reveal" style="--d:180ms">
-        <div>
-          <div class="product-head">
-            <h3>Actual Factual</h3>
-            <span class="status-tag">Pre-Sales</span>
+    <div class="product-stack">
+      <!-- ACTUAL FACTUAL -->
+      <article class="product-card reveal" style="--d:120ms" data-product-card>
+        <div class="product-info">
+          <div>
+            <div class="product-head">
+              <h3>Actual Factual</h3>
+              <span class="status-tag">Pre-Sales</span>
+            </div>
+            <p class="thesis">Field crews should never lose work in dead zones or carry the business in their heads.</p>
+            <p class="mechanism">Offline-first SQLite outbox sync proved with Quint and fast-check, multi-tenant Postgres RLS across 109 tables and 6,104 matrix cells, and grounded HITL document intake feeding jobs and billing.</p>
           </div>
-          <p class="thesis">Field crews should never lose work in dead zones or carry the business in their heads.</p>
-          <p class="mechanism">Offline-first SQLite outbox sync checked with Quint and fast-check, multi-tenant Postgres RLS across 109 tables and 6,104 matrix cells, and grounded HITL intake.</p>
+          <div class="product-foot">
+            <span class="stack-line">TypeScript &middot; React Native &middot; Postgres RLS &middot; Quint</span>
+          </div>
         </div>
-        <div class="product-foot">
-          <span class="stack-line">TypeScript &middot; React Native &middot; Postgres RLS &middot; Quint</span>
+
+        <div class="product-visual">
+          <div class="visual-tabs" role="tablist" aria-label="Actual Factual views">
+            <button class="vtab" type="button" role="tab" aria-selected="true" data-pane="af-diagram">State &amp; Feature Map</button>
+            <button class="vtab" type="button" role="tab" aria-selected="false" data-pane="af-console">Console UI</button>
+            <button class="vtab" type="button" role="tab" aria-selected="false" data-pane="af-mobile">Mobile Field App</button>
+          </div>
+          <div class="visual-stage">
+            <div class="visual-pane active" id="af-diagram" role="tabpanel">
+              <svg class="diagram-svg" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Actual Factual offline outbox sync state machine and feature interaction diagram">
+                <defs>
+                  <marker id="arr-af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#4BE0B4"/>
+                  </marker>
+                  <marker id="arr-af-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#839B91"/>
+                  </marker>
+                </defs>
+                <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#EEF5F2">
+                  <!-- Row 1: Outbox Sync State Machine (outbox_sync.qnt) -->
+                  <text x="14" y="20" fill="#4BE0B4" font-size="9.5" letter-spacing="0.06em">OFFLINE OUTBOX SYNC (outbox_sync.qnt)</text>
+
+                  <rect x="14" y="34" width="114" height="48" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="71" y="54" text-anchor="middle" font-weight="500">localWrite</text>
+                  <text x="71" y="70" text-anchor="middle" fill="#839B91" font-size="9">SQLite + Photos</text>
+
+                  <line x1="128" y1="58" x2="156" y2="58" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-af)"/>
+
+                  <rect x="160" y="34" width="120" height="48" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="220" y="54" text-anchor="middle" font-weight="500">Outbox Queue</text>
+                  <text x="220" y="70" text-anchor="middle" fill="#839B91" font-size="9">pending / backoff</text>
+
+                  <line x1="280" y1="58" x2="308" y2="58" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-af)"/>
+
+                  <rect x="312" y="34" width="132" height="48" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="378" y="54" text-anchor="middle" font-weight="500">startSend + CAS</text>
+                  <text x="378" y="70" text-anchor="middle" fill="#839B91" font-size="9">ack version check</text>
+
+                  <line x1="444" y1="58" x2="472" y2="58" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-af)"/>
+
+                  <rect x="476" y="34" width="150" height="48" rx="8" fill="#172A24" stroke="#96F2D6" stroke-width="1.4"/>
+                  <text x="551" y="54" text-anchor="middle" font-weight="500" fill="#96F2D6">Postgres RLS</text>
+                  <text x="551" y="70" text-anchor="middle" fill="#B0C5BC" font-size="9">109 tables / 6,104 cells</text>
+
+                  <!-- Re-queue loop on mid-upload edit or failure -->
+                  <path d="M 378 82 L 378 106 L 220 106 L 220 86" fill="none" stroke="#839B91" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-af-soft)"/>
+                  <text x="299" y="120" text-anchor="middle" fill="#839B91" font-size="9">mid-upload edit or network drop re-queues</text>
+
+                  <!-- Row 2: Grounded Intake -> Jobs / Leads / Billing -->
+                  <text x="14" y="152" fill="#4BE0B4" font-size="9.5" letter-spacing="0.06em">FEATURE INTERACTION (INTAKE TO LIVE OPS)</text>
+
+                  <rect x="14" y="166" width="138" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="83" y="187" text-anchor="middle" font-weight="500">Document Intake</text>
+                  <text x="83" y="203" text-anchor="middle" fill="#839B91" font-size="9">OCR + receipts/bills</text>
+
+                  <line x1="152" y1="192" x2="180" y2="192" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-af)"/>
+
+                  <rect x="184" y="166" width="152" height="52" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="260" y="187" text-anchor="middle" font-weight="500">Grounded Verifier</text>
+                  <text x="260" y="203" text-anchor="middle" fill="#839B91" font-size="9">assertions + HITL gate</text>
+
+                  <line x1="336" y1="192" x2="364" y2="192" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-af)"/>
+
+                  <rect x="368" y="166" width="120" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="428" y="187" text-anchor="middle" font-weight="500">Jobs &amp; Leads</text>
+                  <text x="428" y="203" text-anchor="middle" fill="#839B91" font-size="9">schedule + costs</text>
+
+                  <line x1="488" y1="192" x2="514" y2="192" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-af)"/>
+
+                  <rect x="518" y="166" width="108" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="572" y="187" text-anchor="middle" font-weight="500">Console &amp; BI</text>
+                  <text x="572" y="203" text-anchor="middle" fill="#839B91" font-size="9">role-scoped</text>
+
+                  <!-- Link Postgres RLS down to Console/Jobs -->
+                  <path d="M 551 82 L 551 140 L 428 140 L 428 162" fill="none" stroke="#4BE0B4" stroke-width="1.1" stroke-dasharray="3 3" marker-end="url(#arr-af)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="visual-pane" id="af-console" role="tabpanel">
+              <button class="shot-btn" type="button" data-zoom-src="assets/screens/af-console.png" data-zoom-cap="Actual Factual web console pipeline (synthetic test tenant Northline Roofing)">
+                <img class="shot-img" src="assets/screens/af-console.png" alt="Actual Factual dark-mode leads and operations console on synthetic test data">
+              </button>
+              <p class="shot-caption">Web console pipeline on synthetic test data (Northline Roofing)</p>
+            </div>
+            <div class="visual-pane" id="af-mobile" role="tabpanel">
+              <button class="shot-btn" type="button" data-zoom-src="assets/screens/af-mobile.png" data-zoom-cap="Actual Factual offline-first field app showing queued uploads (synthetic test tenant Northfield Roofing)">
+                <img class="shot-img phone" src="assets/screens/af-mobile.png" alt="Actual Factual dark-mode mobile field app with 14 items waiting to upload in offline outbox">
+              </button>
+              <p class="shot-caption">Mobile field app with 14 queued offline uploads (synthetic test data)</p>
+            </div>
+          </div>
         </div>
       </article>
 
-      <article class="product-card reveal" style="--d:250ms">
-        <div>
-          <div class="product-head">
-            <h3>First Mate</h3>
-            <span class="status-tag">Open Source</span>
+      <!-- FIRST MATE -->
+      <article class="product-card reveal" style="--d:160ms" data-product-card>
+        <div class="product-info">
+          <div>
+            <div class="product-head">
+              <h3>First Mate</h3>
+              <span class="status-tag">Open Source</span>
+            </div>
+            <p class="thesis">Coding agents should work hands-free without trading away safety gates or test discipline.</p>
+            <p class="mechanism">Voice interface over Tailscale running local Whisper transcription, spoken confirmation before risky actions, OpenTelemetry tracing, and a 180-case CI eval harness.</p>
           </div>
-          <p class="thesis">Coding agents should work hands-free without trading away safety gates or test discipline.</p>
-          <p class="mechanism">Voice interface over Tailscale running local Whisper transcription, spoken confirmation before risky actions, OpenTelemetry tracing, and a 180-case CI eval harness.</p>
+          <div class="product-foot">
+            <span class="stack-line">Python &middot; Whisper &middot; Tailscale &middot; OTel</span>
+            <a class="product-link" href="https://github.com/A-JG/first-mate" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+          </div>
         </div>
-        <div class="product-foot">
-          <span class="stack-line">Python &middot; Whisper &middot; Tailscale &middot; OTel</span>
-          <a class="product-link" href="https://github.com/A-JG/first-mate" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+
+        <div class="product-visual">
+          <div class="visual-tabs" role="tablist" aria-label="First Mate views">
+            <button class="vtab" type="button" role="tab" aria-selected="true" data-pane="fm-diagram">Voice &amp; Safety State Map</button>
+          </div>
+          <div class="visual-stage">
+            <div class="visual-pane active" id="fm-diagram" role="tabpanel">
+              <svg class="diagram-svg" viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First Mate voice agent state loop, spoken confirmation gate, and CI eval pipeline">
+                <defs>
+                  <marker id="arr-fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#4BE0B4"/>
+                  </marker>
+                  <marker id="arr-fm-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#839B91"/>
+                  </marker>
+                </defs>
+                <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#EEF5F2">
+                  <text x="14" y="20" fill="#4BE0B4" font-size="9.5" letter-spacing="0.06em">HANDS-FREE VOICE CONTROL LOOP &amp; SAFETY GATE</text>
+
+                  <rect x="14" y="38" width="120" height="50" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="74" y="59" text-anchor="middle" font-weight="500">Local Whisper</text>
+                  <text x="74" y="75" text-anchor="middle" fill="#839B91" font-size="9">STT over Tailscale</text>
+
+                  <line x1="134" y1="63" x2="164" y2="63" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-fm)"/>
+
+                  <rect x="168" y="38" width="126" height="50" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="231" y="59" text-anchor="middle" font-weight="500">Intent &amp; Barge-In</text>
+                  <text x="231" y="75" text-anchor="middle" fill="#839B91" font-size="9">noisy speech parse</text>
+
+                  <line x1="294" y1="63" x2="324" y2="63" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-fm)"/>
+
+                  <rect x="328" y="38" width="142" height="50" rx="8" fill="#172A24" stroke="#96F2D6" stroke-width="1.4"/>
+                  <text x="399" y="59" text-anchor="middle" font-weight="500" fill="#96F2D6">Confirmation Gate</text>
+                  <text x="399" y="75" text-anchor="middle" fill="#B0C5BC" font-size="9">spoken yes / refuse</text>
+
+                  <line x1="470" y1="63" x2="498" y2="63" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-fm)"/>
+
+                  <rect x="502" y="38" width="124" height="50" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="564" y="59" text-anchor="middle" font-weight="500">Agent Dispatch</text>
+                  <text x="564" y="75" text-anchor="middle" fill="#839B91" font-size="9">Claude Code crew</text>
+
+                  <!-- Refuse / cancel return -->
+                  <path d="M 399 88 L 399 114 L 74 114 L 74 92" fill="none" stroke="#839B91" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-fm-soft)"/>
+                  <text x="236" y="128" text-anchor="middle" fill="#839B91" font-size="9">refused or cancelled action returns safely to listening</text>
+
+                  <!-- Bottom telemetry & CI eval harness -->
+                  <rect x="14" y="152" width="290" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="159" y="173" text-anchor="middle" font-weight="500">180-Case CI Eval Gate</text>
+                  <text x="159" y="189" text-anchor="middle" fill="#839B91" font-size="9">noisy transcripts, destructive refusal, routing</text>
+
+                  <rect x="336" y="152" width="290" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="481" y="173" text-anchor="middle" font-weight="500">OpenTelemetry Traces + TTS</text>
+                  <text x="481" y="189" text-anchor="middle" fill="#839B91" font-size="9">turn latency spans &amp; concise spoken reply</text>
+
+                  <path d="M 564 88 L 564 148" fill="none" stroke="#4BE0B4" stroke-width="1.2" marker-end="url(#arr-fm)"/>
+                  <path d="M 231 88 L 231 148" fill="none" stroke="#4BE0B4" stroke-width="1.1" stroke-dasharray="3 3" marker-end="url(#arr-fm)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
       </article>
 
-      <article class="product-card reveal" style="--d:320ms">
-        <div>
-          <div class="product-head">
-            <h3>Mokosh</h3>
-            <span class="status-tag">Self-Hosted</span>
+      <!-- MOKOSH -->
+      <article class="product-card reveal" style="--d:200ms" data-product-card>
+        <div class="product-info">
+          <div>
+            <div class="product-head">
+              <h3>Mokosh</h3>
+              <span class="status-tag">Self-Hosted</span>
+            </div>
+            <p class="thesis">Multi-agent teams should route across spare hardware under hard boundaries instead of fragile glue.</p>
+            <p class="mechanism">Zero-dependency Linux orchestration hub over Tailscale and Syncthing with read-only sandbox extraction, deterministic grounding appliers, and a Quint-verified capture and lease queue.</p>
           </div>
-          <p class="thesis">Multi-agent teams should route across spare hardware under hard boundaries instead of fragile glue.</p>
-          <p class="mechanism">Zero-dependency Linux orchestration hub over Tailscale and Syncthing with read-only sandbox extraction, deterministic grounding appliers, and a Quint-verified queue model.</p>
+          <div class="product-foot">
+            <span class="stack-line">Python &middot; Linux &middot; Tailscale &middot; Quint</span>
+          </div>
         </div>
-        <div class="product-foot">
-          <span class="stack-line">Python &middot; Linux &middot; Tailscale &middot; Quint</span>
+
+        <div class="product-visual">
+          <div class="visual-tabs" role="tablist" aria-label="Mokosh views">
+            <button class="vtab" type="button" role="tab" aria-selected="true" data-pane="mk-diagram">Queue &amp; Node State Map</button>
+          </div>
+          <div class="visual-stage">
+            <div class="visual-pane active" id="mk-diagram" role="tabpanel">
+              <svg class="diagram-svg" viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mokosh capture queue Quint state machine and multi-node routing diagram">
+                <defs>
+                  <marker id="arr-mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#4BE0B4"/>
+                  </marker>
+                  <marker id="arr-mk-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#839B91"/>
+                  </marker>
+                </defs>
+                <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#EEF5F2">
+                  <text x="14" y="20" fill="#4BE0B4" font-size="9.5" letter-spacing="0.06em">CAPTURE LEASE QUEUE (capture_queue.qnt)</text>
+
+                  <rect x="14" y="34" width="122" height="48" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="75" y="54" text-anchor="middle" font-weight="500">acceptCapture</text>
+                  <text x="75" y="70" text-anchor="middle" fill="#839B91" font-size="9">immutable raw hash</text>
+
+                  <line x1="136" y1="58" x2="164" y2="58" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-mk)"/>
+
+                  <rect x="168" y="34" width="124" height="48" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="230" y="54" text-anchor="middle" font-weight="500">leaseCapture</text>
+                  <text x="230" y="70" text-anchor="middle" fill="#839B91" font-size="9">pull-only worker</text>
+
+                  <line x1="292" y1="58" x2="320" y2="58" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-mk)"/>
+
+                  <rect x="324" y="34" width="134" height="48" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="391" y="54" text-anchor="middle" font-weight="500">advanceCapture</text>
+                  <text x="391" y="70" text-anchor="middle" fill="#839B91" font-size="9">sandbox extract</text>
+
+                  <line x1="458" y1="58" x2="486" y2="58" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-mk)"/>
+
+                  <rect x="490" y="34" width="136" height="48" rx="8" fill="#172A24" stroke="#96F2D6" stroke-width="1.4"/>
+                  <text x="558" y="54" text-anchor="middle" font-weight="500" fill="#96F2D6">applier.py</text>
+                  <text x="558" y="70" text-anchor="middle" fill="#B0C5BC" font-size="9">deterministic write</text>
+
+                  <!-- Lease expiry / fail retry loop -->
+                  <path d="M 391 82 L 391 106 L 230 106 L 230 86" fill="none" stroke="#839B91" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-mk-soft)"/>
+                  <text x="310" y="120" text-anchor="middle" fill="#839B91" font-size="9">expireLease or failCapture returns cleanly to retry</text>
+
+                  <!-- Bottom fleet failover & stand-in handback -->
+                  <text x="14" y="150" fill="#4BE0B4" font-size="9.5" letter-spacing="0.06em">FLEET ROUTING &amp; STAND-IN FAILOVER</text>
+
+                  <rect x="14" y="164" width="186" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="107" y="185" text-anchor="middle" font-weight="500">Stand-In Buffer</text>
+                  <text x="107" y="201" text-anchor="middle" fill="#839B91" font-size="9">zero vault writes on hub loss</text>
+
+                  <line x1="200" y1="190" x2="232" y2="190" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-mk)"/>
+
+                  <rect x="236" y="164" width="184" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="328" y="185" text-anchor="middle" font-weight="500">Tailscale Mesh Hub</text>
+                  <text x="328" y="201" text-anchor="middle" fill="#839B91" font-size="9">RAM snapshot + role leases</text>
+
+                  <line x1="420" y1="190" x2="452" y2="190" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-mk)"/>
+
+                  <rect x="456" y="164" width="170" height="52" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="541" y="185" text-anchor="middle" font-weight="500">Linux Worker Nodes</text>
+                  <text x="541" y="201" text-anchor="middle" fill="#839B91" font-size="9">zero-touch USB + Syncthing</text>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
       </article>
 
-      <article class="product-card reveal" style="--d:390ms">
-        <div>
-          <div class="product-head">
-            <h3>SHMEDLY</h3>
-            <span class="status-tag">Pre-Launch MVP</span>
+      <!-- SHMEDLY -->
+      <article class="product-card reveal" style="--d:240ms" data-product-card>
+        <div class="product-info">
+          <div>
+            <div class="product-head">
+              <h3>SHMEDLY</h3>
+              <span class="status-tag">Pre-Launch MVP</span>
+            </div>
+            <p class="thesis">Hiring breaks when keyword-filtered resumes hide builders who can actually do the work.</p>
+            <p class="mechanism">Short-video mock-task matching backed by private-until-shared Vault guardrails, fail-closed identity reveal caps, and live Postgres 18 row-level security end-to-end verification.</p>
           </div>
-          <p class="thesis">Hiring breaks when keyword-filtered resumes hide builders who can actually do the work.</p>
-          <p class="mechanism">Short-video mock-task matching backed by fail-closed privacy reveal-caps and live Postgres 18 row-level security end-to-end verification.</p>
+          <div class="product-foot">
+            <span class="stack-line">React &middot; Vite &middot; Node API &middot; Postgres 18 RLS</span>
+          </div>
         </div>
-        <div class="product-foot">
-          <span class="stack-line">React &middot; Vite &middot; Node API &middot; Postgres 18 RLS</span>
+
+        <div class="product-visual">
+          <div class="visual-tabs" role="tablist" aria-label="SHMEDLY views">
+            <button class="vtab" type="button" role="tab" aria-selected="true" data-pane="sh-diagram">Privacy &amp; Match Map</button>
+            <button class="vtab" type="button" role="tab" aria-selected="false" data-pane="sh-demo">Partner Demo UI</button>
+          </div>
+          <div class="visual-stage">
+            <div class="visual-pane active" id="sh-diagram" role="tabpanel">
+              <svg class="diagram-svg" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SHMEDLY mock-task submission, privacy vault guardrail, and reveal-cap state flow">
+                <defs>
+                  <marker id="arr-sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#4BE0B4"/>
+                  </marker>
+                  <marker id="arr-sh-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1.5 L8 5 L0 8.5 z" fill="#839B91"/>
+                  </marker>
+                </defs>
+                <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#EEF5F2">
+                  <text x="14" y="20" fill="#4BE0B4" font-size="9.5" letter-spacing="0.06em">PRIVATE-UNTIL-SHARED MATCHING &amp; REVEAL FLOW</text>
+
+                  <rect x="14" y="38" width="128" height="50" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="78" y="59" text-anchor="middle" font-weight="500">60s Mock Task</text>
+                  <text x="78" y="75" text-anchor="middle" fill="#839B91" font-size="9">clip + answer stored</text>
+
+                  <line x1="142" y1="63" x2="170" y2="63" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-sh)"/>
+
+                  <rect x="174" y="38" width="132" height="50" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="240" y="59" text-anchor="middle" font-weight="500">Vault Guardrail</text>
+                  <text x="240" y="75" text-anchor="middle" fill="#839B91" font-size="9">alias / audience gate</text>
+
+                  <line x1="306" y1="63" x2="334" y2="63" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-sh)"/>
+
+                  <rect x="338" y="38" width="134" height="50" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="405" y="59" text-anchor="middle" font-weight="500">Work-Only Match</text>
+                  <text x="405" y="75" text-anchor="middle" fill="#839B91" font-size="9">reasoned score</text>
+
+                  <line x1="472" y1="63" x2="498" y2="63" stroke="#4BE0B4" stroke-width="1.4" marker-end="url(#arr-sh)"/>
+
+                  <rect x="502" y="38" width="124" height="50" rx="8" fill="#172A24" stroke="#96F2D6" stroke-width="1.4"/>
+                  <text x="564" y="59" text-anchor="middle" font-weight="500" fill="#96F2D6">Reveal Consent</text>
+                  <text x="564" y="75" text-anchor="middle" fill="#B0C5BC" font-size="9">cap + candidate yes</text>
+
+                  <!-- Bottom enforcement row -->
+                  <rect x="14" y="148" width="292" height="56" rx="8" fill="#13211D" stroke="rgba(238,245,242,0.28)"/>
+                  <text x="160" y="170" text-anchor="middle" font-weight="500">Two-Part Submission Invariant</text>
+                  <text x="160" y="187" text-anchor="middle" fill="#839B91" font-size="9">never marks Submitted until both receipts land</text>
+
+                  <rect x="338" y="148" width="288" height="56" rx="8" fill="#13211D" stroke="#4BE0B4" stroke-width="1.2"/>
+                  <text x="482" y="170" text-anchor="middle" font-weight="500">Postgres 18 RLS + Recorded Runner</text>
+                  <text x="482" y="187" text-anchor="middle" fill="#839B91" font-size="9">live HTTP E2E + fail-closed migration guard</text>
+
+                  <path d="M 78 88 L 78 144" fill="none" stroke="#839B91" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr-sh-soft)"/>
+                  <path d="M 564 88 L 564 144" fill="none" stroke="#4BE0B4" stroke-width="1.2" marker-end="url(#arr-sh)"/>
+                  <path d="M 240 88 L 240 120 L 482 120 L 482 144" fill="none" stroke="#4BE0B4" stroke-width="1.1" stroke-dasharray="3 3" marker-end="url(#arr-sh)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="visual-pane" id="sh-demo" role="tabpanel">
+              <button class="shot-btn" type="button" data-zoom-src="assets/screens/shmedly-demo.png" data-zoom-cap="SHMEDLY interactive partner demo on invented sample data (Candidate Maya / Alias COBALT-FOX)">
+                <img class="shot-img" src="assets/screens/shmedly-demo.png" alt="SHMEDLY partner demo showing candidate home, Vault guardrail, and guided live rules on synthetic data">
+              </button>
+              <p class="shot-caption">Interactive partner demo on invented sample data (Candidate Maya / COBALT-FOX)</p>
+            </div>
+          </div>
         </div>
       </article>
     </div>
 
-    <p class="ops-note reveal" style="--d:160ms">
+    <p class="ops-note reveal" style="--d:260ms">
       <strong>Prior operational systems</strong> &middot; Applied the same engineering thesis inside commercial construction operations by shipping dual-verifier OCR document routing, hybrid RAG over MCP, and offline field inspection apps adopted daily by non-technical crews.
     </p>
   </section>
 
+  <section class="band" id="technologies">
+    <p class="section-kicker reveal" style="--d:0ms">Technologies &amp; Methods</p>
+    <h2 class="section-title reveal" style="--d:50ms">How these products are engineered</h2>
+    <p class="section-sub reveal" style="--d:90ms">
+      The verification methods, security boundaries, and runtime systems used across Actual Factual, First Mate, Mokosh, and SHMEDLY.
+    </p>
+
+    <div class="tech-grid">
+      <article class="tech-card reveal" style="--d:110ms">
+        <h3 class="tech-name">Formal Verification</h3>
+        <p class="tech-desc">Quint temporal-logic specs and fast-check stateful property tests verifying sync and queue invariants.</p>
+      </article>
+      <article class="tech-card reveal" style="--d:145ms">
+        <h3 class="tech-name">Multi-Tenant Postgres RLS</h3>
+        <p class="tech-desc">Database-enforced row-level isolation and RBAC proven by exhaustive role-matrix suites.</p>
+      </article>
+      <article class="tech-card reveal" style="--d:180ms">
+        <h3 class="tech-name">Dual-Verifier Doc Pipelines</h3>
+        <p class="tech-desc">OCR and structured LLM extraction checked by deterministic grounding assertions with HITL routing.</p>
+      </article>
+      <article class="tech-card reveal" style="--d:215ms">
+        <h3 class="tech-name">Hybrid RAG &amp; MCP Servers</h3>
+        <p class="tech-desc">BM25 plus semantic retrieval wired through Model Context Protocol into live operational tooling.</p>
+      </article>
+      <article class="tech-card reveal" style="--d:250ms">
+        <h3 class="tech-name">Voice Agents &amp; CI Evals</h3>
+        <p class="tech-desc">Local Whisper pipelines, spoken confirmation gates, OpenTelemetry traces, and regression eval harnesses.</p>
+      </article>
+      <article class="tech-card reveal" style="--d:285ms">
+        <h3 class="tech-name">Offline Sync &amp; Compute Routing</h3>
+        <p class="tech-desc">SQLite outbox sync for dead-zone field work and Tailscale orchestration across Linux nodes.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="band" id="connect">
     <p class="section-kicker reveal" style="--d:0ms">Connect</p>
-    <h2 class="section-title reveal" style="--d:70ms">Let's build something real</h2>
-    <p class="section-sub reveal" style="--d:130ms">
-      Open to Forward Deployed Engineer, AI Solutions Architect, and Applied AI Systems roles. Reach out directly on any channel below.
+    <h2 class="section-title reveal" style="--d:50ms">Get in touch</h2>
+    <p class="section-sub reveal" style="--d:90ms">
+      Open to Forward Deployed Engineer, AI Solutions Architect, and Applied AI Systems roles.
     </p>
 
     <div class="connect-grid">
-      <a class="connect-card reveal" style="--d:180ms" href="https://x.com/BlessedMachine_" target="_blank" rel="noopener noreferrer">
+      <a class="connect-card reveal" style="--d:110ms" href="https://x.com/BlessedMachine_" target="_blank" rel="noopener noreferrer">
         <span class="connect-label">X / Twitter</span>
         <span class="connect-val">@BlessedMachine_</span>
       </a>
-      <a class="connect-card reveal" style="--d:240ms" href="https://www.linkedin.com/in/alexander-grigorovich/" target="_blank" rel="noopener noreferrer">
+      <a class="connect-card reveal" style="--d:145ms" href="https://www.linkedin.com/in/alexander-grigorovich/" target="_blank" rel="noopener noreferrer">
         <span class="connect-label">LinkedIn</span>
         <span class="connect-val">/in/alexander-grigorovich</span>
       </a>
-      <a class="connect-card reveal" style="--d:300ms" href="https://github.com/A-JG" target="_blank" rel="noopener noreferrer">
+      <a class="connect-card reveal" style="--d:180ms" href="https://github.com/A-JG" target="_blank" rel="noopener noreferrer">
         <span class="connect-label">GitHub</span>
         <span class="connect-val">github.com/A-JG</span>
       </a>
-      <button class="connect-card reveal" style="--d:360ms" type="button" data-copy-email>
-        <span class="connect-label">Email (Click to Copy)</span>
+      <button class="connect-card reveal" style="--d:215ms" type="button" data-copy-email>
+        <span class="connect-label">Email</span>
         <span class="connect-val">alexander@grinnellhomes.com</span>
       </button>
     </div>
@@ -1019,25 +1287,24 @@ footer {
 
 <footer>
   <span>Alexander Grigorovich &middot; Des Moines, IA</span>
-  <span class="scroll-hint">Keys 1 to 5 switch palettes &middot; Wheel to float</span>
   <button class="top-btn" type="button" data-jump="#top">Top &uarr;</button>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lightbox-head">
+    <span class="lightbox-cap" id="lightbox-cap"></span>
+    <button class="lightbox-close" type="button" id="lightbox-close">Close</button>
+  </div>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</dialog>
 
 <div class="live-pill" id="live-pill" role="status" aria-live="polite"></div>
 
 <script type="module">
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const paletteOrder = ["mint", "ember", "cobalt", "plum", "sandstone"];
-  const paletteNames = {
-    mint: "Mint",
-    ember: "Ember",
-    cobalt: "Cobalt",
-    plum: "Plum",
-    sandstone: "Sandstone"
-  };
 
-  /* Live toast pill */
+  /* Live confirmation pill for email copy */
   const livePill = document.getElementById("live-pill");
   let pillTimer = 0;
   function announce(msg) {
@@ -1045,41 +1312,9 @@ footer {
     livePill.textContent = msg;
     livePill.classList.add("show");
     clearTimeout(pillTimer);
-    pillTimer = window.setTimeout(() => livePill.classList.remove("show"), 1900);
+    pillTimer = window.setTimeout(() => livePill.classList.remove("show"), 1800);
   }
 
-  /* Playable dark color palettes (v2 key defaults immediately to Mint) */
-  const paletteLabel = document.getElementById("palette-name");
-  const swatches = Array.from(document.querySelectorAll("[data-set-palette]"));
-
-  function applyPalette(id, notify) {
-    if (!paletteNames[id]) return;
-    root.setAttribute("data-palette", id);
-    try { localStorage.setItem("ag-palette-v2", id); } catch (e) {}
-    if (paletteLabel) paletteLabel.textContent = paletteNames[id];
-    for (const btn of swatches) {
-      btn.setAttribute("aria-pressed", btn.dataset.setPalette === id ? "true" : "false");
-    }
-    if (notify) announce("Palette: " + paletteNames[id]);
-  }
-
-  applyPalette(root.getAttribute("data-palette") || "mint", false);
-
-  for (const btn of swatches) {
-    btn.addEventListener("click", () => applyPalette(btn.dataset.setPalette, true));
-  }
-
-  window.addEventListener("keydown", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    const idx = Number(e.key) - 1;
-    if (idx >= 0 && idx < paletteOrder.length) {
-      applyPalette(paletteOrder[idx], true);
-    }
-  });
-
-  /* Copy email buttons */
   for (const btn of document.querySelectorAll("[data-copy-email]")) {
     btn.addEventListener("click", async () => {
       const email = "alexander@grinnellhomes.com";
@@ -1092,7 +1327,45 @@ footer {
     });
   }
 
-  /* Section reveal & active nav observer */
+  /* Product card diagram / screenshot tabs */
+  for (const card of document.querySelectorAll("[data-product-card]")) {
+    const tabs = Array.from(card.querySelectorAll(".vtab"));
+    const panes = Array.from(card.querySelectorAll(".visual-pane"));
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const targetId = tab.getAttribute("data-pane");
+        for (const t of tabs) t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        for (const p of panes) p.classList.toggle("active", p.id === targetId);
+      });
+    }
+  }
+
+  /* Screenshot zoom lightbox */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCap = document.getElementById("lightbox-cap");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  for (const btn of document.querySelectorAll("[data-zoom-src]")) {
+    btn.addEventListener("click", () => {
+      if (!lightbox || !lightboxImg) return;
+      const src = btn.getAttribute("data-zoom-src") || "";
+      const cap = btn.getAttribute("data-zoom-cap") || "";
+      lightboxImg.src = src;
+      lightboxImg.alt = cap;
+      if (lightboxCap) lightboxCap.textContent = cap;
+      lightbox.showModal();
+    });
+  }
+
+  if (lightboxClose && lightbox) {
+    lightboxClose.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
+
+  /* Section reveal and active navigation tracking */
   const bands = Array.from(document.querySelectorAll(".band"));
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
 
@@ -1106,11 +1379,9 @@ footer {
   if ("IntersectionObserver" in window && !reducedMotion.matches) {
     const revealObs = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("in-view");
       }
-    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 
     for (const band of bands) revealObs.observe(band);
   } else {
@@ -1122,7 +1393,7 @@ footer {
     const p = Math.min(1, Math.max(0, window.scrollY / maxY));
     root.style.setProperty("--scroll-p", p.toFixed(4));
 
-    const triggerY = window.innerHeight * 0.9;
+    const triggerY = window.innerHeight * 0.92;
     for (const band of bands) {
       if (!band.classList.contains("in-view") && band.getBoundingClientRect().top < triggerY) {
         band.classList.add("in-view");
@@ -1130,22 +1401,21 @@ footer {
     }
 
     const probe = window.scrollY + window.innerHeight * 0.36;
-    let active = "technologies";
-    const productsEl = document.getElementById("products");
+    let active = "products";
+    const techEl = document.getElementById("technologies");
     const connectEl = document.getElementById("connect");
     if (connectEl && probe >= connectEl.offsetTop - 40) {
       active = "connect";
-    } else if (productsEl && probe >= productsEl.offsetTop - 40) {
-      active = "products";
+    } else if (techEl && probe >= techEl.offsetTop - 40) {
+      active = "technologies";
     }
     setActiveNav(active);
   }
 
   /*
    * Floating Momentum Wheel-Scroll Engine
-   * Active scroll-wheel impulses smoothly ramp acceleration while wheel input continues,
-   * then decelerate gracefully with viscous inertia once input stops.
-   * Preserves native scrollbar, keyboard, touch, anchor jumps, and reduced-motion accessibility.
+   * Sustained scroll-wheel input increases acceleration smoothly; once wheel input stops,
+   * scrolling decelerates with viscous inertia while preserving native scrollbar, touch, and keyboard input.
    */
   let currentY = window.scrollY;
   let velocity = 0;
@@ -1218,15 +1488,14 @@ footer {
     lastProgramScrollAt = now;
     window.scrollTo(0, currentY);
 
-    /* Smooth viscous deceleration once wheel input disappears */
     const inputIdleMs = now - lastWheelAt;
     const damping = inputIdleMs < 150 ? 3.2 : 5.2;
     velocity *= Math.exp(-damping * dt);
 
-    /* Subtle floating motion signal mapped to CSS custom property */
     const normV = Math.max(-1, Math.min(1, velocity / 1800));
     root.style.setProperty("--scroll-v", normV.toFixed(4));
     updateScrollProgress();
+    refreshSearchlight();
 
     if (Math.abs(velocity) > 8) {
       scheduleNextFrame();
@@ -1259,6 +1528,7 @@ footer {
 
   window.addEventListener("wheel", (e) => {
     if (reducedMotion.matches || e.ctrlKey || e.metaKey) return;
+    if (lightbox && lightbox.open) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const rawDy = normalizeWheelDelta(e);
     if (!rawDy) return;
@@ -1273,7 +1543,6 @@ footer {
     lastWheelDir = dir;
     lastWheelAt = now;
 
-    /* Acceleration rises smoothly with sustained wheel activation */
     const accel = 1 + Math.min(1.5, (wheelStreak - 1) * 0.16);
     const impulse = Math.max(-240, Math.min(240, rawDy)) * 4.8 * accel;
 
@@ -1285,7 +1554,6 @@ footer {
     startMomentumLoop();
   }, { passive: false });
 
-  /* Keep native scrollbar, touch, and keyboard navigation seamlessly synced */
   window.addEventListener("scroll", () => {
     const now = performance.now();
     const isOwnScroll = (now - lastProgramScrollAt) < 120 && Math.abs(window.scrollY - lastProgramScrollY) <= 4;
@@ -1294,6 +1562,7 @@ footer {
       if (rafId || fallbackTimer) stopMomentum();
       updateScrollProgress();
     }
+    refreshSearchlight();
   }, { passive: true });
 
   window.addEventListener("touchstart", () => {
@@ -1306,7 +1575,6 @@ footer {
     }
   });
 
-  /* Smooth anchor jumps that hand off cleanly without fighting momentum */
   for (const el of document.querySelectorAll("[data-jump]")) {
     el.addEventListener("click", (e) => {
       const sel = el.getAttribute("data-jump");
@@ -1322,15 +1590,15 @@ footer {
 
   /*
    * Directional Searchlight Spotlight & Optical Cast Text Shadows
-   * Smoothly tracks pointer position (with gentle hero idle beam on load/touch/reduced-motion)
-   * and casts crisp directional umbra + penumbra shadows away from the light beam on visible text.
+   * Illuminates the dark Mint canvas behind text and casts realistic multi-layer directional
+   * shadows away from the light beam on visible headings, titles, and theses.
    */
   const litTargets = Array.from(
-    document.querySelectorAll(".hero h1, .hero-lead, .section-title, .tech-name, .product-head h3, .thesis, .connect-val")
+    document.querySelectorAll(".intro-band h1, .section-title, .product-head h3, .thesis, .tech-name, .connect-val")
   );
   const SPOT_RADIUS = 540;
-  let spotTargetX = Math.round(window.innerWidth * 0.32);
-  let spotTargetY = 230;
+  let spotTargetX = Math.round(window.innerWidth * 0.3);
+  let spotTargetY = 200;
   let spotX = spotTargetX;
   let spotY = spotTargetY;
   let spotRaf = 0;
@@ -1444,13 +1712,9 @@ footer {
 
   window.addEventListener("resize", () => {
     if (reducedMotion.matches) {
-      spotTargetX = Math.round(window.innerWidth * 0.32);
-      spotTargetY = 230;
+      spotTargetX = Math.round(window.innerWidth * 0.3);
+      spotTargetY = 200;
     }
-    refreshSearchlight();
-  }, { passive: true });
-
-  window.addEventListener("scroll", () => {
     refreshSearchlight();
   }, { passive: true });
 
