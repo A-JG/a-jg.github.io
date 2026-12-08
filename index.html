@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="ember">
+<html lang="en" data-palette="mint">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,11 +14,11 @@
 <meta name="twitter:image" content="https://a-jg.github.io/assets/og-image.png" />
 <meta name="color-scheme" content="dark">
 <script>
-  /* Apply saved dark palette before first paint. */
+  /* Apply saved dark palette before first paint (v2 defaults cleanly to Mint). */
   (function () {
-    var valid = { ember: 1, pine: 1, cobalt: 1, plum: 1, sandstone: 1 };
+    var valid = { mint: 1, ember: 1, cobalt: 1, plum: 1, sandstone: 1 };
     try {
-      var saved = localStorage.getItem("ag-palette");
+      var saved = localStorage.getItem("ag-palette-v2");
       if (saved && valid[saved]) {
         document.documentElement.setAttribute("data-palette", saved);
       }
@@ -34,23 +34,26 @@
 <style>
 @layer ui-sdk;
 
-/* Single dark mode with 5 playable high-contrast palettes */
+/* Single dark mode defaulting to Mint Green with 5 playable high-contrast palettes */
 :root {
   color-scheme: dark;
 
-  --bg: #0D0E10;
-  --surface: #15171B;
-  --surface-2: #1C1F25;
-  --ink: #F2EFE9;
-  --ink-2: #B9B5AC;
-  --ink-3: #8E8A82;
-  --border: rgba(242, 239, 233, 0.11);
-  --border-strong: rgba(242, 239, 233, 0.24);
-  --accent: #E8704A;
-  --accent-2: #F0AC6B;
-  --accent-soft: rgba(232, 112, 74, 0.14);
-  --accent-glow: rgba(232, 112, 74, 0.16);
-  --glow-2: rgba(240, 172, 107, 0.09);
+  --bg: #0A110F;
+  --surface: #111B18;
+  --surface-2: #172621;
+  --ink: #EEF5F2;
+  --ink-2: #B0C5BC;
+  --ink-3: #839B91;
+  --border: rgba(238, 245, 242, 0.11);
+  --border-strong: rgba(238, 245, 242, 0.24);
+  --accent: #4BE0B4;
+  --accent-2: #96F2D6;
+  --accent-soft: rgba(75, 224, 180, 0.14);
+  --accent-glow: rgba(75, 224, 180, 0.13);
+  --glow-2: rgba(150, 242, 214, 0.07);
+  --spot-lift: rgba(226, 252, 244, 0.145);
+  --spot-core: rgba(75, 224, 180, 0.26);
+  --spot-halo: rgba(75, 224, 180, 0.085);
 
   --f-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -64,6 +67,8 @@
 
   --scroll-v: 0;
   --scroll-p: 0;
+  --spot-x: 32vw;
+  --spot-y: 230px;
 
   /* Map ui-sdk tokens cleanly to active dark palette */
   --ui-background: var(--bg);
@@ -81,20 +86,23 @@
   --ui-font-mono: var(--f-mono);
 }
 
-:root[data-palette="pine"] {
-  --bg: #0A110F;
-  --surface: #111B18;
-  --surface-2: #172520;
-  --ink: #EEF4F1;
-  --ink-2: #AFC2BA;
-  --ink-3: #839990;
-  --border: rgba(238, 244, 241, 0.11);
-  --border-strong: rgba(238, 244, 241, 0.24);
-  --accent: #47CCA7;
-  --accent-2: #8CE0C8;
-  --accent-soft: rgba(71, 204, 167, 0.14);
-  --accent-glow: rgba(71, 204, 167, 0.16);
-  --glow-2: rgba(140, 224, 200, 0.08);
+:root[data-palette="ember"] {
+  --bg: #0D0E10;
+  --surface: #15171B;
+  --surface-2: #1C1F25;
+  --ink: #F2EFE9;
+  --ink-2: #B9B5AC;
+  --ink-3: #8E8A82;
+  --border: rgba(242, 239, 233, 0.11);
+  --border-strong: rgba(242, 239, 233, 0.24);
+  --accent: #E8704A;
+  --accent-2: #F0AC6B;
+  --accent-soft: rgba(232, 112, 74, 0.14);
+  --accent-glow: rgba(232, 112, 74, 0.13);
+  --glow-2: rgba(240, 172, 107, 0.07);
+  --spot-lift: rgba(255, 240, 228, 0.1);
+  --spot-core: rgba(232, 112, 74, 0.21);
+  --spot-halo: rgba(232, 112, 74, 0.07);
 }
 
 :root[data-palette="cobalt"] {
@@ -109,8 +117,11 @@
   --accent: #6E9DFF;
   --accent-2: #A6C2FF;
   --accent-soft: rgba(110, 157, 255, 0.15);
-  --accent-glow: rgba(110, 157, 255, 0.17);
-  --glow-2: rgba(166, 194, 255, 0.09);
+  --accent-glow: rgba(110, 157, 255, 0.13);
+  --glow-2: rgba(166, 194, 255, 0.07);
+  --spot-lift: rgba(230, 240, 255, 0.1);
+  --spot-core: rgba(110, 157, 255, 0.22);
+  --spot-halo: rgba(110, 157, 255, 0.07);
 }
 
 :root[data-palette="plum"] {
@@ -125,8 +136,11 @@
   --accent: #CE84F4;
   --accent-2: #F0AAD6;
   --accent-soft: rgba(206, 132, 244, 0.15);
-  --accent-glow: rgba(206, 132, 244, 0.16);
-  --glow-2: rgba(240, 170, 214, 0.09);
+  --accent-glow: rgba(206, 132, 244, 0.13);
+  --glow-2: rgba(240, 170, 214, 0.07);
+  --spot-lift: rgba(248, 236, 255, 0.1);
+  --spot-core: rgba(206, 132, 244, 0.21);
+  --spot-halo: rgba(206, 132, 244, 0.07);
 }
 
 :root[data-palette="sandstone"] {
@@ -141,8 +155,11 @@
   --accent: #E2AE55;
   --accent-2: #D48C63;
   --accent-soft: rgba(226, 174, 85, 0.15);
-  --accent-glow: rgba(226, 174, 85, 0.16);
-  --glow-2: rgba(212, 140, 99, 0.09);
+  --accent-glow: rgba(226, 174, 85, 0.13);
+  --glow-2: rgba(212, 140, 99, 0.07);
+  --spot-lift: rgba(255, 246, 226, 0.1);
+  --spot-core: rgba(226, 174, 85, 0.21);
+  --spot-halo: rgba(226, 174, 85, 0.07);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -165,11 +182,11 @@ body {
   transition: background-color 480ms var(--ease), color 360ms var(--ease);
 }
 
-/* Subtle ambient glow that floats gently with scroll momentum and palette shifts */
+/* Subtle ambient glow + interactive searchlight pool behind text */
 .ambient {
   position: fixed;
   inset: -12vh -8vw;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background:
     radial-gradient(48vw 42vh at 18% calc(16% + var(--scroll-p) * 18%), var(--accent-glow), transparent 70%),
@@ -177,6 +194,24 @@ body {
   transform: translate3d(0, calc(var(--scroll-v) * -14px), 0);
   transition: background 600ms var(--ease);
   will-change: transform;
+}
+
+.searchlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(230px circle at var(--spot-x) var(--spot-y), var(--spot-lift), transparent 72%),
+    radial-gradient(470px circle at var(--spot-x) var(--spot-y), var(--spot-core), var(--spot-halo) 42%, transparent 74%);
+  will-change: background;
+}
+
+/* Cards stay slightly translucent so the searchlight pool illuminates behind them */
+.tech-card,
+.product-card,
+.connect-card {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
 }
 
 /* Scroll progress hairline */
@@ -799,6 +834,7 @@ footer {
 </head>
 <body>
 <div class="ambient" aria-hidden="true"></div>
+<div class="searchlight" aria-hidden="true"></div>
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
 
 <header class="topbar">
@@ -812,10 +848,10 @@ footer {
     </nav>
 
     <div class="palette-dock" role="group" aria-label="Playable dark color palettes">
-      <span class="palette-label" id="palette-name">Ember</span>
+      <span class="palette-label" id="palette-name">Mint</span>
       <div class="swatches">
-        <button class="swatch" type="button" data-set-palette="ember" data-label="Ember" style="--sw:#E8704A" aria-label="Obsidian Ember palette" aria-pressed="true" title="Obsidian Ember (1)"></button>
-        <button class="swatch" type="button" data-set-palette="pine" data-label="Pine" style="--sw:#47CCA7" aria-label="Midnight Pine palette" aria-pressed="false" title="Midnight Pine (2)"></button>
+        <button class="swatch" type="button" data-set-palette="mint" data-label="Mint" style="--sw:#4BE0B4" aria-label="Mint Green palette" aria-pressed="true" title="Mint Green (1)"></button>
+        <button class="swatch" type="button" data-set-palette="ember" data-label="Ember" style="--sw:#E8704A" aria-label="Obsidian Ember palette" aria-pressed="false" title="Obsidian Ember (2)"></button>
         <button class="swatch" type="button" data-set-palette="cobalt" data-label="Cobalt" style="--sw:#6E9DFF" aria-label="Abyssal Cobalt palette" aria-pressed="false" title="Abyssal Cobalt (3)"></button>
         <button class="swatch" type="button" data-set-palette="plum" data-label="Plum" style="--sw:#CE84F4" aria-label="Velvet Plum palette" aria-pressed="false" title="Velvet Plum (4)"></button>
         <button class="swatch" type="button" data-set-palette="sandstone" data-label="Sandstone" style="--sw:#E2AE55" aria-label="Sandstone Gold palette" aria-pressed="false" title="Sandstone Gold (5)"></button>
@@ -992,10 +1028,10 @@ footer {
 <script type="module">
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const paletteOrder = ["ember", "pine", "cobalt", "plum", "sandstone"];
+  const paletteOrder = ["mint", "ember", "cobalt", "plum", "sandstone"];
   const paletteNames = {
+    mint: "Mint",
     ember: "Ember",
-    pine: "Pine",
     cobalt: "Cobalt",
     plum: "Plum",
     sandstone: "Sandstone"
@@ -1012,14 +1048,14 @@ footer {
     pillTimer = window.setTimeout(() => livePill.classList.remove("show"), 1900);
   }
 
-  /* Playable dark color palettes */
+  /* Playable dark color palettes (v2 key defaults immediately to Mint) */
   const paletteLabel = document.getElementById("palette-name");
   const swatches = Array.from(document.querySelectorAll("[data-set-palette]"));
 
   function applyPalette(id, notify) {
     if (!paletteNames[id]) return;
     root.setAttribute("data-palette", id);
-    try { localStorage.setItem("ag-palette", id); } catch (e) {}
+    try { localStorage.setItem("ag-palette-v2", id); } catch (e) {}
     if (paletteLabel) paletteLabel.textContent = paletteNames[id];
     for (const btn of swatches) {
       btn.setAttribute("aria-pressed", btn.dataset.setPalette === id ? "true" : "false");
@@ -1027,7 +1063,7 @@ footer {
     if (notify) announce("Palette: " + paletteNames[id]);
   }
 
-  applyPalette(root.getAttribute("data-palette") || "ember", false);
+  applyPalette(root.getAttribute("data-palette") || "mint", false);
 
   for (const btn of swatches) {
     btn.addEventListener("click", () => applyPalette(btn.dataset.setPalette, true));
@@ -1284,7 +1320,143 @@ footer {
     });
   }
 
+  /*
+   * Directional Searchlight Spotlight & Optical Cast Text Shadows
+   * Smoothly tracks pointer position (with gentle hero idle beam on load/touch/reduced-motion)
+   * and casts crisp directional umbra + penumbra shadows away from the light beam on visible text.
+   */
+  const litTargets = Array.from(
+    document.querySelectorAll(".hero h1, .hero-lead, .section-title, .tech-name, .product-head h3, .thesis, .connect-val")
+  );
+  const SPOT_RADIUS = 540;
+  let spotTargetX = Math.round(window.innerWidth * 0.32);
+  let spotTargetY = 230;
+  let spotX = spotTargetX;
+  let spotY = spotTargetY;
+  let spotRaf = 0;
+  let spotFallback = 0;
+  let spotDirty = true;
+
+  function clearSpotFrame() {
+    if (spotRaf) {
+      window.cancelAnimationFrame(spotRaf);
+      spotRaf = 0;
+    }
+    if (spotFallback) {
+      window.clearTimeout(spotFallback);
+      spotFallback = 0;
+    }
+  }
+
+  function paintSearchlight(lx, ly) {
+    root.style.setProperty("--spot-x", lx.toFixed(1) + "px");
+    root.style.setProperty("--spot-y", ly.toFixed(1) + "px");
+
+    const vh = window.innerHeight;
+    for (const el of litTargets) {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > vh + 120) {
+        if (el.dataset.lit === "1") {
+          el.style.textShadow = "";
+          el.dataset.lit = "";
+        }
+        continue;
+      }
+
+      const ex = rect.left + rect.width * 0.5;
+      const ey = rect.top + rect.height * 0.5;
+      const dx = ex - lx;
+      const dy = ey - ly;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist >= SPOT_RADIUS) {
+        if (el.dataset.lit === "1") {
+          el.style.textShadow = "";
+          el.dataset.lit = "";
+        }
+        continue;
+      }
+
+      const t = 1 - dist / SPOT_RADIUS;
+      const strength = t * (2 - t);
+      const nx = dx / (dist + 42);
+      const ny = dy / (dist + 42);
+      const castLen = Math.min(22, 5 + (dist / SPOT_RADIUS) * 18);
+      const sx = nx * castLen;
+      const sy = ny * castLen;
+      const blur = 7 + (dist / SPOT_RADIUS) * 10;
+
+      el.style.textShadow =
+        (sx * 0.38).toFixed(1) + "px " + (sy * 0.38).toFixed(1) + "px 2px rgba(0, 0, 0, " + (0.94 * strength).toFixed(2) + "), " +
+        sx.toFixed(1) + "px " + sy.toFixed(1) + "px " + blur.toFixed(1) + "px rgba(0, 0, 0, " + (0.78 * strength).toFixed(2) + "), " +
+        (sx * 1.48).toFixed(1) + "px " + (sy * 1.48).toFixed(1) + "px 20px rgba(0, 0, 0, " + (0.48 * strength).toFixed(2) + "), " +
+        (-nx * 0.9).toFixed(1) + "px " + (-ny * 0.9).toFixed(1) + "px 0px color-mix(in srgb, var(--accent-2) " + Math.round(28 * strength) + "%, transparent)";
+      el.dataset.lit = "1";
+    }
+  }
+
+  function stepSearchlight() {
+    clearSpotFrame();
+    const dx = spotTargetX - spotX;
+    const dy = spotTargetY - spotY;
+    const moving = Math.hypot(dx, dy) > 0.45;
+
+    if (moving) {
+      spotX += dx * 0.2;
+      spotY += dy * 0.2;
+      paintSearchlight(spotX, spotY);
+      spotDirty = false;
+      scheduleSpotFrame();
+    } else if (spotDirty) {
+      spotX = spotTargetX;
+      spotY = spotTargetY;
+      paintSearchlight(spotX, spotY);
+      spotDirty = false;
+    }
+  }
+
+  function scheduleSpotFrame() {
+    if (spotRaf || spotFallback) return;
+    const run = () => {
+      clearSpotFrame();
+      stepSearchlight();
+    };
+    spotRaf = window.requestAnimationFrame(run);
+    spotFallback = window.setTimeout(run, 20);
+  }
+
+  function refreshSearchlight() {
+    spotDirty = true;
+    if (reducedMotion.matches) {
+      paintSearchlight(spotTargetX, spotTargetY);
+      spotDirty = false;
+      return;
+    }
+    scheduleSpotFrame();
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    if (reducedMotion.matches || e.pointerType === "touch") return;
+    spotTargetX = e.clientX;
+    spotTargetY = e.clientY;
+    refreshSearchlight();
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (reducedMotion.matches) {
+      spotTargetX = Math.round(window.innerWidth * 0.32);
+      spotTargetY = 230;
+    }
+    refreshSearchlight();
+  }, { passive: true });
+
+  window.addEventListener("scroll", () => {
+    refreshSearchlight();
+  }, { passive: true });
+
   updateScrollProgress();
+  paintSearchlight(spotX, spotY);
+  spotDirty = false;
 </script>
 </body>
 </html>
