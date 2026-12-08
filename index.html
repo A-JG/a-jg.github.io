@@ -1,33 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="ember">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexander Grigorovich | Applied AI &amp; Forward Deployed Engineer</title>
-<meta name="description" content="Self-directed builder turning messy operational bottlenecks into production RAG, MCP, verified document pipelines, and offline-first field software.">
+<meta name="description" content="Self-directed builder turning messy operational bottlenecks into formally verified AI systems, multi-tenant Postgres security, voice agents, and offline-first field software.">
 <meta property="og:title" content="Alexander Grigorovich | Applied AI &amp; Forward Deployed Engineer" />
-<meta property="og:description" content="Self-directed builder turning messy operational bottlenecks into production RAG, MCP, verified document pipelines, and offline-first field software." />
+<meta property="og:description" content="Self-directed builder turning messy operational bottlenecks into formally verified AI systems, multi-tenant Postgres security, voice agents, and offline-first field software." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://a-jg.github.io/" />
 <meta property="og:image" content="https://a-jg.github.io/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://a-jg.github.io/assets/og-image.png" />
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <script>
-  /* Apply the saved color scheme and audience lens before first paint. */
+  /* Apply saved dark palette before first paint. */
   (function () {
-    var root = document.documentElement;
-    function read(key) {
-      try {
-        var raw = localStorage.getItem(key);
-        if (raw == null) return null;
-        try { var parsed = JSON.parse(raw); return typeof parsed === "string" ? parsed : (parsed && parsed.value) || null; } catch (e) { return raw; }
-      } catch (e) { return null; }
-    }
-    var scheme = read("ag-color-scheme");
-    root.setAttribute("data-color-scheme", scheme === "light" || scheme === "dark" ? scheme : "system");
-    var lens = read("ag-lens");
-    root.setAttribute("data-lens", lens === "eng" || lens === "ops" ? lens : "all");
+    var valid = { ember: 1, pine: 1, cobalt: 1, plum: 1, sandstone: 1 };
+    try {
+      var saved = localStorage.getItem("ag-palette");
+      if (saved && valid[saved]) {
+        document.documentElement.setAttribute("data-palette", saved);
+      }
+    } catch (e) {}
   })();
 </script>
 <script type="module" src="https://ui-sdk.dev/web.js"></script>
@@ -35,1958 +30,1274 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 @layer ui-sdk;
 
-/* Tokens. Every color is a light-dark() pair, so ui-sdk and this page follow one color-scheme switch. */
+/* Single dark mode with 5 playable high-contrast palettes */
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#F8F7F4, #111110);
-  --paper-2: light-dark(#EFEDE7, #191917);
-  --paper-3: light-dark(#E5E2D9, #22211E);
-  --ink: light-dark(#141413, #ECE9E2);
-  --ink-2: light-dark(#45433E, #BDB9B0);
-  --ink-3: light-dark(#66635C, #949089);
-  --rule: light-dark(#D6D2C9, #2F2E2B);
-  --rule-strong: light-dark(#141413, #ECE9E2);
-  --signal: light-dark(#C8340E, #FF6A3D);
-  --on-signal: light-dark(#F8F7F4, #111110);
-  --signal-wash: light-dark(#F7E4DB, #2B1812);
-  --cobalt: light-dark(#1D47C9, #8EA6FF);
-  --cobalt-wash: light-dark(#E3E8F8, #161B2F);
-  --slab: light-dark(#141413, #000000);
-  --close-bg: light-dark(#141413, #1E1D1A);
-  --close-ink: #F3F1EA;
-  --close-ink-2: #C9C5BA;
-  --close-signal: #FF6A3D;
-  --signal-text: light-dark(#A82A08, #FF6A3D);
+  color-scheme: dark;
+
+  --bg: #0D0E10;
+  --surface: #15171B;
+  --surface-2: #1C1F25;
+  --ink: #F2EFE9;
+  --ink-2: #B9B5AC;
+  --ink-3: #8E8A82;
+  --border: rgba(242, 239, 233, 0.11);
+  --border-strong: rgba(242, 239, 233, 0.24);
+  --accent: #E8704A;
+  --accent-2: #F0AC6B;
+  --accent-soft: rgba(232, 112, 74, 0.14);
+  --accent-glow: rgba(232, 112, 74, 0.16);
+  --glow-2: rgba(240, 172, 107, 0.09);
 
   --f-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --gutter: clamp(16px, 4vw, 48px);
-  --bar-h: 60px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-w: 1080px;
+  --gutter: clamp(20px, 4.5vw, 48px);
+  --nav-h: 64px;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* ui-sdk tokens, restated in this page's palette */
-  --ui-background: var(--paper);
+  --scroll-v: 0;
+  --scroll-p: 0;
+
+  /* Map ui-sdk tokens cleanly to active dark palette */
+  --ui-background: var(--bg);
   --ui-foreground: var(--ink);
-  --ui-muted: var(--paper-2);
+  --ui-muted: var(--surface);
   --ui-muted-foreground: var(--ink-3);
-  --ui-border: var(--rule);
-  --ui-input: var(--rule-strong);
-  --ui-primary: var(--ink);
-  --ui-primary-foreground: var(--paper);
-  --ui-ring: var(--signal);
-  --ui-ring-border: var(--signal);
-  --ui-overlay: light-dark(rgb(20 20 19 / 0.38), rgb(0 0 0 / 0.62));
-  --ui-radius: 0;
+  --ui-border: var(--border);
+  --ui-input: var(--border-strong);
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: var(--bg);
+  --ui-ring: var(--accent);
+  --ui-ring-border: var(--accent);
+  --ui-radius: 10px;
   --ui-font-sans: var(--f-sans);
   --ui-font-mono: var(--f-mono);
-  --ui-font-size: 0.9375rem;
 }
-:root[data-color-scheme="light"] { color-scheme: light; }
-:root[data-color-scheme="dark"] { color-scheme: dark; }
+
+:root[data-palette="pine"] {
+  --bg: #0A110F;
+  --surface: #111B18;
+  --surface-2: #172520;
+  --ink: #EEF4F1;
+  --ink-2: #AFC2BA;
+  --ink-3: #839990;
+  --border: rgba(238, 244, 241, 0.11);
+  --border-strong: rgba(238, 244, 241, 0.24);
+  --accent: #47CCA7;
+  --accent-2: #8CE0C8;
+  --accent-soft: rgba(71, 204, 167, 0.14);
+  --accent-glow: rgba(71, 204, 167, 0.16);
+  --glow-2: rgba(140, 224, 200, 0.08);
+}
+
+:root[data-palette="cobalt"] {
+  --bg: #0A0D16;
+  --surface: #111624;
+  --surface-2: #182034;
+  --ink: #EDF1FA;
+  --ink-2: #AEB8D0;
+  --ink-3: #828FA9;
+  --border: rgba(237, 241, 250, 0.11);
+  --border-strong: rgba(237, 241, 250, 0.25);
+  --accent: #6E9DFF;
+  --accent-2: #A6C2FF;
+  --accent-soft: rgba(110, 157, 255, 0.15);
+  --accent-glow: rgba(110, 157, 255, 0.17);
+  --glow-2: rgba(166, 194, 255, 0.09);
+}
+
+:root[data-palette="plum"] {
+  --bg: #100C14;
+  --surface: #191320;
+  --surface-2: #231B2D;
+  --ink: #F4EEF8;
+  --ink-2: #C2B5CD;
+  --ink-3: #9587A3;
+  --border: rgba(244, 238, 248, 0.11);
+  --border-strong: rgba(244, 238, 248, 0.24);
+  --accent: #CE84F4;
+  --accent-2: #F0AAD6;
+  --accent-soft: rgba(206, 132, 244, 0.15);
+  --accent-glow: rgba(206, 132, 244, 0.16);
+  --glow-2: rgba(240, 170, 214, 0.09);
+}
+
+:root[data-palette="sandstone"] {
+  --bg: #110F0C;
+  --surface: #1A1712;
+  --surface-2: #242019;
+  --ink: #F5F0E6;
+  --ink-2: #C5BCA9;
+  --ink-3: #988F7D;
+  --border: rgba(245, 240, 230, 0.11);
+  --border-strong: rgba(245, 240, 230, 0.24);
+  --accent: #E2AE55;
+  --accent-2: #D48C63;
+  --accent-soft: rgba(226, 174, 85, 0.15);
+  --accent-glow: rgba(226, 174, 85, 0.16);
+  --glow-2: rgba(212, 140, 99, 0.09);
+}
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--bar-h) + 24px); -webkit-text-size-adjust: 100%; }
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 28px);
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--f-sans);
   font-size: 1.0625rem;
-  line-height: 1.55;
-  font-feature-settings: "ss01", "cv11";
-  text-rendering: optimizeLegibility;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  transition: background-color 480ms var(--ease), color 360ms var(--ease);
 }
-img, svg { display: block; max-width: 100%; }
-a { color: inherit; }
-p { margin: 0; }
-h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
-ul, ol, dl, dd { margin: 0; padding: 0; }
-li { list-style: none; }
-button { font: inherit; color: inherit; }
-::selection { background: var(--signal); color: var(--on-signal); }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-[hidden] { display: none !important; }
 
-.vh {
-  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+/* Subtle ambient glow that floats gently with scroll momentum and palette shifts */
+.ambient {
+  position: fixed;
+  inset: -12vh -8vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48vw 42vh at 18% calc(16% + var(--scroll-p) * 18%), var(--accent-glow), transparent 70%),
+    radial-gradient(44vw 38vh at 84% calc(72% - var(--scroll-p) * 20%), var(--glow-2), transparent 72%);
+  transform: translate3d(0, calc(var(--scroll-v) * -14px), 0);
+  transition: background 600ms var(--ease);
+  will-change: transform;
 }
-.mono { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; font-feature-settings: "zero"; }
-.num { font-variant-numeric: tabular-nums lining-nums; }
-.sig { color: var(--signal); }
-.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
 
-.skip-link {
-  position: absolute; left: 12px; top: -100px; z-index: 100;
-  background: var(--ink); color: var(--paper); padding: 12px 16px;
-  font-family: var(--f-mono); font-size: 0.8125rem; text-decoration: none;
+/* Scroll progress hairline */
+.progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
 }
-.skip-link:focus { top: 12px; }
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p));
+  will-change: transform;
+}
 
-/* Buttons and links, drawn as instrument controls */
-.btn {
-  display: inline-flex; align-items: center; gap: 0.6em;
-  min-height: 44px; padding: 0 1.05rem;
-  border: 1px solid var(--rule-strong); border-radius: 0;
-  background: transparent; color: var(--ink);
-  font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;
-  text-decoration: none; cursor: pointer;
-  transition: background-color 160ms, color 160ms, translate 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+/* Minimal sticky header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 480ms var(--ease), border-color 400ms var(--ease);
 }
-.btn:hover { background: var(--ink); color: var(--paper); }
-.btn:active { translate: 1px 1px; }
-.btn--signal { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
-.btn--signal:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--signal); translate: -2px -2px; }
-.btn svg { width: 16px; height: 16px; flex: none; }
-.link {
-  color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
-  text-decoration-color: var(--signal);
-  transition: text-decoration-thickness 120ms, color 120ms;
-}
-.link:hover { text-decoration-thickness: 3px; }
 
-/* ---------- Workbench bar ---------- */
-.bar {
-  position: sticky; top: 0; z-index: 40;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule-strong);
+.topbar-inner {
+  max-width: var(--max-w);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
-.bar__inner { display: flex; align-items: center; gap: 12px; height: var(--bar-h); }
-.wordmark { display: flex; align-items: baseline; gap: 10px; text-decoration: none; margin-right: auto; min-width: 0; }
-.wordmark__mark {
-  font-family: var(--f-display); font-weight: 800; font-size: 1.45rem; line-height: 1;
-  font-variation-settings: "opsz" 144; letter-spacing: -0.02em;
-}
-.wordmark__mark span { color: var(--signal); }
-.wordmark__sub { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-search {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 40px; padding: 0 8px 0 12px; min-width: 15rem;
-  border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink-3);
-  font-family: var(--f-sans); font-size: 0.9rem; cursor: pointer; border-radius: 0;
-  transition: border-color 150ms, color 150ms;
-}
-.bar-search:hover { border-color: var(--rule-strong); color: var(--ink); }
-.bar-search svg { width: 16px; height: 16px; flex: none; }
-.bar-search__label { margin-right: auto; }
-ui-dialog-shortcut, .kbd {
-  display: inline-flex; align-items: center; min-height: 22px; padding: 0 6px;
-  border: 1px solid var(--rule); background: var(--paper);
-  font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-2); letter-spacing: 0.04em;
-}
-.bar-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 40px; min-width: 40px; padding: 0 12px;
-  border: 1px solid var(--rule-strong); background: transparent; color: var(--ink); cursor: pointer;
-  font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 0;
-  transition: background-color 150ms, color 150ms;
-}
-.bar-btn:hover { background: var(--ink); color: var(--paper); }
-.bar-btn svg { width: 16px; height: 16px; flex: none; }
 
-/* ---------- Segmented controls (theme, lens, RAG stages) ---------- */
-ui-segmented-control {
-  position: relative; display: inline-flex; isolation: isolate;
-  padding: 3px; gap: 0;
-  border: 1px solid var(--rule-strong); background: var(--paper);
-  border-radius: 0;
-}
-ui-segmented-control-item {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 34px; padding: 0 12px; cursor: pointer; user-select: none;
-  font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;
-  color: var(--ink-2); background: transparent; border: 0; border-radius: 0;
-  transition: color 200ms;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
-ui-segmented-control-item:hover { color: var(--ink); }
-ui-segmented-control-item[data-checked] { color: var(--paper); }
-ui-segmented-control-item:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; z-index: 1; }
-ui-segmented-control-item svg { width: 15px; height: 15px; }
-ui-segmented-control-indicator {
-  position: absolute; z-index: -1;
-  top: var(--segmented-control-indicator-top);
-  left: var(--segmented-control-indicator-left);
-  width: var(--segmented-control-indicator-width);
-  height: var(--segmented-control-indicator-height);
-  background: var(--ink); border: 0; border-radius: 0; box-shadow: none;
-  transition: left 320ms var(--ease-out), width 320ms var(--ease-out), top 320ms var(--ease-out), height 320ms var(--ease-out);
-}
-ui-segmented-control-indicator[data-activation-direction="none"] { transition: none; }
-.seg--signal ui-segmented-control-indicator { background: var(--signal); }
-.seg--signal ui-segmented-control-item[data-checked] { color: var(--on-signal); }
-.seg--bar ui-segmented-control-item { min-height: 32px; padding: 0 10px; }
 
-/* ---------- Section scaffolding (spec book) ---------- */
-.sec { border-top: 1px solid var(--rule-strong); padding-block: clamp(56px, 9vw, 120px); }
-.sec-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.sec-rail { display: flex; flex-direction: column; gap: 14px; }
-.sec-index { display: flex; gap: 12px; align-items: baseline; color: var(--ink-2); }
-.sec-index b { color: var(--signal); font-weight: 600; }
-.rail-meta { color: var(--ink-3); font-size: 0.66rem; line-height: 1.6; }
-.rail-meta span { color: var(--ink-2); text-transform: none; letter-spacing: 0.01em; }
-.lens-note {
-  font-family: var(--f-mono); font-size: 0.72rem; line-height: 1.5; color: var(--ink-2);
-  border-left: 3px solid var(--signal); padding: 6px 0 6px 10px; max-width: 32ch;
-}
-html[data-lens="all"] .lens-note { display: none; }
-.sec-title {
-  font-family: var(--f-display); font-weight: 700; font-variation-settings: "opsz" 144;
-  font-size: clamp(2.1rem, 5.2vw, 4.4rem); line-height: 0.98; letter-spacing: -0.025em;
-  max-width: 17ch; text-wrap: balance;
-}
-.sec-title em { font-style: italic; font-weight: 400; color: var(--signal); }
-.sec-lede { margin-top: 22px; max-width: 62ch; color: var(--ink-2); font-size: 1.125rem; text-wrap: pretty; }
-@media (min-width: 960px) {
-  .sec-grid { grid-template-columns: 13.5rem minmax(0, 1fr); gap: 48px; }
-  .sec-rail { position: sticky; top: calc(var(--bar-h) + 32px); align-self: start; }
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  transition: background-color 400ms var(--ease), box-shadow 400ms var(--ease);
 }
 
-/* ---------- Hero ---------- */
-.hero { padding-top: clamp(28px, 5vw, 56px); }
-.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--ink-2); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-.hero-name {
-  font-family: var(--f-display); font-weight: 800; font-variation-settings: "opsz" 144;
-  font-size: clamp(3.1rem, 13.6vw, 8.6rem); line-height: 0.86; letter-spacing: -0.045em;
-  margin: clamp(18px, 2.6vw, 30px) 0 clamp(22px, 3vw, 34px);
-}
-.hero-name span { display: block; }
-.hero-name span + span { padding-left: clamp(0px, 9vw, 10rem); }
-.hero-name i { font-style: italic; font-weight: 300; color: var(--signal); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
-@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; } }
-.hero-lede {
-  font-family: var(--f-display); font-weight: 400; font-variation-settings: "opsz" 48;
-  font-size: clamp(1.45rem, 2.5vw, 2.05rem); line-height: 1.22; letter-spacing: -0.01em; text-wrap: pretty;
-}
-.hero-lede strong { font-weight: 700; }
-.hero-meta { margin-top: 28px; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--rule); }
-.hero-meta dt, .hero-meta dd { padding: 10px 0; border-bottom: 1px solid var(--rule); }
-.hero-meta dt { color: var(--ink-3); padding-right: 24px; }
-.hero-meta dd { font-size: 0.98rem; }
-.hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-mail { margin-top: 14px; font-family: var(--f-mono); font-size: 0.82rem; color: var(--ink-2); }
-
-.lens-panel { border: 1px solid var(--rule-strong); background: var(--paper); position: relative; }
-.lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; border-bottom: 1px solid var(--rule-strong); background: var(--paper-2); }
-.lens-head p { color: var(--ink-2); }
-.lens-head ui-segmented-control { max-width: 100%; }
-.focal { padding: 22px 22px 18px; display: grid; gap: 10px; border-bottom: 1px solid var(--rule); }
-.focal__kicker { color: var(--ink-2); }
-.focal__value {
-  font-family: var(--f-display); font-weight: 800; font-variation-settings: "opsz" 144;
-  font-size: clamp(3.4rem, 8.4vw, 7rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--signal);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.focal__mech { color: var(--ink-2); max-width: 54ch; font-size: 1.02rem; }
-.focal-swap { transition: opacity 220ms ease, translate 260ms var(--ease-out); }
-.focal-swap[data-out] { opacity: 0; translate: 0 8px; }
-.callouts { counter-reset: c; }
-.callouts li {
-  counter-increment: c; display: grid; grid-template-columns: 2.6rem 1fr; gap: 0;
-  padding: 11px 22px 11px 0; border-bottom: 1px solid var(--rule); font-size: 0.98rem; color: var(--ink);
-}
-.callouts li:last-child { border-bottom: 0; }
-.callouts li::before { content: counter(c, decimal-leading-zero); font-family: var(--f-mono); font-size: 0.72rem; color: var(--signal); padding: 4px 0 0 16px; }
-
-.strip { margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
-.strip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.strip li { padding: 18px 14px 16px 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: 4px; align-content: start; }
-.strip li:nth-child(2n) { border-right: 0; padding-left: 14px; }
-.strip b { font-family: var(--f-display); font-weight: 700; font-variation-settings: "opsz" 96; font-size: clamp(1.55rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
-.strip span { color: var(--ink-3); }
-@media (min-width: 900px) {
-  .strip ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .strip li { border-bottom: 0; }
-  .strip li:nth-child(2n) { border-right: 1px solid var(--rule); padding-left: 16px; }
-  .strip li + li { padding-left: 16px; }
-  .strip li:last-child { border-right: 0; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* ---------- Waterfall (execution trace) ---------- */
-.trace-meta { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule-strong); }
-.trace-meta > div { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; }
-.trace-meta b { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; line-height: 1.05; font-variation-settings: "opsz" 96; font-variant-numeric: lining-nums tabular-nums; }
-.trace-meta span { color: var(--ink-2); font-size: 0.95rem; }
-@media (min-width: 720px) {
-  .trace-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .trace-meta > div { padding: 16px 20px 16px 0; }
-  .trace-meta > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
-}
-.trace-frame { margin-top: 36px; border: 1px solid var(--rule-strong); background: var(--paper); }
-.trace-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--rule-strong); background: var(--paper-2); }
-.trace-toolbar__note { color: var(--ink-2); }
-.trace-toolbar__note b { color: var(--signal); font-weight: 600; }
-.trace-toolbar__actions { display: flex; gap: 8px; }
-.trace-toolbar .bar-btn { min-height: 36px; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; border-top: 1px solid var(--rule); color: var(--ink-2); }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i { width: 18px; height: 8px; display: inline-block; }
-.legend .k-det { background: var(--ink); }
-.legend .k-llm { background: var(--cobalt); }
-.legend .k-gate { background: var(--signal); }
-.legend .k-human { background: repeating-linear-gradient(90deg, var(--signal) 0 3px, transparent 3px 6px); border: 1px solid var(--signal); }
-
-ui-scroll-area.trace-scroll { position: relative; display: block; width: 100%; }
-.trace-scroll ui-scroll-area-viewport { width: 100%; }
-.trace-scroll ui-scroll-area-scrollbar { height: 10px; background: var(--paper-2); border-top: 1px solid var(--rule); }
-.trace-scroll ui-scroll-area-scrollbar:not([data-visible]) { display: none; }
-.trace-scroll ui-scroll-area-thumb { background: var(--ink-3); height: 100%; }
-
-ui-waterfall {
-  display: grid; min-width: 700px; position: relative; overflow: clip;
-  grid-template-columns: minmax(15.5rem, 19rem) 10.5rem minmax(16rem, 1fr);
-  font-family: var(--f-mono); font-size: 0.8rem;
-}
-ui-waterfall-header-row, ui-waterfall-row:not([hidden]) {
-  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch;
-}
-ui-waterfall-header-row { border-bottom: 1px solid var(--rule-strong); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.68rem; }
-ui-waterfall-column-header { display: flex; align-items: center; padding: 10px 14px; position: relative; }
-ui-waterfall-column-header[aria-label] { padding: 0; }
-ui-waterfall-axis { position: relative; display: block; width: 100%; height: 34px; }
-ui-waterfall-tick { position: absolute; top: 0; bottom: 0; inset-inline-start: var(--waterfall-tick); display: flex; align-items: center; padding-left: 5px; border-left: 1px solid var(--rule); white-space: nowrap; font-variant-numeric: tabular-nums; text-transform: none; }
-ui-waterfall-mark {
-  position: absolute; top: 0; bottom: 0; inset-inline-start: var(--waterfall-mark);
-  border-left: 2px solid var(--signal); color: var(--signal); padding: 2px 0 0 5px;
-  font-size: 0.62rem; z-index: 1; background: linear-gradient(90deg, var(--paper-2), transparent);
-}
-ui-waterfall-mark::after { content: ""; position: absolute; left: -2px; top: 100%; height: 2000px; border-left: 1px dashed var(--signal); pointer-events: none; }
-ui-waterfall-mark[data-outside] { display: none; }
-ui-waterfall-row { border-bottom: 1px solid var(--rule); cursor: pointer; position: relative; transition: background-color 160ms; }
-ui-waterfall-row:last-of-type { border-bottom: 0; }
-ui-waterfall-row:hover { background: var(--paper-2); }
-ui-waterfall-row[data-selected] { background: var(--signal-wash); }
-ui-waterfall-row[data-selected]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--signal); }
-ui-waterfall-row:focus-visible, ui-waterfall-row :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
-ui-waterfall-row-header {
-  display: flex; align-items: center; gap: 6px; min-height: 46px;
-  padding: 0 10px 0 calc(14px + (var(--waterfall-level, 1) - 1) * 18px);
-  color: var(--ink); font-weight: 500; white-space: nowrap;
-}
-ui-waterfall-row:not([data-branch]) ui-waterfall-row-header { padding-left: calc(14px + 22px + (var(--waterfall-level, 1) - 1) * 18px); }
-ui-waterfall-indicator { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; flex: none; transition: rotate 200ms var(--ease-out); }
-ui-waterfall-indicator[data-expanded] { rotate: 90deg; }
-ui-waterfall-indicator svg { width: 14px; height: 14px; }
-ui-waterfall-cell { display: flex; align-items: center; padding: 0 12px; color: var(--ink-2); font-size: 0.7rem; letter-spacing: 0.03em; }
-ui-waterfall-bar { position: relative; display: block; min-height: 46px; background-image: linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 20% 100%; background-position: 0 0; }
-ui-waterfall-bar::before {
-  content: ""; position: absolute; inset-block: 15px;
-  inset-inline-start: var(--waterfall-start); width: max(3px, var(--waterfall-size));
-  background: var(--ink);
-  transform-origin: left center;
-  transition: background-color 200ms;
-}
-ui-waterfall-row[data-kind="llm"] ui-waterfall-bar::before { background: var(--cobalt); }
-ui-waterfall-row[data-kind="gate"] ui-waterfall-bar::before { background: var(--signal); }
-ui-waterfall-row[data-kind="human"] ui-waterfall-bar::before { background: repeating-linear-gradient(90deg, var(--signal) 0 4px, transparent 4px 8px); outline: 1px solid var(--signal); outline-offset: -1px; }
-ui-waterfall-row[data-kind="root"] ui-waterfall-bar::before { inset-block: 20px; background: var(--ink-3); }
-.trace-frame[data-drawn] ui-waterfall-bar::before { animation: bar-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
-@keyframes bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-.span-detail { border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, 1fr); }
-.span-detail__head { padding: 18px 16px 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.span-detail__name { font-family: var(--f-mono); font-size: 1.05rem; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
-.span-detail__kind { color: var(--ink-3); }
-.span-detail dl { display: grid; grid-template-columns: minmax(0, 1fr); }
-.span-detail dl > div { padding: 12px 16px 16px; border-top: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; }
-.span-detail dt { color: var(--ink-3); }
-.span-detail dd { font-size: 1rem; color: var(--ink); text-wrap: pretty; }
-.span-detail .measured dt { color: var(--signal-text); }
-.span-detail .measured { background: var(--signal-wash); }
-@media (min-width: 820px) {
-  .span-detail dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .span-detail dl > div + div { border-left: 1px solid var(--rule); }
-  .span-detail dl > .measured { grid-column: 1 / -1; border-left: 0; }
+.nav-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 220ms var(--ease), background-color 220ms var(--ease);
 }
 
-/* ---------- Tabs (proof bench) ---------- */
-ui-tabs { display: block; margin-top: 36px; }
-ui-tabs-list {
-  position: relative; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
-  border-bottom: 1px solid var(--rule-strong);
-}
-ui-tabs-list::-webkit-scrollbar { display: none; }
-ui-tabs-tab { display: contents; }
-ui-tabs-tab > button {
-  display: inline-flex; align-items: baseline; gap: 10px; flex: none;
-  min-height: 52px; padding: 0 20px 0 0; margin-right: 22px;
-  background: transparent; border: 0; border-radius: 0; cursor: pointer;
-  font-family: var(--f-sans); font-weight: 600; font-size: 1.02rem; color: var(--ink-3);
-  white-space: nowrap; transition: color 160ms;
-}
-ui-tabs-tab > button .mono { color: var(--ink-3); font-size: 0.68rem; }
-ui-tabs-tab > button:hover { color: var(--ink); }
-ui-tabs-tab > button[data-selected] { color: var(--ink); }
-ui-tabs-tab > button[data-selected] .mono { color: var(--signal); }
-ui-tabs-tab > button:focus-visible { outline-offset: -2px; }
-ui-tabs-indicator {
-  position: absolute; left: var(--active-tab-left); width: calc(var(--active-tab-width) - 20px);
-  bottom: 0; height: 3px; background: var(--signal);
-  transition: left 300ms var(--ease-out), width 300ms var(--ease-out);
-}
-ui-tabs-indicator[data-activation-direction="none"] { transition: none; }
-.tab-stack { display: grid; }
-.tab-stack > ui-tabs-panel { grid-area: 1 / 1; }
-ui-tabs-panel { display: block; padding-top: 32px; transition: opacity 260ms ease, translate 320ms var(--ease-out); }
-ui-tabs-panel[data-starting-style] { opacity: 0; translate: 0 10px; }
-ui-tabs-panel[data-ending-style] { opacity: 0; translate: 0 -6px; }
-ui-tabs-panel:focus-visible { outline-offset: 6px; }
-.panel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
-@media (min-width: 1100px) { .panel-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
-.panel-aside { border-top: 3px solid var(--ink); padding-top: 14px; display: grid; gap: 14px; align-content: start; }
-.panel-aside p { color: var(--ink-2); }
-.panel-aside .decision { color: var(--ink); font-family: var(--f-display); font-size: 1.35rem; line-height: 1.2; font-variation-settings: "opsz" 48; }
-
-/* Meters */
-.meter-group { display: grid; gap: 4px; padding: 18px 0 22px; border-top: 1px solid var(--rule-strong); }
-.meter-group + .meter-group { margin-top: 6px; }
-.meter-group__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
-.meter-group__head h3 { font-family: var(--f-display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; font-variation-settings: "opsz" 48; letter-spacing: -0.01em; }
-.meter-group__head p { color: var(--ink-3); }
-ui-meter {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; padding: 8px 0;
-}
-ui-meter-label { font-size: 0.95rem; color: var(--ink-2); }
-ui-meter-value { font-family: var(--f-mono); font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
-ui-meter-track { position: relative; grid-column: 1 / -1; display: block; height: 14px; background: var(--paper-3); overflow: hidden; border-radius: 0; }
-ui-meter-indicator { position: absolute; inset-block: 0; left: 0; display: block; background: var(--ink); transition: width 1100ms var(--ease-out); }
-ui-meter.m-signal ui-meter-indicator { background: var(--signal); }
-ui-meter.m-cobalt ui-meter-indicator { background: var(--cobalt); }
-ui-meter.m-range ui-meter-track::after { content: ""; position: absolute; inset-block: 0; left: 98%; width: 2%; background: repeating-linear-gradient(135deg, var(--signal) 0 2px, transparent 2px 4px); }
-.meter-foot { color: var(--ink-3); font-size: 0.85rem; margin-top: 4px; }
-.people { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
-.people i { aspect-ratio: 1 / 1.25; background: var(--ink); display: block; transform-origin: bottom; }
-.people i.lead { background: var(--signal); }
-.people[data-drawn] i { animation: rise 520ms var(--ease-out) both; animation-delay: calc(var(--n) * 55ms); }
-@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-
-/* RAG stages */
-.stages-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-.stage { display: grid; gap: 0; border: 1px solid var(--rule-strong); }
-.stage__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding: 18px 18px 14px; border-bottom: 1px solid var(--rule-strong); }
-.stage__name { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.05; font-variation-settings: "opsz" 96; letter-spacing: -0.02em; }
-.verdict { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid currentColor; }
-.verdict--fail { color: var(--signal); }
-.verdict--pass { color: var(--cobalt); }
-.stage__cols { display: grid; grid-template-columns: minmax(0, 1fr); }
-.stage__cols > div { padding: 16px 18px 20px; display: grid; gap: 8px; align-content: start; }
-.stage__cols > div + div { border-top: 1px solid var(--rule); }
-.stage__cols h4 { color: var(--ink-3); }
-.stage__cols p { color: var(--ink); }
-@media (min-width: 760px) {
-  .stage__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage__cols > div + div { border-top: 0; border-left: 1px solid var(--rule); }
-}
-.stage-view { transition: opacity 220ms ease, translate 260ms var(--ease-out); }
-.stage-view[data-out] { opacity: 0; translate: 6px 0; }
-.flow { border-top: 1px solid var(--rule-strong); padding: 18px; display: grid; gap: 10px; font-family: var(--f-mono); font-size: 0.74rem; }
-.flow__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-items: stretch; }
-.flow__cell { border: 1px solid var(--rule-strong); padding: 10px 12px; background: var(--paper); display: grid; gap: 2px; }
-.flow__cell small { color: var(--ink-3); font-size: 0.68rem; text-transform: none; letter-spacing: 0; }
-.flow__cell--fuse { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.flow__cell--fuse small { color: color-mix(in oklab, var(--paper) 72%, var(--ink)); }
-.flow__cell--out { border-color: var(--signal); color: var(--signal); }
-.flow__arrow { color: var(--ink-3); text-align: center; line-height: 1; }
-@media (min-width: 760px) {
-  .flow__row--split { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.stage-next { margin-top: 16px; }
-
-/* ---------- Systems explorer (tree + dossier) ---------- */
-.explorer { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--rule-strong); }
-@media (min-width: 900px) { .explorer { grid-template-columns: 19rem minmax(0, 1fr); } }
-.explorer__nav { border-bottom: 1px solid var(--rule-strong); background: var(--paper-2); padding: 8px 0; }
-@media (min-width: 900px) { .explorer__nav { border-bottom: 0; border-right: 1px solid var(--rule-strong); } }
-.explorer__nav > p { padding: 8px 16px 10px; color: var(--ink-3); }
-ui-tree, ui-tree-item, ui-tree-group { width: 100%; max-width: none; }
-ui-tree { display: block; padding: 0; border: 0; }
-ui-tree-item { display: block; outline: none; }
-ui-tree-group { display: flex; flex-direction: column; gap: 0; margin: 0; }
-ui-tree-item-label {
-  display: flex; align-items: center; gap: 8px; min-height: 44px; height: auto;
-  padding: 0 14px 0 calc(10px + (var(--tree-level, 1) - 1) * 22px);
-  cursor: pointer; color: var(--ink-2); font-size: 0.96rem; position: relative;
-  transition: background-color 140ms, color 140ms;
-}
-ui-tree-item-label[data-level="1"] { color: var(--ink); font-weight: 600; font-family: var(--f-sans); }
-ui-tree-item-label:hover { background: var(--paper-3); color: var(--ink); }
-ui-tree-item-label[data-selected] { background: var(--ink); color: var(--paper); }
-ui-tree-item-label[data-selected] .tree-code { color: var(--paper); opacity: 0.75; }
-ui-tree-item:focus-visible > ui-tree-item-label { outline: 2px solid var(--signal); outline-offset: -2px; }
-ui-tree-item-indicator { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; flex: none; transition: rotate 200ms var(--ease-out); }
-ui-tree-item-indicator[data-expanded] { rotate: 90deg; }
-ui-tree-item-indicator svg { width: 13px; height: 13px; }
-.tree-code { margin-left: auto; font-family: var(--f-mono); font-size: 0.66rem; color: var(--ink-3); letter-spacing: 0.05em; }
-.tree-leaf-pad { display: inline-block; width: 20px; flex: none; }
-.dossier { padding: clamp(18px, 3vw, 34px); min-width: 0; }
-.dossier article { display: grid; gap: 18px; }
-.dossier article[data-entering] { animation: dossier-in 380ms var(--ease-out) both; }
-@keyframes dossier-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
-.dossier__meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink-3); }
-.dossier__meta .status { color: var(--signal); }
-.dossier h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1; letter-spacing: -0.025em; font-variation-settings: "opsz" 144; }
-.dossier h3 + p, .dossier .body { font-size: 1.08rem; color: var(--ink-2); max-width: 64ch; text-wrap: pretty; }
-.spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); }
-.spec > div { padding: 12px 12px 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
-.spec > div:nth-child(2n) { padding-left: 12px; border-left: 1px solid var(--rule); }
-.spec b { font-family: var(--f-display); font-weight: 700; font-size: 1.7rem; line-height: 1.05; font-variation-settings: "opsz" 96; font-variant-numeric: lining-nums tabular-nums; }
-.spec span { color: var(--ink-2); font-size: 0.9rem; }
-@media (min-width: 1200px) {
-  .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .spec > div { padding-left: 12px; border-left: 1px solid var(--rule); }
-  .spec > div:nth-child(4n + 1) { padding-left: 0; border-left: 0; }
-}
-.points { display: grid; border-top: 1px solid var(--rule); }
-.points li { padding: 11px 0 11px 22px; border-bottom: 1px solid var(--rule); position: relative; max-width: 72ch; }
-.points li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 9px; height: 2px; background: var(--signal); }
-.dossier__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.ip-note { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-2); border-left: 3px solid var(--cobalt); padding: 6px 0 6px 10px; }
-
-/* Hover card */
-ui-hover-card-content {
-  width: min(20rem, calc(100vw - 32px)); max-width: none; padding: 16px; gap: 8px;
-  background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong);
-  box-shadow: 6px 6px 0 var(--slab);
-  transform-origin: var(--transform-origin);
-  transition: opacity 160ms, scale 200ms var(--ease-out);
-}
-ui-hover-card-content[data-starting-style], ui-hover-card-content[data-ending-style] { opacity: 0; scale: 0.97; }
-ui-hover-card-content .mono { color: var(--ink-3); }
-ui-hover-card-content strong { font-family: var(--f-mono); font-size: 0.9rem; }
-
-/* ---------- Timeline (arc) ---------- */
-ui-timeline { display: block; margin-top: 40px; border-top: 1px solid var(--rule-strong); }
-ui-timeline-item {
-  display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 14px;
-  padding: 22px 0 24px; position: relative; outline: none;
-}
-ui-timeline-item + ui-timeline-item { border-top: 1px solid var(--rule); }
-ui-timeline-item:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
-ui-timeline-marker { grid-column: 1; grid-row: 1 / span 3; width: 14px; height: 14px; margin-top: 8px; border: 2px solid var(--ink); background: var(--paper); justify-self: center; position: relative; z-index: 1; }
-ui-timeline-item[data-current] ui-timeline-marker { background: var(--signal); border-color: var(--signal); }
-ui-timeline-connector { position: absolute; left: 10px; top: 46px; bottom: -22px; width: 2px; background: var(--rule); }
-ui-timeline-item[data-last] ui-timeline-connector, ui-timeline-item:last-child ui-timeline-connector { display: none; }
-ui-timeline-time { grid-column: 2; order: -1; }
-ui-timeline-time time { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
-ui-timeline-title { grid-column: 2; display: block; }
-ui-timeline-title h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.08; letter-spacing: -0.02em; font-variation-settings: "opsz" 96; margin-top: 4px; }
-.tl-org { grid-column: 2; color: var(--ink-2); font-size: 0.98rem; margin-top: 2px; }
-ui-timeline-description { grid-column: 2; display: block; margin-top: 10px; color: var(--ink-2); max-width: 66ch; text-wrap: pretty; }
-.tl-proof { display: inline-block; margin-top: 10px; font-family: var(--f-mono); font-size: 0.74rem; color: var(--signal); letter-spacing: 0.03em; }
-ui-timeline-item ui-collapsible { grid-column: 2; display: block; margin-top: 12px; }
-@media (min-width: 900px) {
-  ui-timeline-item { grid-template-columns: 11rem 22px minmax(0, 1fr); column-gap: 22px; }
-  ui-timeline-time { grid-column: 1; grid-row: 1 / span 3; order: 0; padding-top: 10px; }
-  ui-timeline-marker { grid-column: 2; }
-  ui-timeline-connector { left: calc(11rem + 22px + 10px); }
-  ui-timeline-title, .tl-org, ui-timeline-description, ui-timeline-item ui-collapsible { grid-column: 3; }
-}
-.collapse-btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
-  border: 1px solid var(--rule-strong); background: transparent; cursor: pointer; border-radius: 0;
-  font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
-}
-.collapse-btn:hover { background: var(--paper-2); }
-.collapse-btn svg { width: 12px; height: 12px; transition: rotate 200ms var(--ease-out); }
-.collapse-btn[data-open] svg { rotate: 180deg; }
-ui-collapsible-panel { display: block; overflow: hidden; height: var(--collapsible-panel-height); transition: height 280ms var(--ease-out); color: var(--ink-2); font-size: 0.98rem; }
-ui-collapsible-panel[data-starting-style], ui-collapsible-panel[data-ending-style] { height: 0; }
-ui-collapsible-panel .points { margin-top: 12px; }
-
-/* ---------- How I work ---------- */
-.rules { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule-strong); }
-.rule { padding: 24px 0 28px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; position: relative; }
-.rule__n { font-family: var(--f-display); font-weight: 300; font-style: italic; font-size: clamp(3.2rem, 6vw, 5.4rem); line-height: 0.8; color: var(--signal); font-variation-settings: "opsz" 144; font-variant-numeric: lining-nums; }
-.rule h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.55rem, 2.8vw, 2.3rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: "opsz" 96; }
-.rule p { color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
-.rule h3 + p { margin-top: 10px; }
-.rule .proof { font-family: var(--f-mono); font-size: 0.78rem; color: var(--ink); letter-spacing: 0.02em; border-top: 1px solid var(--rule); padding-top: 10px; }
-.rule .proof b { color: var(--signal); font-weight: 600; }
-@media (min-width: 900px) {
-  .rule { grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 15rem); column-gap: 32px; align-items: start; }
-  .rule .proof { border-top: 0; border-left: 1px solid var(--rule); padding: 4px 0 0 16px; }
+.nav-links a:hover,
+.nav-links a[aria-current="true"] {
+  color: var(--ink);
+  background: var(--surface-2);
 }
 
-/* Lens emphasis: matching items get a signal rule and a flag; nothing is dimmed. */
-[data-lens-tag] { position: relative; }
-.lens-flag { display: none; font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal); }
-html[data-lens="eng"] [data-lens-tag~="eng"] > .lens-flag,
-html[data-lens="ops"] [data-lens-tag~="ops"] > .lens-flag,
-html[data-lens="eng"] [data-lens-tag~="eng"] .lens-flag--deep,
-html[data-lens="ops"] [data-lens-tag~="ops"] .lens-flag--deep { display: inline-block; }
-html[data-lens="eng"] .rule[data-lens-tag~="eng"],
-html[data-lens="ops"] .rule[data-lens-tag~="ops"],
-html[data-lens="eng"] ui-timeline-item[data-lens-tag~="eng"],
-html[data-lens="ops"] ui-timeline-item[data-lens-tag~="ops"] { box-shadow: inset 4px 0 0 var(--signal); padding-left: 18px; background: linear-gradient(90deg, var(--signal-wash), transparent 60%); }
-html[data-lens="eng"] ui-tree-item-label[data-lens-tag~="eng"]:not([data-selected]),
-html[data-lens="ops"] ui-tree-item-label[data-lens-tag~="ops"]:not([data-selected]) { box-shadow: inset 3px 0 0 var(--signal); }
-html[data-lens="eng"] ui-tabs-tab[data-lens-tag~="eng"] > button::after,
-html[data-lens="ops"] ui-tabs-tab[data-lens-tag~="ops"] > button::after { content: ""; width: 7px; height: 7px; background: var(--signal); align-self: center; }
-
-/* ---------- Contact ---------- */
-.contact { border-top: 1px solid var(--rule-strong); background: var(--close-bg); color: var(--close-ink); padding-block: clamp(64px, 10vw, 140px); }
-.contact .sec-index { color: var(--close-ink-2); }
-.contact .sec-index b { color: var(--close-signal); }
-.contact__title { font-family: var(--f-display); font-weight: 800; font-variation-settings: "opsz" 144; font-size: clamp(2.6rem, 8vw, 7.6rem); line-height: 0.92; letter-spacing: -0.04em; max-width: 14ch; margin-top: 20px; text-wrap: balance; }
-.contact__title em { font-style: italic; font-weight: 300; color: var(--close-signal); }
-.contact__lede { margin-top: 26px; max-width: 56ch; font-size: 1.15rem; color: var(--close-ink-2); }
-.contact__actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; }
-.contact .btn { border-color: var(--close-ink); color: var(--close-ink); }
-.contact .btn:hover { background: var(--close-ink); color: #141413; }
-.contact .btn--signal { background: var(--close-signal); border-color: var(--close-signal); color: #141413; }
-.contact .btn--signal:hover { background: var(--close-ink); color: #141413; border-color: var(--close-ink); box-shadow: 4px 4px 0 var(--close-signal); }
-.contact :focus-visible { outline-color: var(--close-signal); }
-.colophon { border-top: 1px solid var(--rule-strong); padding-block: 26px 34px; }
-.colophon__inner { display: grid; gap: 10px; color: var(--ink-3); }
-.colophon__inner p { max-width: 80ch; font-size: 0.9rem; }
-@media (min-width: 900px) { .colophon__inner { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
-
-/* ---------- Command palette (dialog + command) ---------- */
-ui-dialog-backdrop { background: var(--ui-overlay); transition: opacity 200ms; }
-ui-dialog-backdrop[data-starting-style], ui-dialog-backdrop[data-ending-style] { opacity: 0; }
-ui-dialog-content.palette {
-  position: fixed; inset: 0; margin: min(12vh, 110px) auto auto; height: fit-content; max-height: calc(100dvh - 48px);
-  width: min(40rem, calc(100vw - 24px)); padding: 0; display: flex; flex-direction: column;
-  background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 0;
-  box-shadow: 8px 8px 0 var(--slab);
-  transition: opacity 180ms ease, translate 260ms var(--ease-out), scale 260ms var(--ease-out);
+.nav-links a[aria-current="true"] {
+  color: var(--accent);
 }
-ui-dialog-content.palette[data-starting-style], ui-dialog-content.palette[data-ending-style] { opacity: 0; translate: 0 14px; scale: 0.985; }
-ui-dialog-content.palette[data-ending-style] { transition-duration: 140ms; }
-.palette__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
-ui-dialog-title { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; margin: 0; }
-.palette__esc { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink-2); cursor: pointer; border-radius: 0; }
-.palette__esc:hover { background: var(--ink); color: var(--paper); }
-ui-command { display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: none; padding: 0; border: 0; background: transparent; }
-ui-command-empty:not([data-empty]) { display: none; }
-.palette__search { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--rule-strong); }
-.palette__search svg { width: 18px; height: 18px; color: var(--signal); flex: none; }
-ui-command-input { display: block; flex: 1; border: 0; padding: 0; }
-ui-command-input input:focus-visible { outline: none; }
-.palette__search:focus-within { box-shadow: inset 0 -2px 0 var(--signal); }
-ui-command-input input {
-  width: 100%; min-height: 56px; border: 0; outline: none; box-shadow: none; background: transparent; color: var(--ink);
-  font-family: var(--f-display); font-size: 1.35rem; font-variation-settings: "opsz" 36; padding: 0;
-}
-ui-command-input input::placeholder { color: var(--ink-3); }
-ui-command-empty { padding: 22px 16px; color: var(--ink-3); font-family: var(--f-mono); font-size: 0.8rem; }
-ui-command-list { display: block; max-height: min(26rem, 56dvh); overflow-y: auto; padding: 6px 0 30px; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent); mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
-ui-command-group { display: block; }
-ui-command-group-label { display: block; padding: 12px 16px 6px; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-ui-command-item {
-  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; cursor: pointer;
-  font-size: 0.98rem; color: var(--ink); border-left: 3px solid transparent; border-radius: 0;
-}
-ui-command-item[data-highlighted] { background: var(--paper-2); border-left-color: var(--signal); }
-ui-command-item[data-disabled] { opacity: 0.5; }
-ui-command-item-icon { display: inline-flex; width: 18px; justify-content: center; color: var(--ink-3); font-family: var(--f-mono); font-size: 0.72rem; }
-ui-command-item-icon svg { width: 15px; height: 15px; }
-ui-command-item[data-highlighted] ui-command-item-icon { color: var(--signal); }
-ui-command-item mark { background: transparent; color: var(--signal); font-weight: 700; }
-ui-command-item .hint { margin-left: auto; font-family: var(--f-mono); font-size: 0.66rem; color: var(--ink-3); letter-spacing: 0.05em; text-transform: uppercase; }
-ui-command-separator { display: block; height: 1px; background: var(--rule); margin: 6px 0; }
 
-/* ---------- Walkthroughs drawer ---------- */
-ui-drawer-backdrop { background: var(--ui-overlay); }
-ui-drawer-backdrop[data-closed], ui-drawer-backdrop[data-ending-style] { pointer-events: none; }
-ui-drawer-content.wt {
-  width: min(31rem, calc(100vw - 28px)); height: 100dvh; max-height: 100dvh;
-  background: var(--paper); color: var(--ink); border-left: 1px solid var(--rule-strong); border-radius: 0;
-  display: flex; flex-direction: column; padding: 0; box-shadow: -10px 0 0 var(--slab);
+/* Playable palette switcher */
+.palette-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
 }
-.wt__head { padding: 20px 72px 16px 20px; border-bottom: 1px solid var(--rule-strong); display: grid; gap: 10px; position: relative; }
-ui-drawer-title { font-family: var(--f-display); font-weight: 700; font-size: 2.2rem; line-height: 1; letter-spacing: -0.03em; font-variation-settings: "opsz" 144; margin: 0; }
-ui-drawer-description { color: var(--ink-2); font-size: 0.98rem; margin: 0; }
-.wt__head > ui-drawer-close > button { position: absolute; top: 14px; right: 14px; }
-.wt__close button { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--rule-strong); background: transparent; cursor: pointer; border-radius: 0; }
-.wt__close button:hover { background: var(--ink); color: var(--paper); }
-.wt__close svg { width: 16px; height: 16px; }
-.wt__list { flex: 1; min-height: 0; overflow-y: auto; counter-reset: wt; }
-.wt__item { padding: 20px; border-bottom: 1px solid var(--rule); display: grid; gap: 8px; counter-increment: wt; }
-.wt__item::before { content: "Walkthrough " counter(wt, decimal-leading-zero); font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-.wt__item h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; line-height: 1.12; letter-spacing: -0.01em; font-variation-settings: "opsz" 48; }
-.wt__item p { color: var(--ink-2); font-size: 0.97rem; }
-.wt-status { display: flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); }
-.wt-status::before { content: ""; width: 8px; height: 8px; background: var(--signal); flex: none; }
-.wt-status[data-state="upcoming"]::before { background: transparent; border: 1.5px solid var(--ink-3); }
-.wt-status[data-state="recording"]::before { animation: pulse 0.8s ease-in-out infinite alternate; }
-@keyframes pulse { from { opacity: 1; } to { opacity: 0.25; } }
-.local-cue { font-family: var(--f-mono); font-size: 0.7rem; line-height: 1.5; color: var(--cobalt); border: 1px dashed var(--cobalt); padding: 8px 10px; background: var(--cobalt-wash); }
-.wt__foot { padding: 14px 20px 20px; border-top: 1px solid var(--rule-strong); color: var(--ink-3); font-size: 0.85rem; }
 
-/* ---------- Toasts ---------- */
-ui-toast-region { position: fixed; z-index: 60; inset: auto 16px 16px auto; margin: 0; padding: 0; width: min(22rem, calc(100vw - 32px)); max-width: none; height: var(--toast-front-height); display: block; overflow: visible; border: 0; background: transparent; text-align: start; }
-ui-toast-region > ol { display: block; position: relative; height: 100%; margin: 0; padding: 0; }
-ui-toast-region[data-expanded] { height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 10px); }
-ui-toast {
-  --y: calc(var(--toast-index) * -10px);
-  position: absolute; inset-inline: 0; bottom: 0; z-index: calc(100 - var(--toast-index));
-  overflow: hidden; height: var(--toast-height);
-  translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
-  scale: calc(1 - var(--toast-index) * 0.04);
-  transition-property: translate, scale, opacity, height; transition-duration: 380ms; transition-timing-function: var(--ease-out);
-  user-select: none; display: flex; flex-wrap: nowrap; gap: 12px; align-items: flex-start; text-align: start; border-radius: 0; font-size: 0.9rem;
-  background: var(--ink); color: var(--paper); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--signal);
-  padding: 14px 16px;
+.palette-label {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  min-width: 72px;
+  text-align: right;
+  user-select: none;
 }
-ui-toast:not([data-front], [data-expanded]) { height: var(--toast-front-height); }
-ui-toast[data-expanded] { --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * 10px)); scale: 1; }
-ui-toast[data-starting-style] { transition: none; }
-ui-toast[data-starting-style][data-front] { --y: 120%; }
-ui-toast:is([data-starting-style]:not([data-front]), [data-ending-style]) { opacity: 0; }
-ui-toast[data-swiping] { transition: none; }
-ui-toast::before { content: ""; width: 8px; height: 8px; margin-top: 6px; background: var(--signal); flex: none; }
-.toast-text { display: grid; gap: 2px; min-width: 0; flex: 1 1 auto; }
-.toast-text > * { flex: none; order: 0; }
-ui-toast-title { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
-ui-toast-description { font-size: 0.9rem; color: color-mix(in oklab, var(--paper) 80%, var(--ink)); overflow-wrap: anywhere; }
 
-.approx { font-family: var(--f-mono); font-style: normal; font-weight: 500; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); vertical-align: 0.5em; margin-right: 0.35em; }
-.trace-swipe { display: none; }
+.swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
 
-/* ---------- Motion safety ---------- */
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: var(--sw);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.swatch:hover {
+  transform: scale(1.18);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.swatch[aria-pressed="true"] {
+  transform: scale(1.15);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--sw);
+}
+
+.swatch:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Main float wrapper */
+main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Section transitions and floating inertia */
+.band {
+  position: relative;
+  padding: clamp(68px, 11vh, 116px) 0;
+  transform: translate3d(0, calc(var(--scroll-v) * -9px), 0);
+  will-change: transform;
+}
+
+.band + .band {
+  border-top: 1px solid var(--border);
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transform: scaleX(0.25);
+  transition: transform 850ms var(--ease), opacity 700ms var(--ease);
+  pointer-events: none;
+}
+
+.band + .band.in-view::before {
+  opacity: 0.72;
+  transform: scaleX(1);
+}
+
+.reveal {
+  opacity: 0.12;
+  transform: translate3d(0, 20px, 0) scale(0.99);
+  transition:
+    opacity 460ms var(--ease),
+    transform 520ms var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.in-view .reveal,
+.reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hero */
+.hero {
+  padding-top: clamp(56px, 9vh, 96px);
+  padding-bottom: clamp(60px, 9vh, 96px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+
+.hero h1 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-2);
+  font-weight: 400;
+}
+
+.hero-lead {
+  font-size: clamp(1.08rem, 1.8vw, 1.24rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 58ch;
+  margin: 0 0 34px;
+}
+
+/* Social link row */
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 52px;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    transform 240ms var(--ease),
+    border-color 240ms var(--ease),
+    background-color 240ms var(--ease),
+    color 240ms var(--ease);
+}
+
+.link-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.link-pill.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.link-pill.primary:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--bg);
+}
+
+.link-pill svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Technologies built headline grid */
+.section-kicker {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.section-title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.section-sub {
+  color: var(--ink-2);
+  margin: 0 0 32px;
+  max-width: 56ch;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tech-card {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    opacity 460ms var(--ease),
+    transform 460ms var(--ease),
+    border-color 280ms var(--ease),
+    background-color 340ms var(--ease);
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--surface-2);
+}
+
+.tech-name {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.tech-desc {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin: 0;
+  line-height: 1.48;
+}
+
+/* Product theses */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    opacity 460ms var(--ease),
+    transform 460ms var(--ease),
+    border-color 280ms var(--ease),
+    background-color 340ms var(--ease),
+    box-shadow 340ms var(--ease);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: var(--surface-2);
+  box-shadow: 0 18px 44px -26px var(--accent-glow);
+}
+
+.product-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.product-head h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.42rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.status-tag {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+.thesis {
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin: 0 0 10px;
+  line-height: 1.48;
+  font-weight: 500;
+}
+
+.mechanism {
+  font-size: 0.93rem;
+  color: var(--ink-2);
+  margin: 0;
+  line-height: 1.52;
+}
+
+.product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.stack-line {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.product-link {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.product-link:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Compact prior ops line */
+.ops-note {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.52;
+}
+
+.ops-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Connect band */
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.connect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition:
+    opacity 460ms var(--ease),
+    transform 420ms var(--ease),
+    border-color 260ms var(--ease),
+    background-color 300ms var(--ease);
+}
+
+.connect-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.connect-label {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.connect-val {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+footer {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 54px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: var(--ink-3);
+}
+
+.scroll-hint {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+.top-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease), color 220ms var(--ease);
+}
+
+.top-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Floating status pill for palette / copy feedback */
+.live-pill {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+}
+
+.live-pill.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 900px) {
+  .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products-grid { grid-template-columns: 1fr; }
+  .connect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .palette-label { display: none; }
+  .topbar-inner { gap: 10px; }
+  .brand { font-size: 0.94rem; gap: 8px; }
+  .palette-dock { padding: 5px 8px; gap: 0; }
+  .swatches { gap: 6px; }
+  .swatch { width: 15px; height: 15px; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .connect-grid { grid-template-columns: 1fr; }
+  .product-card { padding: 22px 20px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
-  ui-toast { transition-property: opacity; }
-}
-
-/* ---------- Small screens ---------- */
-@media (max-width: 720px) {
-  :root { --bar-h: 58px; }
-  .bar__inner { gap: 8px; }
-  .wordmark__sub, .bar-search__label, .bar-btn__label { display: none; }
-  .bar-search { min-width: 0; padding: 0 10px; min-height: 44px; }
-  .bar-search ui-dialog-shortcut { display: none; }
-  .bar-btn { min-height: 44px; min-width: 44px; padding: 0 10px; }
-  .seg--bar ui-segmented-control-item { min-height: 44px; min-width: 44px; padding: 0 10px; }
-  .seg--bar { padding: 2px; }
-  .bar-search { min-width: 44px; justify-content: center; }
-  .wordmark { min-height: 44px; min-width: 44px; align-items: center; }
-  .trace-toolbar .bar-btn { min-height: 44px; }
-  .seg--bar .seg-text { display: none; }
-  ui-segmented-control-item { min-height: 40px; }
-  .lens-head ui-segmented-control { width: 100%; flex-direction: column; }
-  .lens-head ui-segmented-control-item { justify-content: flex-start; min-height: 44px; padding: 0 12px; }
-  .btn { min-height: 46px; }
-  .hero-meta { grid-template-columns: 1fr; }
-  .hero-meta dt { border-bottom: 0; padding-bottom: 0; }
-  .callouts li { grid-template-columns: 2.2rem 1fr; padding-right: 14px; }
-  .callouts li::before { padding-left: 12px; }
-  .focal { padding: 18px 16px 16px; }
-  ui-waterfall { min-width: 580px; grid-template-columns: 14.75rem minmax(16rem, 1fr); font-size: 0.68rem; }
-  ui-waterfall-cell, ui-waterfall-column-header:nth-child(2) { display: none; }
-  ui-waterfall-row-header { padding-left: calc(8px + (var(--waterfall-level, 1) - 1) * 10px); padding-right: 6px; gap: 2px; }
-  ui-waterfall-row:not([data-branch]) ui-waterfall-row-header { padding-left: calc(8px + 22px + (var(--waterfall-level, 1) - 1) * 10px); }
-  .trace-swipe { display: block; padding: 8px 14px; border-top: 1px solid var(--rule); color: var(--ink-3); }
-  .palette__esc { min-height: 44px; min-width: 44px; }
-  ui-tabs-list { flex-direction: column; overflow: visible; border-bottom: 1px solid var(--rule-strong); }
-  ui-tabs-tab > button { width: 100%; min-height: 50px; margin: 0; padding: 0 0 0 16px; border-top: 1px solid var(--rule); font-size: 1rem; }
-  ui-tabs-indicator { left: 0; width: 3px; top: var(--active-tab-top); height: var(--active-tab-height); bottom: auto; transition: top 300ms var(--ease-out), height 300ms var(--ease-out); }
-}
-@media (min-width: 721px) {
-  .seg--bar .seg-icon { display: none; }
+  .ambient,
+  .band,
+  .reveal {
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
 }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<ui-preferences></ui-preferences>
+<div class="ambient" aria-hidden="true"></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
 
-<header class="bar">
-  <div class="wrap bar__inner">
-    <a class="wordmark" href="#top" aria-label="Alexander Grigorovich, back to top">
-      <span class="wordmark__mark" aria-hidden="true">AG<span>.</span></span>
-      <span class="wordmark__sub mono">Field manual / rev 2026.11</span>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" data-jump="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Alexander Grigorovich</span>
     </a>
 
-    <ui-dialog id="palette">
-      <ui-dialog-trigger shortcut="mod+k">
-        <button type="button" class="bar-search" aria-label="Open command palette">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <span class="bar-search__label">Jump to a section or run a command</span>
-          <ui-dialog-shortcut></ui-dialog-shortcut>
-        </button>
-      </ui-dialog-trigger>
-      <ui-dialog-backdrop hidden></ui-dialog-backdrop>
-      <ui-dialog-content class="palette" initial-focus="#cmd-input" hidden>
-        <div class="palette__head">
-          <ui-dialog-title>Command palette</ui-dialog-title>
-          <ui-dialog-close><button type="button" class="palette__esc mono" aria-label="Close command palette">Esc</button></ui-dialog-close>
-        </div>
-        <ui-command id="cmd">
-          <div class="palette__search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <ui-command-input><input id="cmd-input" aria-label="Search commands" placeholder="Try “trace”, “dark” or “email”" autocomplete="off" spellcheck="false"></ui-command-input>
-          </div>
-          <ui-command-empty>No command matches that.</ui-command-empty>
-          <ui-command-list>
-            <ui-command-group>
-              <ui-command-group-label>Jump to</ui-command-group-label>
-              <ui-command-item value="go:top" keywords="hero,home,start,name"><ui-command-item-icon>00</ui-command-item-icon><ui-command-item-text>Top of the file</ui-command-item-text></ui-command-item>
-              <ui-command-item value="go:trace" keywords="waterfall,pipeline,invoice,permit,verifier"><ui-command-item-icon>01</ui-command-item-icon><ui-command-item-text>Execution trace</ui-command-item-text></ui-command-item>
-              <ui-command-item value="go:bench" keywords="eval,meters,receipts,rag,tabs,proof"><ui-command-item-icon>02</ui-command-item-icon><ui-command-item-text>Proof and eval bench</ui-command-item-text></ui-command-item>
-              <ui-command-item value="go:systems" keywords="actual factual,first mate,tree,dossier,projects"><ui-command-item-icon>03</ui-command-item-icon><ui-command-item-text>Systems explorer</ui-command-item-text></ui-command-item>
-              <ui-command-item value="go:arc" keywords="timeline,experience,resume,background,education"><ui-command-item-icon>04</ui-command-item-icon><ui-command-item-text>Cross-domain arc</ui-command-item-text></ui-command-item>
-              <ui-command-item value="go:rules" keywords="approach,principles,how i work"><ui-command-item-icon>05</ui-command-item-icon><ui-command-item-text>How I work</ui-command-item-text></ui-command-item>
-              <ui-command-item value="go:contact" keywords="hire,reach,close"><ui-command-item-icon>06</ui-command-item-icon><ui-command-item-text>Contact</ui-command-item-text></ui-command-item>
-            </ui-command-group>
-            <ui-command-separator></ui-command-separator>
-            <ui-command-group>
-              <ui-command-group-label>Audience lens</ui-command-group-label>
-              <ui-command-item value="lens:all" keywords="everything,default"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></ui-command-item-icon><ui-command-item-text>Lens: All work</ui-command-item-text></ui-command-item>
-              <ui-command-item value="lens:eng" keywords="cto,engineering,technical"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></ui-command-item-icon><ui-command-item-text>Lens: Engineering leaders</ui-command-item-text></ui-command-item>
-              <ui-command-item value="lens:ops" keywords="coo,operations,strategy,adoption"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></ui-command-item-icon><ui-command-item-text>Lens: Ops and strategy leaders</ui-command-item-text></ui-command-item>
-            </ui-command-group>
-            <ui-command-separator></ui-command-separator>
-            <ui-command-group>
-              <ui-command-group-label>Actions</ui-command-group-label>
-              <ui-command-item value="theme:light" keywords="mode,appearance,paper"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></ui-command-item-icon><ui-command-item-text>Switch to light theme</ui-command-item-text></ui-command-item>
-              <ui-command-item value="theme:dark" keywords="mode,appearance,night"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></ui-command-item-icon><ui-command-item-text>Switch to dark theme</ui-command-item-text></ui-command-item>
-              <ui-command-item value="walkthroughs" keywords="video,demo,recording,drawer"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M14 4v16"/></svg></ui-command-item-icon><ui-command-item-text>Open walkthroughs</ui-command-item-text></ui-command-item>
-              <ui-command-item value="copy-email" keywords="mail,contact,address"><ui-command-item-icon>@</ui-command-item-icon><ui-command-item-text>Copy email address</ui-command-item-text></ui-command-item>
-              <ui-command-item value="open:github" keywords="code,repos,source"><ui-command-item-icon>↗</ui-command-item-icon><ui-command-item-text>Open GitHub</ui-command-item-text><span class="hint">github.com/A-JG</span></ui-command-item>
-              <ui-command-item value="open:linkedin" keywords="profile,social"><ui-command-item-icon>↗</ui-command-item-icon><ui-command-item-text>Open LinkedIn</ui-command-item-text></ui-command-item>
-              <ui-command-item value="open:firstmate" keywords="repo,android,voice"><ui-command-item-icon>↗</ui-command-item-icon><ui-command-item-text>Open the First Mate repo</ui-command-item-text></ui-command-item>
-            </ui-command-group>
-          </ui-command-list>
-        </ui-command>
-      </ui-dialog-content>
-    </ui-dialog>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#technologies" data-jump="#technologies">Technologies</a>
+      <a href="#products" data-jump="#products">Products</a>
+      <a href="#connect" data-jump="#connect">Connect</a>
+    </nav>
 
-    <ui-segmented-control id="theme-switch" class="seg--bar" aria-label="Color theme">
-      <ui-segmented-control-indicator></ui-segmented-control-indicator>
-      <ui-segmented-control-item value="light" aria-label="Light theme">
-        <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        <span class="seg-text">Light</span>
-      </ui-segmented-control-item>
-      <ui-segmented-control-item value="dark" aria-label="Dark theme">
-        <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        <span class="seg-text">Dark</span>
-      </ui-segmented-control-item>
-    </ui-segmented-control>
-
-    <ui-drawer-trigger for="walkthroughs">
-      <button type="button" class="bar-btn" aria-label="Walkthroughs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 9h18M8 5v4M16 5v4"/></svg>
-        <span class="bar-btn__label">Walkthroughs</span>
-      </button>
-    </ui-drawer-trigger>
+    <div class="palette-dock" role="group" aria-label="Playable dark color palettes">
+      <span class="palette-label" id="palette-name">Ember</span>
+      <div class="swatches">
+        <button class="swatch" type="button" data-set-palette="ember" data-label="Ember" style="--sw:#E8704A" aria-label="Obsidian Ember palette" aria-pressed="true" title="Obsidian Ember (1)"></button>
+        <button class="swatch" type="button" data-set-palette="pine" data-label="Pine" style="--sw:#47CCA7" aria-label="Midnight Pine palette" aria-pressed="false" title="Midnight Pine (2)"></button>
+        <button class="swatch" type="button" data-set-palette="cobalt" data-label="Cobalt" style="--sw:#6E9DFF" aria-label="Abyssal Cobalt palette" aria-pressed="false" title="Abyssal Cobalt (3)"></button>
+        <button class="swatch" type="button" data-set-palette="plum" data-label="Plum" style="--sw:#CE84F4" aria-label="Velvet Plum palette" aria-pressed="false" title="Velvet Plum (4)"></button>
+        <button class="swatch" type="button" data-set-palette="sandstone" data-label="Sandstone" style="--sw:#E2AE55" aria-label="Sandstone Gold palette" aria-pressed="false" title="Sandstone Gold (5)"></button>
+      </div>
+    </div>
   </div>
 </header>
 
-<main id="main">
+<main id="top">
+  <section class="band hero in-view" id="hero">
+    <p class="eyebrow reveal" style="--d:0ms">Forward Deployed Engineer &middot; Applied AI Systems</p>
+    <h1 class="reveal" style="--d:70ms">I build <em>verified AI systems</em> that hold up in messy operations.</h1>
+    <p class="hero-lead reveal" style="--d:140ms">
+      I walk into live workflows, cut broken steps before automating, and ship software backed by formal models, database security, and automated evals.
+    </p>
 
-  <!-- § 00 Hero and audience lens -->
-  <section class="hero" id="top" aria-labelledby="hero-name">
-    <div class="wrap">
-      <div class="hero-top mono">
-        <p><b class="sig">§ 00</b> / Operator file</p>
-        <p>Applied AI &amp; Forward Deployed Engineer</p>
+    <div class="social-row reveal" style="--d:210ms">
+      <a class="link-pill primary" href="https://x.com/BlessedMachine_" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>@BlessedMachine_</span>
+      </a>
+      <a class="link-pill" href="https://www.linkedin.com/in/alexander-grigorovich/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="link-pill" href="https://github.com/A-JG" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="link-pill" type="button" data-copy-email>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>alexander@grinnellhomes.com</span>
+      </button>
+    </div>
+
+    <div id="technologies">
+      <p class="section-kicker reveal" style="--d:250ms">Technologies Built</p>
+      <div class="tech-grid">
+        <article class="tech-card reveal" style="--d:290ms">
+          <h2 class="tech-name">Formal Verification</h2>
+          <p class="tech-desc">Quint temporal-logic specs and fast-check stateful property tests verifying sync and queue invariants.</p>
+        </article>
+        <article class="tech-card reveal" style="--d:340ms">
+          <h2 class="tech-name">Multi-Tenant Postgres RLS</h2>
+          <p class="tech-desc">Database-enforced row-level isolation and RBAC proven by exhaustive role-matrix suites.</p>
+        </article>
+        <article class="tech-card reveal" style="--d:390ms">
+          <h2 class="tech-name">Dual-Verifier Doc Pipelines</h2>
+          <p class="tech-desc">OCR and structured LLM extraction checked by deterministic grounding assertions with HITL routing.</p>
+        </article>
+        <article class="tech-card reveal" style="--d:440ms">
+          <h2 class="tech-name">Hybrid RAG &amp; MCP Servers</h2>
+          <p class="tech-desc">BM25 plus semantic retrieval wired through Model Context Protocol into live operational tooling.</p>
+        </article>
+        <article class="tech-card reveal" style="--d:490ms">
+          <h2 class="tech-name">Voice Agents &amp; CI Evals</h2>
+          <p class="tech-desc">Local Whisper pipelines, spoken confirmation gates, OpenTelemetry traces, and regression eval harnesses.</p>
+        </article>
+        <article class="tech-card reveal" style="--d:540ms">
+          <h2 class="tech-name">Offline Sync &amp; Compute Routing</h2>
+          <p class="tech-desc">SQLite outbox sync for dead-zone field work and Tailscale orchestration across Linux nodes.</p>
+        </article>
       </div>
-      <h1 class="hero-name" id="hero-name"><span>Alexander</span> <span>Grigorovich<i>.</i></span></h1>
+    </div>
+  </section>
 
-      <div class="hero-grid">
-        <div class="hero-left">
-          <p class="hero-lede">Self-directed builder turning obvious operational bottlenecks <strong>into working software and AI tools</strong> that operators trust because every result is measured.</p>
-          <dl class="hero-meta">
-            <dt class="mono">Base</dt><dd>Des Moines, IA</dd>
-            <dt class="mono">Range</dt><dd>Open to travel, and to relocation for the right role</dd>
-            <dt class="mono">Now</dt><dd>Builder, Actual Factual (pre-sales field operations platform)</dd>
-          </dl>
-          <div class="hero-actions">
-            <button type="button" class="btn btn--signal" data-copy-email>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg>
-              Copy email
-            </button>
-            <a class="btn" href="https://github.com/A-JG" rel="noopener">GitHub</a>
-            <a class="btn" href="https://www.linkedin.com/in/alexander-grigorovich" rel="noopener">LinkedIn</a>
+  <section class="band" id="products">
+    <p class="section-kicker reveal" style="--d:0ms">Products &amp; Theses</p>
+    <h2 class="section-title reveal" style="--d:70ms">What I am building</h2>
+    <p class="section-sub reveal" style="--d:130ms">
+      Each project starts from a concrete operational failure mode and a clear thesis about what deterministic software should own.
+    </p>
+
+    <div class="products-grid">
+      <article class="product-card reveal" style="--d:180ms">
+        <div>
+          <div class="product-head">
+            <h3>Actual Factual</h3>
+            <span class="status-tag">Pre-Sales</span>
           </div>
-          <p class="hero-mail">Or write to <a class="link" href="mailto:alexander@grinnellhomes.com">alexander@grinnellhomes.com</a></p>
+          <p class="thesis">Field crews should never lose work in dead zones or carry the business in their heads.</p>
+          <p class="mechanism">Offline-first SQLite outbox sync checked with Quint and fast-check, multi-tenant Postgres RLS across 109 tables and 6,104 matrix cells, and grounded HITL intake.</p>
         </div>
-
-        <div class="hero-right lens-panel">
-          <div class="lens-head">
-            <p class="mono" id="lens-label">Read this file as</p>
-            <ui-segmented-control id="lens-switch" class="seg--signal" aria-label="Audience lens" default-value="all">
-              <ui-segmented-control-indicator></ui-segmented-control-indicator>
-              <ui-segmented-control-item value="all">All work</ui-segmented-control-item>
-              <ui-segmented-control-item value="eng">Engineering leaders</ui-segmented-control-item>
-              <ui-segmented-control-item value="ops">Ops and strategy leaders</ui-segmented-control-item>
-            </ui-segmented-control>
-          </div>
-          <div class="focal-swap" id="focal-swap">
-            <div class="focal" aria-live="polite">
-              <p class="focal__kicker mono" id="focal-kicker">Job costing, per complete project</p>
-              <p class="focal__value num" id="focal-value">100h → 10h</p>
-              <p class="focal__mech" id="focal-mech">I simplified the costing workflow first, then put a dual-read document pipeline under it.</p>
-            </div>
-            <ol class="callouts" id="callouts" aria-label="Key proof for this lens">
-              <li>Estimating fell from 20 hours to 5 per bid.</li>
-              <li>98–100% accurate on high-confidence extractions across 225 labeled documents, at under $0.04 each.</li>
-              <li>A cheaper model passed all 87 proposal checks at about a third of the cost, so I migrated the generator to it.</li>
-              <li>About 12 people used my AI tools, most of them prompting a model for the first time.</li>
-              <li>Actual Factual, still pre-sales, runs row-level security on all 109 Postgres tables.</li>
-            </ol>
-          </div>
+        <div class="product-foot">
+          <span class="stack-line">TypeScript &middot; React Native &middot; Postgres RLS &middot; Quint</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="strip" aria-label="Measured readings">
-      <div class="wrap"><ul>
-        <li><b>100h → 10h</b><span class="mono">Job costing / project</span></li>
-        <li><b>20h → 5h</b><span class="mono">Estimating / bid</span></li>
-        <li><b>98–100%</b><span class="mono">High-confidence accuracy</span></li>
-        <li><b><i class="approx">under</i>$0.04</b><span class="mono">Per document read</span></li>
-        <li><b>87</b><span class="mono">Eval checks on model choice</span></li>
-        <li><b>12</b><span class="mono">First-time AI users</span></li>
-      </ul></div>
-    </div>
-  </section>
-
-  <!-- § 01 Execution trace -->
-  <section class="sec" id="trace" aria-labelledby="trace-h">
-    <div class="wrap sec-grid">
-      <header class="sec-rail">
-        <p class="sec-index mono"><b>§ 01</b> Execution trace</p>
-        <p class="rail-meta mono">Test set<br><span>225 labeled documents</span></p>
-        <p class="lens-note" data-lens-note="trace"></p>
-      </header>
-      <div class="sec-body">
-        <h2 class="sec-title" id="trace-h">Dual-verifier invoice and permit <em>triage</em></h2>
-        <p class="sec-lede">My managers worried about hallucinations, and they were right to. So nothing files itself on one read. Every invoice and permit is read two independent ways and checked against its own source text before a calibrated confidence gate routes it. Select any span to see how it fails and why it exists.</p>
-
-        <div class="trace-meta">
-          <div><b class="num"><i class="approx">about</i>5 hours</b><span>of manual filing saved per project</span></div>
-          <div><b class="num">98–100%</b><span>accurate on high-confidence outputs across 225 labeled test documents</span></div>
-          <div><b class="num"><i class="approx">under</i>$0.04</b><span>per document processed</span></div>
+      <article class="product-card reveal" style="--d:250ms">
+        <div>
+          <div class="product-head">
+            <h3>First Mate</h3>
+            <span class="status-tag">Open Source</span>
+          </div>
+          <p class="thesis">Coding agents should work hands-free without trading away safety gates or test discipline.</p>
+          <p class="mechanism">Voice interface over Tailscale running local Whisper transcription, spoken confirmation before risky actions, OpenTelemetry tracing, and a 180-case CI eval harness.</p>
         </div>
-
-        <div class="trace-frame" id="trace-frame">
-          <div class="trace-toolbar">
-            <p class="trace-toolbar__note mono"><b>Illustrative timing, not a benchmark.</b> Bars show order and overlap only.</p>
-            <div class="trace-toolbar__actions">
-              <button type="button" class="bar-btn" data-trace="expand">Expand all</button>
-              <button type="button" class="bar-btn" data-trace="collapse">Collapse</button>
-            </div>
-          </div>
-          <p class="trace-swipe mono">Swipe the trace sideways for the full timeline.</p>
-          <ui-scroll-area class="trace-scroll" type="auto">
-            <ui-scroll-area-viewport role="region" aria-label="Trace, scrolls sideways on small screens" tabindex="0">
-              <ui-scroll-area-content>
-                <ui-waterfall id="trace-wf" aria-label="Dual-verifier document triage trace, illustrative timing" default-expanded="triage_document,calibrated_confidence_gate" default-value="calibrated_confidence_gate">
-                  <ui-waterfall-header-row>
-                    <ui-waterfall-column-header>Span</ui-waterfall-column-header>
-                    <ui-waterfall-column-header>Reader</ui-waterfall-column-header>
-                    <ui-waterfall-column-header aria-label="Illustrative timeline">
-                      <ui-waterfall-axis max-ticks="5"></ui-waterfall-axis>
-                      <ui-waterfall-mark time="720">gate</ui-waterfall-mark>
-                    </ui-waterfall-column-header>
-                  </ui-waterfall-header-row>
-                </ui-waterfall>
-              </ui-scroll-area-content>
-            </ui-scroll-area-viewport>
-            <ui-scroll-area-scrollbar orientation="horizontal"><ui-scroll-area-thumb></ui-scroll-area-thumb></ui-scroll-area-scrollbar>
-          </ui-scroll-area>
-          <!-- Trace rows: appended in the same task that sets the waterfall items, as the ui-sdk docs do. -->
-          <template id="trace-rows">
-                  <ui-waterfall-row value="triage_document" data-kind="root" style="--i:0">
-                    <ui-waterfall-row-header><ui-waterfall-indicator><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></ui-waterfall-indicator>triage_document</ui-waterfall-row-header>
-                    <ui-waterfall-cell>pipeline</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="ingest_pdf" data-kind="det" style="--i:1">
-                    <ui-waterfall-row-header>ingest_pdf</ui-waterfall-row-header>
-                    <ui-waterfall-cell>io</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="layout_parser" data-kind="det" style="--i:2">
-                    <ui-waterfall-row-header>layout_parser</ui-waterfall-row-header>
-                    <ui-waterfall-cell>deterministic</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="llm_structured_extract" data-kind="llm" style="--i:3">
-                    <ui-waterfall-row-header>llm_structured_extract</ui-waterfall-row-header>
-                    <ui-waterfall-cell>LLM · JSON schema</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="deterministic_grounding_check" data-kind="det" style="--i:4">
-                    <ui-waterfall-row-header>deterministic_grounding_check</ui-waterfall-row-header>
-                    <ui-waterfall-cell>deterministic</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="calibrated_confidence_gate" data-kind="gate" style="--i:5">
-                    <ui-waterfall-row-header><ui-waterfall-indicator><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></ui-waterfall-indicator>calibrated_confidence_gate</ui-waterfall-row-header>
-                    <ui-waterfall-cell>gate</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="auto_file" data-kind="det" style="--i:6">
-                    <ui-waterfall-row-header>auto_file</ui-waterfall-row-header>
-                    <ui-waterfall-cell>route · high conf.</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-                  <ui-waterfall-row value="hitl_exception_queue" data-kind="human" style="--i:7">
-                    <ui-waterfall-row-header>hitl_exception_queue</ui-waterfall-row-header>
-                    <ui-waterfall-cell>route · a person</ui-waterfall-cell>
-                    <ui-waterfall-bar></ui-waterfall-bar>
-                  </ui-waterfall-row>
-          </template>
-          <div class="legend mono" aria-hidden="true">
-            <span><i class="k-det"></i>Deterministic</span>
-            <span><i class="k-llm"></i>LLM</span>
-            <span><i class="k-gate"></i>Confidence gate</span>
-            <span><i class="k-human"></i>Human decides</span>
-          </div>
-          <div class="span-detail" id="span-detail" aria-live="polite">
-            <div class="span-detail__head">
-              <p class="span-detail__name" id="sd-name">calibrated_confidence_gate</p>
-              <p class="span-detail__kind mono" id="sd-kind">Confidence gate</p>
-            </div>
-            <dl>
-              <div><dt class="mono">What it does</dt><dd id="sd-what"></dd></div>
-              <div><dt class="mono">Failure mode</dt><dd id="sd-fail"></dd></div>
-              <div><dt class="mono">Why it exists</dt><dd id="sd-why"></dd></div>
-              <div class="measured" id="sd-measured-wrap" hidden><dt class="mono">Measured</dt><dd id="sd-measured"></dd></div>
-            </dl>
-          </div>
+        <div class="product-foot">
+          <span class="stack-line">Python &middot; Whisper &middot; Tailscale &middot; OTel</span>
+          <a class="product-link" href="https://github.com/A-JG/first-mate" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <!-- § 02 Proof and eval bench -->
-  <section class="sec" id="bench" aria-labelledby="bench-h">
-    <div class="wrap sec-grid">
-      <header class="sec-rail">
-        <p class="sec-index mono"><b>§ 02</b> Proof and eval bench</p>
-        <p class="rail-meta mono">Basis<br><span>87 checks, hours on real jobs</span></p>
-        <p class="lens-note" data-lens-note="bench"></p>
-      </header>
-      <div class="sec-body">
-        <h2 class="sec-title" id="bench-h">Numbers I can defend in a room of <em>skeptics</em></h2>
-        <p class="sec-lede">Every figure on this bench came from real jobs or a fixed test set. Where I only have a ratio, I show the ratio.</p>
-
-        <ui-tabs id="bench-tabs" default-value="economics">
-          <ui-tabs-list aria-label="Proof bench">
-            <ui-tabs-tab value="economics" data-lens-tag="eng"><button type="button"><span class="mono">02.1</span>Model economics</button></ui-tabs-tab>
-            <ui-tabs-tab value="rag" data-lens-tag="eng"><button type="button"><span class="mono">02.2</span>Why naive RAG failed</button></ui-tabs-tab>
-            <ui-tabs-tab value="receipts" data-lens-tag="ops"><button type="button"><span class="mono">02.3</span>Measured receipts</button></ui-tabs-tab>
-            <ui-tabs-indicator></ui-tabs-indicator>
-          </ui-tabs-list>
-          <div class="tab-stack">
-            <ui-tabs-panel value="economics" keep-mounted>
-              <div class="panel-grid">
-                <div>
-                  <div class="meter-group">
-                    <div class="meter-group__head"><h3>Pass rate on the 87-test proposal harness</h3><p class="mono">Higher is better</p></div>
-                    <ui-meter value="0" data-target="100" data-format="pct"><ui-meter-label>Frontier model</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                    <ui-meter class="m-signal" value="0" data-target="100" data-format="pct"><ui-meter-label>Cheaper default</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                  </div>
-                  <div class="meter-group">
-                    <div class="meter-group__head"><h3>Relative token cost</h3><p class="mono">Frontier model = 100</p></div>
-                    <ui-meter value="0" data-target="100" data-format="cost"><ui-meter-label>Frontier model</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                    <ui-meter class="m-signal" value="0" data-target="33" data-format="cost"><ui-meter-label>Cheaper default</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                    <p class="meter-foot">The cost bar is a ratio from my token cost analysis, about one third, drawn at 33.</p>
-                  </div>
-                </div>
-                <aside class="panel-aside" aria-label="Notes on this panel">
-                  <p class="mono">Decision record</p>
-                  <p class="decision">Same score, a third of the bill. I migrated the proposal generator to the cheaper model.</p>
-                  <p>The generator returns JSON-schema structured output, so every proposal can be checked by machine. I wrote 87 checks against it, ran token cost analysis across models, and let the harness decide instead of a hunch about which model felt smarter.</p>
-                </aside>
-              </div>
-            </ui-tabs-panel>
-
-            <ui-tabs-panel value="rag" keep-mounted>
-              <div class="stages-head">
-                <p class="mono" id="stage-label">Three builds of the same knowledge base</p>
-                <ui-segmented-control id="stage-switch" aria-label="RAG design stage" default-value="s1">
-                  <ui-segmented-control-indicator></ui-segmented-control-indicator>
-                  <ui-segmented-control-item value="s1">Stage 1</ui-segmented-control-item>
-                  <ui-segmented-control-item value="s2">Stage 2</ui-segmented-control-item>
-                  <ui-segmented-control-item value="s3">Stage 3</ui-segmented-control-item>
-                </ui-segmented-control>
-              </div>
-              <div class="stage-view" id="stage-view">
-                <div class="stage" data-stage="s1">
-                  <div class="stage__top"><h3 class="stage__name">Naive contextual chunking</h3><span class="verdict verdict--fail mono">Failed on nuance</span></div>
-                  <div class="stage__cols">
-                    <div><h4 class="mono">What I built</h4><p>The textbook setup. Construction and building-code documentation split into contextual chunks, embedded, and searched by meaning.</p></div>
-                    <div><h4 class="mono">What broke</h4><p>Chunking erased the nuance and fine detail that made the documentation useful in the first place. The answers sounded right and carried less than the page did.</p></div>
-                  </div>
-                </div>
-                <div class="stage" data-stage="s2" hidden>
-                  <div class="stage__top"><h3 class="stage__name">Aggressive category indexing</h3><span class="verdict verdict--fail mono">Failed on humans</span></div>
-                  <div class="stage__cols">
-                    <div><h4 class="mono">What I built</h4><p>I over-corrected toward the machine. The wiki was indexed into categories tuned for retrieval, so an agent could find its way through it.</p></div>
-                    <div><h4 class="mono">What broke</h4><p>The wiki became nearly unusable for the people who had to read and maintain it. A knowledge base nobody reads goes stale.</p></div>
-                  </div>
-                </div>
-                <div class="stage" data-stage="s3" hidden>
-                  <div class="stage__top"><h3 class="stage__name">Dual-audience design</h3><span class="verdict verdict--pass mono">Works for both readers</span></div>
-                  <div class="stage__cols">
-                    <div><h4 class="mono">What I built</h4><p>Structured, human-readable notes that carry typed metadata properties, so the notes themselves form a knowledge graph. BM25 lexical search and semantic search run side by side, and Reciprocal Rank Fusion merges their rankings.</p></div>
-                    <div><h4 class="mono">Why it works</h4><p>People read the same notes the agent cites. A 4-tool MCP server serves section-level reads under token budgets and requires a citation on every answer. The code and envelope tools built on top saved about 10 hours of research per project.</p></div>
-                  </div>
-                  <div class="flow" aria-label="Stage 3 retrieval path">
-                    <div class="flow__row"><div class="flow__cell">429 notes<small>human-readable, typed metadata</small></div></div>
-                    <div class="flow__arrow" aria-hidden="true">↓</div>
-                    <div class="flow__row flow__row--split">
-                      <div class="flow__cell">BM25<small>exact terms</small></div>
-                      <div class="flow__cell">Semantic<small>by meaning</small></div>
-                      <div class="flow__cell">Metadata graph<small>typed properties</small></div>
-                    </div>
-                    <div class="flow__arrow" aria-hidden="true">↓</div>
-                    <div class="flow__row"><div class="flow__cell flow__cell--fuse">Reciprocal Rank Fusion<small>one merged ranking</small></div></div>
-                    <div class="flow__arrow" aria-hidden="true">↓</div>
-                    <div class="flow__row"><div class="flow__cell flow__cell--out">MCP server, 4 tools<small>section-level reads, token budgets, citations required</small></div></div>
-                  </div>
-                </div>
-              </div>
-              <button type="button" class="btn stage-next" id="stage-next">Next stage →</button>
-            </ui-tabs-panel>
-
-            <ui-tabs-panel value="receipts" keep-mounted>
-              <div class="panel-grid">
-                <div>
-                  <div class="meter-group">
-                    <div class="meter-group__head"><h3>Job costing, per complete project</h3><p class="mono">Hours, one scale for both pairs</p></div>
-                    <ui-meter max="100" value="0" data-target="100" data-format="hours"><ui-meter-label>Before</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                    <ui-meter class="m-signal" max="100" value="0" data-target="10" data-format="hours"><ui-meter-label>After</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                  </div>
-                  <div class="meter-group">
-                    <div class="meter-group__head"><h3>Estimating, per bid</h3><p class="mono">Same 100-hour scale</p></div>
-                    <ui-meter max="100" value="0" data-target="20" data-format="hours"><ui-meter-label>Before</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                    <ui-meter class="m-signal" max="100" value="0" data-target="5" data-format="hours"><ui-meter-label>After</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                  </div>
-                  <div class="meter-group">
-                    <div class="meter-group__head"><h3>Accuracy on high-confidence outputs</h3><p class="mono">225 labeled test documents</p></div>
-                    <ui-meter class="m-cobalt m-range" value="0" data-target="98" data-format="range"><ui-meter-label>Dual-verifier pipeline, under $0.04 per document</ui-meter-label><ui-meter-value></ui-meter-value><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter>
-                    <p class="meter-foot">The hatched end marks the measured range, from 98% to 100%.</p>
-                  </div>
-                  <div class="meter-group">
-                    <div class="meter-group__head"><h3>First-time AI users onboarded</h3><p class="mono">12 people</p></div>
-                    <div class="people" id="people" role="img" aria-label="12 people onboarded, including the vice president, the production manager and the estimator">
-                      <i class="lead" style="--n:0"></i><i class="lead" style="--n:1"></i><i class="lead" style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i>
-                    </div>
-                    <p class="meter-foot">The three signal marks are the vice president, the production manager and the estimator. Most of the 12 had never prompted a model before.</p>
-                  </div>
-                </div>
-                <aside class="panel-aside" aria-label="Notes on this panel">
-                  <p class="mono">How these were measured</p>
-                  <p class="decision">Hours on real jobs, accuracy on a labeled set I built before I trusted the pipeline.</p>
-                  <p>Job costing and estimating are hours per complete project and per bid in commercial construction operations in 2026. Accuracy is on high-confidence outputs only. Anything below the gate went to a person, which is the point.</p>
-                </aside>
-              </div>
-            </ui-tabs-panel>
+      <article class="product-card reveal" style="--d:320ms">
+        <div>
+          <div class="product-head">
+            <h3>Mokosh</h3>
+            <span class="status-tag">Self-Hosted</span>
           </div>
-        </ui-tabs>
-      </div>
-    </div>
-  </section>
-
-  <!-- § 03 Systems explorer -->
-  <section class="sec" id="systems" aria-labelledby="systems-h">
-    <div class="wrap sec-grid">
-      <header class="sec-rail">
-        <p class="sec-index mono"><b>§ 03</b> Systems explorer</p>
-        <p class="rail-meta mono">Scope<br><span>3 systems, 10 subsystems</span></p>
-        <p class="lens-note" data-lens-note="systems"></p>
-      </header>
-      <div class="sec-body">
-        <h2 class="sec-title" id="systems-h">Three dossiers, open to <em>inspection</em></h2>
-        <p class="sec-lede">One product in pre-sales, one open-source tool I use every day, and one anonymized set of systems from commercial construction operations. Pick a system, then a subsystem. Arrow keys work.</p>
-
-        <div class="explorer">
-          <nav class="explorer__nav" aria-label="Systems">
-            <p class="mono">Index</p>
-            <ui-tree id="systems-tree" aria-label="Systems and subsystems" default-expanded="af,fm,ops" default-value="af" activation="automatic" expand-on-press="false">
-              <ui-tree-item value="af">
-                <ui-tree-item-label><ui-tree-item-indicator><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></ui-tree-item-indicator>Actual Factual<span class="tree-code">AF</span></ui-tree-item-label>
-                <ui-tree-group>
-                  <ui-tree-item value="af-field"><ui-tree-item-label data-lens-tag="ops"><span class="tree-leaf-pad"></span>Offline field app<span class="tree-code">AF.1</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="af-data"><ui-tree-item-label data-lens-tag="eng"><span class="tree-leaf-pad"></span>109-table RLS data layer<span class="tree-code">AF.2</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="af-build"><ui-tree-item-label data-lens-tag="eng"><span class="tree-leaf-pad"></span>Specs and claims ledger<span class="tree-code">AF.3</span></ui-tree-item-label></ui-tree-item>
-                </ui-tree-group>
-              </ui-tree-item>
-              <ui-tree-item value="fm">
-                <ui-tree-item-label><ui-tree-item-indicator><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></ui-tree-item-indicator>First Mate<span class="tree-code">FM</span></ui-tree-item-label>
-                <ui-tree-group>
-                  <ui-tree-item value="fm-voice"><ui-tree-item-label><span class="tree-leaf-pad"></span>Voice to agent loop<span class="tree-code">FM.1</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="fm-eval"><ui-tree-item-label data-lens-tag="eng"><span class="tree-leaf-pad"></span>Routing eval gate<span class="tree-code">FM.2</span></ui-tree-item-label></ui-tree-item>
-                </ui-tree-group>
-              </ui-tree-item>
-              <ui-tree-item value="ops">
-                <ui-tree-item-label><ui-tree-item-indicator><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></ui-tree-item-indicator>Commercial operations AI<span class="tree-code">OPS</span></ui-tree-item-label>
-                <ui-tree-group>
-                  <ui-tree-item value="ops-retrieval"><ui-tree-item-label data-lens-tag="eng"><span class="tree-leaf-pad"></span>Hybrid retrieval and MCP<span class="tree-code">OPS.1</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="ops-verifier"><ui-tree-item-label data-lens-tag="eng"><span class="tree-leaf-pad"></span>Dual-verifier pipeline<span class="tree-code">OPS.2</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="ops-proposal"><ui-tree-item-label data-lens-tag="eng"><span class="tree-leaf-pad"></span>Proposal generator<span class="tree-code">OPS.3</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="ops-field"><ui-tree-item-label data-lens-tag="ops"><span class="tree-leaf-pad"></span>Field app rollout<span class="tree-code">OPS.4</span></ui-tree-item-label></ui-tree-item>
-                  <ui-tree-item value="ops-access"><ui-tree-item-label data-lens-tag="eng ops"><span class="tree-leaf-pad"></span>Access and build-vs-buy<span class="tree-code">OPS.5</span></ui-tree-item-label></ui-tree-item>
-                </ui-tree-group>
-              </ui-tree-item>
-            </ui-tree>
-          </nav>
-
-          <div class="dossier" id="dossier" aria-live="polite">
-            <article data-node="af">
-              <p class="dossier__meta mono"><span>Builder</span><span>Nov 2026 to present</span><span class="status">Pre-sales</span></p>
-              <h3>Actual Factual</h3>
-              <p>Software and workflow consulting for preconstruction and field operations. Owners and production managers carry the whole business in their heads. I map how a job moves from first call to closeout, cut the redundant steps and handoffs, and only then configure software around what is left.</p>
-              <div class="spec">
-                <div><b class="num">109</b><span>Postgres tables under row-level security</span></div>
-                <div><b class="num">688+</b><span>tested behaviors in a CI-enforced claims ledger</span></div>
-                <div><b class="num">52+</b><span>recorded architecture decisions</span></div>
-                <div><b class="num">8</b><span>office console languages</span></div>
-              </div>
-              <p class="body">A pre-sales field operations platform built with Des Moines contractors, stress-tested with commercial directors, superintendents, salespeople and project managers.</p>
-              <div class="dossier__actions">
-                <ui-drawer-trigger for="walkthroughs"><button type="button" class="btn btn--signal">Open the walkthroughs</button></ui-drawer-trigger>
-              </div>
-            </article>
-            <article data-node="af-field" hidden>
-              <p class="dossier__meta mono"><span>Actual Factual</span><span>AF.1</span></p>
-              <h3>A field app for crews who would rather not touch technology</h3>
-              <p>The people who need this most are the least comfortable with screens, so the design starts from their hands and their signal bars.</p>
-              <ul class="points">
-                <li>Glove-sized touch targets on every control.</li>
-                <li>Full offline operation, with a SQLite outbox that syncs back to the office when the connection returns.</li>
-                <li>Plain-English error guidance in place of codes.</li>
-                <li>An office console in 8 languages.</li>
-                <li>7 role-specific walkthrough guides with comprehension checks for onboarding the first crews.</li>
-              </ul>
-            </article>
-            <article data-node="af-data" hidden>
-              <p class="dossier__meta mono"><span>Actual Factual</span><span>AF.2</span></p>
-              <h3>Row-level security on all 109 tables</h3>
-              <p>Multitenant TypeScript, React Native and Expo on the phone, a React web console, Cloudflare, all on Supabase Postgres. Tenant isolation lives in the database, so a bug in the app cannot hand one contractor another contractor's jobs.</p>
-              <ul class="points">
-                <li>Row-level security policies on every one of the 109 tables.</li>
-                <li>A throwaway Postgres harness caught two real tenant-privilege defects on its first run.</li>
-              </ul>
-            </article>
-            <article data-node="af-build" hidden>
-              <p class="dossier__meta mono"><span>Actual Factual</span><span>AF.3</span></p>
-              <h3>Agents write the code. Specs and tests keep it honest.</h3>
-              <p>I build with AI coding agents under written specs. The speed is real, and so is the drift, so every claim the product makes about itself is pinned to a test.</p>
-              <ul class="points">
-                <li>52+ recorded architecture decisions.</li>
-                <li>A CI-enforced claims ledger of 688+ tested behaviors.</li>
-              </ul>
-            </article>
-            <article data-node="fm" hidden>
-              <p class="dossier__meta mono"><span>Open source</span><span>Android</span><span class="status">Eval gate in progress</span></p>
-              <h3>First Mate</h3>
-              <p>An Android app I use to direct Claude Code agents by voice while I walk. Transcription runs locally with Whisper, and the phone reaches my machines over a private Tailscale network.</p>
-              <div class="dossier__actions">
-                <ui-hover-card delay="300" close-delay="150">
-                  <ui-hover-card-trigger><a class="btn" href="https://github.com/A-JG/first-mate" rel="noopener">github.com/A-JG/first-mate ↗</a></ui-hover-card-trigger>
-                  <ui-hover-card-content side="top" align="start" side-offset="10" hidden>
-                    <p class="mono">Public repository</p>
-                    <strong>A-JG / first-mate</strong>
-                    <p>Voice control for Claude Code agents from an Android phone. Local Whisper transcription, private Tailscale link to my machines.</p>
-                  </ui-hover-card-content>
-                </ui-hover-card>
-              </div>
-            </article>
-            <article data-node="fm-voice" hidden>
-              <p class="dossier__meta mono"><span>First Mate</span><span>FM.1</span></p>
-              <h3>Voice to agent, on a walk</h3>
-              <p>The point is to keep directing agents while I walk, away from the keyboard.</p>
-              <ul class="points">
-                <li>Speech is transcribed locally with Whisper.</li>
-                <li>Commands reach my machines over a private Tailscale network.</li>
-                <li>Claude Code agents on those machines take the instruction and run.</li>
-              </ul>
-            </article>
-            <article data-node="fm-eval" hidden>
-              <p class="dossier__meta mono"><span>First Mate</span><span>FM.2</span><span class="status">In progress</span></p>
-              <h3>A routing regression should fail the build</h3>
-              <p>The upgrade in progress is a CI-gated eval harness for voice command routing. If a change sends a spoken command to the wrong place, the build fails before the change ever reaches my phone.</p>
-            </article>
-            <article data-node="ops" hidden>
-              <p class="dossier__meta mono"><span>Commercial construction operations</span><span>Jun to Nov 2026</span><span>Anonymized</span></p>
-              <h3>Commercial operations AI systems</h3>
-              <p>I was hired for new eyes outside industry convention. I proposed the AI tools on my own initiative and won over managers who were worried about hallucinations by showing them measured results, until they relied on the tools daily.</p>
-              <div class="spec">
-                <div><b class="num">429</b><span>documents behind hybrid retrieval</span></div>
-                <div><b class="num"><i class="approx">about</i>10h</b><span>research saved per project by code and envelope tools</span></div>
-                <div><b class="num"><i class="approx">about</i>5h</b><span>filing saved per project by the dual-verifier pipeline</span></div>
-                <div><b class="num">3</b><span>crews trained on the offline field app</span></div>
-              </div>
-              <p class="ip-note">This page shows architecture and measured results only.</p>
-            </article>
-            <article data-node="ops-retrieval" hidden>
-              <p class="dossier__meta mono"><span>Commercial operations AI</span><span>OPS.1</span></p>
-              <h3>Hybrid retrieval behind a 4-tool MCP server</h3>
-              <p>The department's dual-audience knowledge base and a Python hybrid retrieval layer over 429 documents. The full story of how it got here is on the bench, under Why naive RAG failed.</p>
-              <ul class="points">
-                <li>Typed metadata properties on human-readable notes form the knowledge graph.</li>
-                <li>BM25 lexical and semantic search, fused with Reciprocal Rank Fusion.</li>
-                <li>Structure-aware, section-level reads under token budgets, which also keeps prefix caching efficient.</li>
-                <li>Citations are mandatory on every answer.</li>
-                <li>Code and building envelope tools on top check gaps against primary sources and saved about 10 hours of research per project.</li>
-              </ul>
-            </article>
-            <article data-node="ops-verifier" hidden>
-              <p class="dossier__meta mono"><span>Commercial operations AI</span><span>OPS.2</span></p>
-              <h3>Two reads, one ground truth</h3>
-              <p>A Python dual-verifier pipeline reads every invoice and permit with a deterministic layout parser and a structured-output LLM, checks both against the source, and sends disagreements to a person. The execution trace in § 01 walks it span by span.</p>
-              <div class="spec">
-                <div><b class="num">98–100%</b><span>accurate on high-confidence outputs</span></div>
-                <div><b class="num">225</b><span>labeled test documents</span></div>
-                <div><b class="num"><i class="approx">under</i>$0.04</b><span>per document</span></div>
-                <div><b class="num"><i class="approx">about</i>5h</b><span>manual filing saved per project</span></div>
-              </div>
-              <div class="dossier__actions"><a class="btn" href="#trace">Go to the trace</a></div>
-            </article>
-            <article data-node="ops-proposal" hidden>
-              <p class="dossier__meta mono"><span>Commercial operations AI</span><span>OPS.3</span></p>
-              <h3>A proposal generator with an eval-picked model</h3>
-              <p>A JSON-schema structured-output proposal generator, evaluated against an 87-test benchmark harness. After token cost analysis across models, I migrated it to a cheaper model that passed 100% of the checks at about a third of the cost.</p>
-              <div class="dossier__actions"><a class="btn" href="#bench">See the meters</a></div>
-            </article>
-            <article data-node="ops-field" hidden>
-              <p class="dossier__meta mono"><span>Commercial operations AI</span><span>OPS.4</span></p>
-              <h3>Paper site reports out, an offline field app in</h3>
-              <p>Crews were documenting jobs on paper and phone photos. I replaced that with an offline-first field app and a dispatch console, JavaScript and TypeScript on React Native, SQLite and Supabase with outbox sync.</p>
-              <ul class="points">
-                <li>I wrote the crew instructions myself.</li>
-                <li>I trained the 3 crews who used it daily.</li>
-              </ul>
-            </article>
-            <article data-node="ops-access" hidden>
-              <p class="dossier__meta mono"><span>Commercial operations AI</span><span>OPS.5</span></p>
-              <h3>Least privilege, enforced by the database</h3>
-              <p>I worked inside the company's locked Microsoft 365 tenant rather than around it with an OAuth bypass. Authorization lives in the data layer, so a clever prompt cannot talk its way past it.</p>
-              <ul class="points">
-                <li>The MCP server enforces row-level security under each user's own login, with a read and add only policy.</li>
-                <li>AccuLynx stays the system of record, reached through its REST API.</li>
-                <li>I wrote the leadership AI data privacy report and 4 vendor build-vs-buy reviews.</li>
-              </ul>
-            </article>
-          </div>
+          <p class="thesis">Multi-agent teams should route across spare hardware under hard boundaries instead of fragile glue.</p>
+          <p class="mechanism">Zero-dependency Linux orchestration hub over Tailscale and Syncthing with read-only sandbox extraction, deterministic grounding appliers, and a Quint-verified queue model.</p>
         </div>
-      </div>
+        <div class="product-foot">
+          <span class="stack-line">Python &middot; Linux &middot; Tailscale &middot; Quint</span>
+        </div>
+      </article>
+
+      <article class="product-card reveal" style="--d:390ms">
+        <div>
+          <div class="product-head">
+            <h3>SHMEDLY</h3>
+            <span class="status-tag">Pre-Launch MVP</span>
+          </div>
+          <p class="thesis">Hiring breaks when keyword-filtered resumes hide builders who can actually do the work.</p>
+          <p class="mechanism">Short-video mock-task matching backed by fail-closed privacy reveal-caps and live Postgres 18 row-level security end-to-end verification.</p>
+        </div>
+        <div class="product-foot">
+          <span class="stack-line">React &middot; Vite &middot; Node API &middot; Postgres 18 RLS</span>
+        </div>
+      </article>
     </div>
+
+    <p class="ops-note reveal" style="--d:160ms">
+      <strong>Prior operational systems</strong> &middot; Applied the same engineering thesis inside commercial construction operations by shipping dual-verifier OCR document routing, hybrid RAG over MCP, and offline field inspection apps adopted daily by non-technical crews.
+    </p>
   </section>
 
-  <!-- § 04 Cross-domain arc -->
-  <section class="sec" id="arc" aria-labelledby="arc-h">
-    <div class="wrap sec-grid">
-      <header class="sec-rail">
-        <p class="sec-index mono"><b>§ 04</b> Cross-domain arc</p>
-        <p class="rail-meta mono">Fields<br><span>construction, education, real estate, software</span></p>
-        <p class="lens-note" data-lens-note="arc"></p>
-      </header>
-      <div class="sec-body">
-        <h2 class="sec-title" id="arc-h">Where the <em>range</em> comes from</h2>
-        <p class="sec-lede">Philosophy trained me to take an argument apart, and years of teaching and advising trained me to bring new people along. Construction and software are where I put both to work, which is how 12 people who had never prompted a model ended up relying on tools I built. Tab into the list and use the arrow keys.</p>
+  <section class="band" id="connect">
+    <p class="section-kicker reveal" style="--d:0ms">Connect</p>
+    <h2 class="section-title reveal" style="--d:70ms">Let's build something real</h2>
+    <p class="section-sub reveal" style="--d:130ms">
+      Open to Forward Deployed Engineer, AI Solutions Architect, and Applied AI Systems roles. Reach out directly on any channel below.
+    </p>
 
-        <ui-timeline aria-label="Career and education">
-          <ui-timeline-item value="af" status="current" data-lens-tag="eng ops">
-            <ui-timeline-marker></ui-timeline-marker>
-            <ui-timeline-connector></ui-timeline-connector>
-            <ui-timeline-title as-child><h3>Builder, Actual Factual</h3></ui-timeline-title>
-            <ui-timeline-time><time datetime="2026-11">Nov 2026 to present</time></ui-timeline-time>
-            <p class="tl-org">Des Moines, IA</p>
-            <ui-timeline-description>Pre-sales field operations platform built with Des Moines contractors, plus workflow consulting for preconstruction and field operations.</ui-timeline-description>
-          </ui-timeline-item>
-          <ui-timeline-item value="commercial-ops" status="complete" data-lens-tag="eng ops">
-            <ui-timeline-marker></ui-timeline-marker>
-            <ui-timeline-connector></ui-timeline-connector>
-            <ui-timeline-title as-child><h3>Project Coordinator and internal AI builder</h3></ui-timeline-title>
-            <ui-timeline-time><time datetime="2026-06">Jun 2026 to Nov 2026</time></ui-timeline-time>
-            <p class="tl-org">Commercial construction operations</p>
-            <ui-timeline-description>Built the triage, retrieval, and proposal systems on this page in a commercial construction operations role (Jun 2026 to Nov 2026).<br><span class="tl-proof">Job costing 100h → 10h</span></ui-timeline-description>
-            <ui-collapsible>
-              <ui-collapsible-trigger><button type="button" class="collapse-btn">Operations detail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></ui-collapsible-trigger>
-              <ui-collapsible-panel hidden>
-                <ul class="points">
-                  <li>Coordinated commercial field operations and cut project costing from 100 hours to 10 hours per project and estimating from 20 hours to 5 hours per bid.</li>
-                  <li>Broke a 2,000-page architectural spec down into itemized, priced requirements.</li>
-                  <li>Negotiated commercial change orders and payment terms.</li>
-                  <li>Onboarded about 20 subcontractors across 9 trades against the master services agreement.</li>
-                  <li>Invited into weekly DevOps meetings with the company's software team after the head of IT took notice.</li>
-                </ul>
-              </ui-collapsible-panel>
-            </ui-collapsible>
-          </ui-timeline-item>
-          <ui-timeline-item value="grinnell" status="complete" data-lens-tag="ops">
-            <ui-timeline-marker></ui-timeline-marker>
-            <ui-timeline-connector></ui-timeline-connector>
-            <ui-timeline-title as-child><h3>Assistant Director, STEM Career Communities</h3></ui-timeline-title>
-            <ui-timeline-time><time datetime="2022-08">Aug 2022 to Jun 2026</time></ui-timeline-time>
-            <p class="tl-org">Grinnell College · Grinnell, IA</p>
-            <ui-timeline-description>Advised about 500 STEM students a year and coached them for technical interviews. Built a custom CRM and AI document workflows to track participation and inform program budgets.</ui-timeline-description>
-          </ui-timeline-item>
-          <ui-timeline-item value="remax" status="complete" data-lens-tag="ops">
-            <ui-timeline-marker></ui-timeline-marker>
-            <ui-timeline-connector></ui-timeline-connector>
-            <ui-timeline-title as-child><h3>Licensed Real Estate Agent</h3></ui-timeline-title>
-            <ui-timeline-time><time datetime="2024-01">Jan 2024 to Nov 2026</time></ui-timeline-time>
-            <p class="tl-org">RE/MAX Partners Realty · Des Moines, IA</p>
-            <ui-timeline-description>Closed 22 residential transactions for buyers and sellers, from valuation and inspection resolution through negotiation and closing.</ui-timeline-description>
-          </ui-timeline-item>
-          <ui-timeline-item value="ms" status="complete">
-            <ui-timeline-marker></ui-timeline-marker>
-            <ui-timeline-connector></ui-timeline-connector>
-            <ui-timeline-title as-child><h3>M.S. in Education</h3></ui-timeline-title>
-            <ui-timeline-time><time datetime="2022">2022</time></ui-timeline-time>
-            <p class="tl-org">Northwestern University</p>
-            <ui-timeline-description>Teacher resident in Evanston/Skokie District 65 while completing the degree.</ui-timeline-description>
-          </ui-timeline-item>
-          <ui-timeline-item value="ba" status="complete" data-lens-tag="eng">
-            <ui-timeline-marker></ui-timeline-marker>
-            <ui-timeline-connector></ui-timeline-connector>
-            <ui-timeline-title as-child><h3>B.A. in Philosophy</h3></ui-timeline-title>
-            <ui-timeline-time><time datetime="2020">2020</time></ui-timeline-time>
-            <p class="tl-org">Grinnell College</p>
-            <ui-timeline-description>Foundational CS sequence (CSC 151, 161 and 207) and work as a CS tutor. Business intelligence and operations internship at OpticsPlanet, fixing legacy PHP and writing SQL reporting scripts.</ui-timeline-description>
-          </ui-timeline-item>
-        </ui-timeline>
-      </div>
-    </div>
-  </section>
-
-  <!-- § 05 How I work -->
-  <section class="sec" id="rules" aria-labelledby="rules-h">
-    <div class="wrap sec-grid">
-      <header class="sec-rail">
-        <p class="sec-index mono"><b>§ 05</b> How I work</p>
-        <p class="lens-note" data-lens-note="rules"></p>
-      </header>
-      <div class="sec-body">
-        <h2 class="sec-title" id="rules-h">Three rules I <em>build by</em></h2>
-        <ol class="rules">
-          <li class="rule" data-lens-tag="ops">
-            <span class="rule__n" aria-hidden="true">01</span>
-            <div>
-              <h3>Simplify before automating</h3>
-              <p>Automate a broken step and you cement it into software. In commercial construction operations, I mapped how a job moved from first contact to mobilization and cut redundant handoffs before I wrote any code. Costing got simpler first, and only then got a pipeline.</p>
-            </div>
-            <p class="proof">Job costing <b>100h → 10h</b> per project</p>
-          </li>
-          <li class="rule" data-lens-tag="eng">
-            <span class="rule__n" aria-hidden="true">02</span>
-            <div>
-              <h3>Evals and grounding before trust</h3>
-              <p>My managers were worried about hallucinations, and they were right to be. Every extraction gets two independent reads and a grounding check against the source, and the model choice came from a fixed test suite instead of a hunch.</p>
-            </div>
-            <p class="proof"><b>87-test</b> harness, model cost down about two thirds</p>
-          </li>
-          <li class="rule" data-lens-tag="ops">
-            <span class="rule__n" aria-hidden="true">03</span>
-            <div>
-              <h3>Build with frontline operators</h3>
-              <p>Getting people to use the tools is the harder half. I built workflows alongside the estimator and the production manager around their own bottlenecks, and I trained three crews in person on an offline field app that replaced paper site reports.</p>
-            </div>
-            <p class="proof"><b>12</b> first-time AI users onboarded</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- § 06 Contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <p class="sec-index mono"><b>§ 06</b> Contact</p>
-      <h2 class="contact__title" id="contact-h">Bring me the workflow that <em>keeps breaking.</em></h2>
-      <p class="contact__lede">I am based in Des Moines, open to travel, and open to relocation for the right role. Email is the fastest way to reach me.</p>
-      <div class="contact__actions">
-        <button type="button" class="btn btn--signal" data-copy-email>Copy email</button>
-        <a class="btn" href="mailto:alexander@grinnellhomes.com">alexander@grinnellhomes.com</a>
-        <a class="btn" href="https://github.com/A-JG" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/alexander-grigorovich" rel="noopener">LinkedIn</a>
-      </div>
+    <div class="connect-grid">
+      <a class="connect-card reveal" style="--d:180ms" href="https://x.com/BlessedMachine_" target="_blank" rel="noopener noreferrer">
+        <span class="connect-label">X / Twitter</span>
+        <span class="connect-val">@BlessedMachine_</span>
+      </a>
+      <a class="connect-card reveal" style="--d:240ms" href="https://www.linkedin.com/in/alexander-grigorovich/" target="_blank" rel="noopener noreferrer">
+        <span class="connect-label">LinkedIn</span>
+        <span class="connect-val">/in/alexander-grigorovich</span>
+      </a>
+      <a class="connect-card reveal" style="--d:300ms" href="https://github.com/A-JG" target="_blank" rel="noopener noreferrer">
+        <span class="connect-label">GitHub</span>
+        <span class="connect-val">github.com/A-JG</span>
+      </a>
+      <button class="connect-card reveal" style="--d:360ms" type="button" data-copy-email>
+        <span class="connect-label">Email (Click to Copy)</span>
+        <span class="connect-val">alexander@grinnellhomes.com</span>
+      </button>
     </div>
   </section>
 </main>
 
-<footer class="colophon">
-  <div class="wrap colophon__inner">
-    <p>Colophon. This page is one HTML file built on <a class="link" href="https://ui-sdk.dev" rel="noopener">ui-sdk</a> web components, with no build step. Every control on it is a working component. Set in Fraunces, Inter Tight and JetBrains Mono.</p>
-    <p class="mono">Alexander Grigorovich · Des Moines, IA</p>
-  </div>
+<footer>
+  <span>Alexander Grigorovich &middot; Des Moines, IA</span>
+  <span class="scroll-hint">Keys 1 to 5 switch palettes &middot; Wheel to float</span>
+  <button class="top-btn" type="button" data-jump="#top">Top &uarr;</button>
 </footer>
 
-<!-- Walkthroughs drawer -->
-<ui-drawer id="walkthroughs" side="right">
-  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
-  <ui-drawer-content class="wt" hidden>
-    <div class="wt__head">
-      <p class="mono" style="color: var(--ink-3)">Recorded tours</p>
-      <ui-drawer-title>Walkthroughs</ui-drawer-title>
-      <ui-drawer-description>Screen recordings of the systems on this page, narrated by me. Each one lands here as soon as it is cut.</ui-drawer-description>
-      <ui-drawer-close class="wt__close"><button type="button" aria-label="Close walkthroughs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></ui-drawer-close>
-    </div>
-    <ol class="wt__list">
-      <li class="wt__item">
-        <h3>Actual Factual: offline field app and the 109-table RLS harness</h3>
-        <p>A crew member's job logged with no signal, the outbox syncing back to the office, then the Postgres harness checking that one tenant cannot touch another's rows.</p>
-        <p class="wt-status" data-state="recording">Recording in progress</p>
-        <!-- WALKTHROUGH-1: when the video is ready, replace the p.wt-status line above with:
-             <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Actual Factual: offline field app and the 109-table RLS harness" loading="lazy" allow="fullscreen" style="width:100%;aspect-ratio:16/9;border:0"></iframe>
-             or, self-hosted:
-             <video controls preload="metadata" style="width:100%;aspect-ratio:16/9"><source src="assets/walkthrough-1.mp4" type="video/mp4"><track kind="captions" src="assets/walkthrough-1.vtt" srclang="en" label="English"></video>
-             Then delete the local-cue paragraph below. -->
-        <p class="local-cue" data-local-only hidden>Local note: when recorded, replace this status line with the embed. Search this file for WALKTHROUGH-1.</p>
-      </li>
-      <li class="wt__item">
-        <h3>First Mate: voice-to-agent routing and the eval gate</h3>
-        <p>Directing Claude Code agents by voice on a walk, then the CI eval harness for command routing that I am building so a routing regression fails the build.</p>
-        <p class="wt-status" data-state="upcoming">Upcoming</p>
-        <!-- WALKTHROUGH-2: when the video is ready, replace the p.wt-status line above with:
-             <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="First Mate: voice-to-agent routing and the eval gate" loading="lazy" allow="fullscreen" style="width:100%;aspect-ratio:16/9;border:0"></iframe>
-             Then delete the local-cue paragraph below. -->
-        <p class="local-cue" data-local-only hidden>Local note: when recorded, replace this status line with the embed. Search this file for WALKTHROUGH-2.</p>
-      </li>
-      <li class="wt__item">
-        <h3>From 100 hours to 10: architecture walkthrough</h3>
-        <p>How job costing got simpler first and only then got a dual-read pipeline, told on the architecture with the measured results.</p>
-        <p class="wt-status" data-state="upcoming">Upcoming</p>
-        <!-- WALKTHROUGH-3: when the video is ready, replace the p.wt-status line above with:
-             <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="From 100 hours to 10: architecture walkthrough" loading="lazy" allow="fullscreen" style="width:100%;aspect-ratio:16/9;border:0"></iframe>
-             Then delete the local-cue paragraph below. -->
-        <p class="local-cue" data-local-only hidden>Local note: when recorded, replace this status line with the embed. Search this file for WALKTHROUGH-3.</p>
-      </li>
-    </ol>
-    <p class="wt__foot">Want one sooner? Email me and I will walk you through it live.</p>
-  </ui-drawer-content>
-</ui-drawer>
-
-<ui-toast-region id="toasts" side="bottom" align="end">
-  <template>
-    <ui-toast>
-      <div class="toast-text">
-        <ui-toast-title></ui-toast-title>
-        <ui-toast-description></ui-toast-description>
-      </div>
-    </ui-toast>
-  </template>
-</ui-toast-region>
+<div class="live-pill" id="live-pill" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { createToaster } from "https://ui-sdk.dev/web/toast.js"
-import { createColorScheme, createLocalStorage } from "https://ui-sdk.dev/web/core.js"
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const paletteOrder = ["ember", "pine", "cobalt", "plum", "sandstone"];
+  const paletteNames = {
+    ember: "Ember",
+    pine: "Pine",
+    cobalt: "Cobalt",
+    plum: "Plum",
+    sandstone: "Sandstone"
+  };
 
-const root = document.documentElement
-const $ = (s, el = document) => el.querySelector(s)
-const $$ = (s, el = document) => [...el.querySelectorAll(s)]
-const defined = (tag) => customElements.whenDefined(tag)
-const reduced = matchMedia("(prefers-reduced-motion: reduce)")
-const EMAIL = "alexander@grinnellhomes.com"
-
-/* Local-only gate: drafts and edit cues show only on this machine. */
-if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
-  $$("[data-local-only]").forEach((el) => { el.hidden = false })
-}
-
-/* Toasts */
-const toast = createToaster()
-defined("ui-toast-region").then(() => { $("#toasts").toaster = toast })
-
-/* Copy email */
-async function copyEmail() {
-  let ok = false
-  try {
-    await navigator.clipboard.writeText(EMAIL)
-    ok = true
-  } catch (e) {
-    const area = document.createElement("textarea")
-    area.value = EMAIL
-    area.setAttribute("readonly", "")
-    area.style.position = "fixed"
-    area.style.opacity = "0"
-    document.body.append(area)
-    area.select()
-    try { ok = document.execCommand("copy") } catch (e2) { ok = false }
-    area.remove()
+  /* Live toast pill */
+  const livePill = document.getElementById("live-pill");
+  let pillTimer = 0;
+  function announce(msg) {
+    if (!livePill) return;
+    livePill.textContent = msg;
+    livePill.classList.add("show");
+    clearTimeout(pillTimer);
+    pillTimer = window.setTimeout(() => livePill.classList.remove("show"), 1900);
   }
-  if (ok) toast("Email copied", { description: EMAIL })
-  else toast("Copy blocked by the browser", { description: `Write to ${EMAIL}` })
-}
-$$("[data-copy-email]").forEach((b) => b.addEventListener("click", copyEmail))
 
-/* Color scheme: ui-preferences applies data-color-scheme on <html> and saves the choice. */
-const colorScheme = createColorScheme({ global: true, storage: createLocalStorage("ag-color-scheme") })
-const systemDark = matchMedia("(prefers-color-scheme: dark)")
-const resolvedScheme = () => {
-  const s = colorScheme.get()
-  if (s.value === "light" || s.value === "dark") return s.value
-  if (s.resolved === "light" || s.resolved === "dark") return s.resolved
-  return systemDark.matches ? "dark" : "light"
-}
-const themeSwitch = $("#theme-switch")
-defined("ui-preferences").then(() => { $("ui-preferences").preferences = [colorScheme] })
-function setTheme(next, announce) {
-  colorScheme.set(next)
-  if (themeSwitch.value !== next) themeSwitch.value = next
-  if (announce) toast(next === "dark" ? "Dark theme" : "Light theme", { description: "Saved for your next visit." })
-}
-defined("ui-segmented-control").then(() => {
-  themeSwitch.value = resolvedScheme()
-  themeSwitch.addEventListener("valuechange", (event) => {
-    if (event.detail.value) setTheme(event.detail.value, true)
-  })
-})
-colorScheme.subscribe(() => {
-  const r = resolvedScheme()
-  if (themeSwitch.value !== r) themeSwitch.value = r
-})
-systemDark.addEventListener("change", () => {
-  if (colorScheme.get().value === "system") themeSwitch.value = resolvedScheme()
-})
+  /* Playable dark color palettes */
+  const paletteLabel = document.getElementById("palette-name");
+  const swatches = Array.from(document.querySelectorAll("[data-set-palette]"));
 
-/* Audience lens */
-const LENSES = {
-  all: {
-    name: "All work",
-    kicker: "Job costing, per complete project",
-    value: "100h → 10h",
-    mech: "I simplified the costing workflow first, then put a dual-read document pipeline under it.",
-    callouts: [
-      "Estimating fell from 20 hours to 5 per bid.",
-      "98–100% accurate on high-confidence extractions across 225 labeled documents, at under $0.04 each.",
-      "A cheaper model passed all 87 proposal checks at about a third of the cost, so I migrated the generator to it.",
-      "About 12 people used my AI tools, most of them prompting a model for the first time.",
-      "Actual Factual, still pre-sales, runs row-level security on all 109 Postgres tables.",
-    ],
-    notes: {},
-    tab: "economics",
-    node: "af",
-  },
-  eng: {
-    name: "Engineering leaders",
-    kicker: "Accuracy on high-confidence extractions",
-    value: "98–100%",
-    mech: "Every invoice and permit is read twice, by a deterministic layout parser and a JSON-schema LLM. A grounding check and a calibrated confidence gate decide what files itself and what goes to a person. Measured on 225 labeled test documents at under $0.04 each.",
-    callouts: [
-      "Hybrid retrieval over 429 documents. BM25 and semantic search are fused with Reciprocal Rank Fusion and served by a 4-tool MCP server that requires citations.",
-      "Dual-verifier extraction with deterministic grounding checks and human-in-the-loop routing when the two reads disagree.",
-      "An 87-test eval harness chose the proposal model. The cheaper one passed every check.",
-      "Row-level security on all 109 Postgres tables in Actual Factual. In commercial construction operations, the MCP server enforced database access under each user's own login.",
-      "A CI claims ledger of 688+ tested behaviors. A throwaway Postgres harness caught two real tenant-privilege defects on its first run.",
-    ],
-    notes: {
-      trace: "Engineering lens. Start at the confidence gate, then the two readers above it.",
-      bench: "Engineering lens. Model economics and the RAG evolution are flagged.",
-      systems: "Engineering lens. Retrieval, verification, evals and the RLS data layer are flagged.",
-      arc: "Engineering lens. Flagged entries carry the systems work.",
-      rules: "Engineering lens. Rule 02 is the one a CTO asks about first.",
-    },
-    tab: "economics",
-    node: "ops-retrieval",
-  },
-  ops: {
-    name: "Ops and strategy leaders",
-    kicker: "First-time AI users onboarded",
-    value: "12",
-    mech: "I built workflows alongside the estimator and the production manager around their own bottlenecks, and onboarded the vice president, the production manager and the estimator onto Claude. Most of the 12 had never prompted a model before.",
-    callouts: [
-      "Stage-0 first. I mapped how a job moved from first contact to mobilization and cut redundant handoffs before writing any code.",
-      "Job costing fell from 100 hours to 10 per complete project.",
-      "Estimating fell from 20 hours to 5 per bid.",
-      "I wrote 4 vendor build-vs-buy reviews and the leadership AI data privacy report.",
-      "I trained the 3 crews who used the offline field app daily, replacing paper site reports.",
-    ],
-    notes: {
-      trace: "Ops lens. The person in the loop is the last span. Uncertainty never files itself.",
-      bench: "Ops lens. Measured receipts are flagged.",
-      systems: "Ops lens. The field rollout and the access and vendor decisions are flagged.",
-      arc: "Ops lens. Flagged entries carry the people and operations work.",
-      rules: "Ops lens. Rules 01 and 03 carry the adoption story.",
-    },
-    tab: "receipts",
-    node: "af-field",
-  },
-}
-const lensSwitch = $("#lens-switch")
-const focalSwap = $("#focal-swap")
-function renderLens(key) {
-  const lens = LENSES[key]
-  $("#focal-kicker").textContent = lens.kicker
-  $("#focal-value").textContent = lens.value
-  $("#focal-mech").textContent = lens.mech
-  const list = $("#callouts")
-  list.replaceChildren(...lens.callouts.map((text) => { const li = document.createElement("li"); li.textContent = text; return li }))
-  $$("[data-lens-note]").forEach((el) => { el.textContent = lens.notes[el.dataset.lensNote] || "" })
-}
-let swapTimer
-function applyLens(key, { animate = true, announce = false, steer = true } = {}) {
-  if (!LENSES[key]) key = "all"
-  root.setAttribute("data-lens", key)
-  try { localStorage.setItem("ag-lens", key) } catch (e) {}
-  if (lensSwitch.value !== key) lensSwitch.value = key
-  clearTimeout(swapTimer)
-  if (animate && !reduced.matches) {
-    focalSwap.setAttribute("data-out", "")
-    swapTimer = setTimeout(() => { renderLens(key); focalSwap.removeAttribute("data-out") }, 200)
-  } else {
-    renderLens(key)
-  }
-  if (steer) {
-    if (benchTabs.isConnected && customElements.get("ui-tabs")) benchTabs.value = LENSES[key].tab
-    if (customElements.get("ui-tree")) selectNode(LENSES[key].node, { animate })
-  }
-  if (announce) {
-    const desc = key === "eng" ? "Retrieval and evals come first." : key === "ops" ? "Hours saved and adoption come first." : "Everything, in the order I would tell it."
-    toast(`Lens: ${LENSES[key].name}`, { description: desc })
-  }
-}
-
-/* Execution trace (waterfall) */
-const TRACE = [
-  { value: "triage_document", label: "triage_document", start: 0, duration: 1000, children: [
-    { value: "ingest_pdf", label: "ingest_pdf", start: 0, duration: 110 },
-    { value: "layout_parser", label: "layout_parser", start: 120, duration: 230 },
-    { value: "llm_structured_extract", label: "llm_structured_extract", start: 120, duration: 470 },
-    { value: "deterministic_grounding_check", label: "deterministic_grounding_check", start: 600, duration: 110 },
-    { value: "calibrated_confidence_gate", label: "calibrated_confidence_gate", start: 720, duration: 60, children: [
-      { value: "auto_file", label: "auto_file", start: 790, duration: 90 },
-      { value: "hitl_exception_queue", label: "hitl_exception_queue", start: 790, duration: 210 },
-    ] },
-  ] },
-]
-const SPANS = {
-  triage_document: {
-    kind: "Pipeline root",
-    what: "One invoice or permit, from upload to either filed or flagged for a person.",
-    fail: "A single read that files a wrong total without anyone noticing.",
-    why: "Everything below it exists so a wrong extraction is stopped by a disagreement instead of discovered later in the books.",
-    measured: "Saves about 5 hours of manual filing per project.",
-  },
-  ingest_pdf: {
-    kind: "Input",
-    what: "Pulls the PDF in and hands the same pages to both readers.",
-    fail: "A bad scan starves both readers at once.",
-    why: "Both reads must come from one source, so the grounding check has a single ground truth to compare against.",
-  },
-  layout_parser: {
-    kind: "Deterministic reader",
-    what: "Reads the fields from the page layout with fixed rules. Same input, same output, every time.",
-    fail: "Misses on a vendor layout it has never seen.",
-    why: "It is the second opinion that cannot hallucinate.",
-  },
-  llm_structured_extract: {
-    kind: "LLM reader, JSON schema",
-    what: "An LLM fills a JSON schema with the same fields, as structured output.",
-    fail: "Fluent and confident even when it is wrong.",
-    why: "It handles the layouts the parser has never seen, and the schema keeps its answer checkable by machine.",
-  },
-  deterministic_grounding_check: {
-    kind: "Deterministic check",
-    what: "Confirms each extracted value actually appears in the source document.",
-    fail: "A value that is on the page but pulled into the wrong field.",
-    why: "It turns the model said so into the page says so.",
-  },
-  calibrated_confidence_gate: {
-    kind: "Confidence gate",
-    what: "Weighs whether the two reads agree and the grounding check passed, against calibrated confidence thresholds.",
-    fail: "Thresholds set too loose let errors file themselves. Too tight, and people drown in reviews.",
-    why: "It decides, per document, how much a person needs to look at.",
-  },
-  auto_file: {
-    kind: "Route, high confidence",
-    what: "Files the high-confidence result with no human touch.",
-    fail: "It is only as good as the gate above it.",
-    why: "This branch is where the hours come back.",
-    measured: "98–100% accurate on high-confidence outputs across 225 labeled test documents, at under $0.04 per document.",
-  },
-  hitl_exception_queue: {
-    kind: "Route, a person decides",
-    what: "When the two reads disagree or confidence is low, the document goes to a person instead of the books.",
-    fail: "If it fills too often, people stop trusting the system and go back to filing by hand.",
-    why: "Uncertainty is routed to a human on purpose. That is what won over the managers who feared hallucinations.",
-  },
-}
-const trace = $("#trace-wf")
-function showSpan(value) {
-  const span = SPANS[value]
-  if (!span) return
-  $("#sd-name").textContent = value
-  $("#sd-kind").textContent = span.kind
-  $("#sd-what").textContent = span.what
-  $("#sd-fail").textContent = span.fail
-  $("#sd-why").textContent = span.why
-  $("#sd-measured-wrap").hidden = !span.measured
-  $("#sd-measured").textContent = span.measured || ""
-}
-showSpan("calibrated_confidence_gate")
-Promise.all([defined("ui-waterfall"), defined("ui-waterfall-row")]).then(() => {
-  trace.format = (ms) => `t+${Math.round(ms)}`
-  trace.getBarLabel = (item, { start, duration }) => `Illustrative position, starts at ${start}, lasts ${duration}. Not a measured timing.`
-  trace.append($("#trace-rows").content.cloneNode(true))
-  trace.items = TRACE
-  trace.addEventListener("valuechange", (event) => { if (event.detail.value) showSpan(event.detail.value) })
-  $$("[data-trace]").forEach((btn) => btn.addEventListener("click", () => {
-    if (btn.dataset.trace === "expand") trace.api.expandAll()
-    else trace.api.collapseAll()
-  }))
-})
-
-/* Draw on first sight: trace bars, meters, people */
-const seen = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue
-    seen.unobserve(entry.target)
-    entry.target.setAttribute("data-drawn", "")
-    if (entry.target.matches("ui-tabs-panel")) fillMeters(entry.target)
-  }
-}, { threshold: 0.25 })
-seen.observe($("#trace-frame"))
-seen.observe($("#people"))
-
-const FORMATS = {
-  pct: { style: "percent", maximumFractionDigits: 0 },
-  hours: (v) => `${Math.round(v)}h`,
-  cost: (v) => (v >= 99.5 ? "100, baseline" : v >= 30 ? "about 1/3" : `${Math.round(v)}`),
-  range: (v) => (v >= 97.5 ? "98–100%" : `${Math.round(v)}%`),
-}
-const LABELS = {
-  pct: (v) => `${Math.round(v)} percent of checks passed`,
-  hours: (v) => `${Math.round(v)} hours`,
-  cost: (v) => (v >= 99.5 ? "100, the baseline" : "about one third of the baseline"),
-  range: () => "98 to 100 percent",
-}
-const benchTabs = $("#bench-tabs")
-function fillMeters(panel, { replay = false } = {}) {
-  const meters = $$("ui-meter[data-target]", panel)
-  if (replay && !reduced.matches) meters.forEach((m) => { m.value = 0 })
-  const run = () => meters.forEach((m) => { m.value = Number(m.dataset.target) })
-  if (replay && !reduced.matches) requestAnimationFrame(() => requestAnimationFrame(run))
-  else run()
-}
-defined("ui-meter").then(() => {
-  $$("ui-meter[data-format]").forEach((m) => {
-    m.format = FORMATS[m.dataset.format]
-    m.getValueLabel = LABELS[m.dataset.format]
-  })
-})
-defined("ui-tabs").then(() => {
-  $$("ui-tabs-panel", benchTabs).forEach((p) => seen.observe(p))
-  benchTabs.value = LENSES[root.getAttribute("data-lens")]?.tab || "economics"
-  benchTabs.addEventListener("valuechange", (event) => {
-    const panel = $(`ui-tabs-panel[value="${event.detail.value}"]`, benchTabs)
-    if (panel && panel.hasAttribute("data-drawn")) requestAnimationFrame(() => fillMeters(panel, { replay: true }))
-  })
-})
-
-/* RAG stages */
-const stageSwitch = $("#stage-switch")
-const stageView = $("#stage-view")
-const stageNext = $("#stage-next")
-const STAGE_ORDER = ["s1", "s2", "s3"]
-let stageTimer
-function showStage(value) {
-  const apply = () => {
-    $$("[data-stage]", stageView).forEach((el) => { el.hidden = el.dataset.stage !== value })
-    stageView.removeAttribute("data-out")
-    stageNext.textContent = value === "s3" ? "Back to stage 1 ↺" : "Next stage →"
-  }
-  clearTimeout(stageTimer)
-  if (reduced.matches) apply()
-  else { stageView.setAttribute("data-out", ""); stageTimer = setTimeout(apply, 180) }
-}
-defined("ui-segmented-control").then(() => {
-  stageSwitch.addEventListener("valuechange", (event) => { if (event.detail.value) showStage(event.detail.value) })
-  stageNext.addEventListener("click", () => {
-    const i = STAGE_ORDER.indexOf(stageSwitch.value || "s1")
-    stageSwitch.api.setValue(STAGE_ORDER[(i + 1) % STAGE_ORDER.length])
-  })
-})
-
-/* Systems explorer */
-const tree = $("#systems-tree")
-const dossier = $("#dossier")
-function showNode(value, { animate = true } = {}) {
-  let shown = false
-  $$("article[data-node]", dossier).forEach((article) => {
-    const match = article.dataset.node === value
-    article.hidden = !match
-    if (match) {
-      shown = true
-      article.removeAttribute("data-entering")
-      if (animate && !reduced.matches) { void article.offsetWidth; article.setAttribute("data-entering", "") }
+  function applyPalette(id, notify) {
+    if (!paletteNames[id]) return;
+    root.setAttribute("data-palette", id);
+    try { localStorage.setItem("ag-palette", id); } catch (e) {}
+    if (paletteLabel) paletteLabel.textContent = paletteNames[id];
+    for (const btn of swatches) {
+      btn.setAttribute("aria-pressed", btn.dataset.setPalette === id ? "true" : "false");
     }
-  })
-  return shown
-}
-function selectNode(value, opts) {
-  if (tree.value !== value) tree.value = value
-  showNode(value, opts)
-}
-defined("ui-tree").then(() => {
-  tree.addEventListener("valuechange", (event) => { if (event.detail.value) showNode(event.detail.value) })
-})
-
-/* Lens control wiring (after the pieces it steers exist) */
-Promise.all([defined("ui-segmented-control"), defined("ui-tabs"), defined("ui-tree")]).then(() => {
-  const start = root.getAttribute("data-lens") || "all"
-  lensSwitch.value = start
-  applyLens(start, { animate: false, announce: false, steer: true })
-  lensSwitch.addEventListener("valuechange", (event) => {
-    if (event.detail.value) applyLens(event.detail.value, { animate: true, announce: true })
-  })
-})
-renderLens(root.getAttribute("data-lens") || "all")
-
-/* Command palette */
-const palette = $("#palette")
-const command = $("#cmd")
-const drawer = $("#walkthroughs")
-let pending = null
-function jumpTo(id) {
-  const target = document.getElementById(id)
-  if (!target) return
-  const heading = target.querySelector("h1, h2") || target
-  target.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" })
-  heading.setAttribute("tabindex", "-1")
-  heading.focus({ preventScroll: true })
-}
-function run(value) {
-  if (value.startsWith("go:")) return jumpTo(value.slice(3))
-  if (value.startsWith("lens:")) return applyLens(value.slice(5), { animate: true, announce: true })
-  if (value.startsWith("theme:")) return setTheme(value.slice(6), true)
-  if (value === "walkthroughs") { drawer.open = true; return }
-  if (value === "copy-email") return copyEmail()
-  const links = {
-    "open:github": "https://github.com/A-JG",
-    "open:linkedin": "https://www.linkedin.com/in/alexander-grigorovich",
-    "open:firstmate": "https://github.com/A-JG/first-mate",
+    if (notify) announce("Palette: " + paletteNames[id]);
   }
-  if (links[value]) window.open(links[value], "_blank", "noopener")
-}
-Promise.all([defined("ui-dialog"), defined("ui-command"), defined("ui-drawer")]).then(() => {
-  command.addEventListener("action", (event) => {
-    pending = event.detail.value
-    palette.open = false
-  })
-  palette.addEventListener("openchangecomplete", (event) => {
-    if (event.detail.value) return
-    const value = pending
-    pending = null
-    if (command.api) command.api.setQuery("")
-    if (value) run(value)
-  })
-})
-</script>
-<script type="module">
-  const benchTabs = document.getElementById("bench-tabs")
-  const narrow = matchMedia("(max-width: 720px)")
-  const syncTabs = () => benchTabs?.setAttribute("orientation", narrow.matches ? "vertical" : "horizontal")
-  narrow.addEventListener("change", syncTabs)
-  syncTabs()
+
+  applyPalette(root.getAttribute("data-palette") || "ember", false);
+
+  for (const btn of swatches) {
+    btn.addEventListener("click", () => applyPalette(btn.dataset.setPalette, true));
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < paletteOrder.length) {
+      applyPalette(paletteOrder[idx], true);
+    }
+  });
+
+  /* Copy email buttons */
+  for (const btn of document.querySelectorAll("[data-copy-email]")) {
+    btn.addEventListener("click", async () => {
+      const email = "alexander@grinnellhomes.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        announce("Copied " + email);
+      } catch (e) {
+        window.location.href = "mailto:" + email;
+      }
+    });
+  }
+
+  /* Section reveal & active nav observer */
+  const bands = Array.from(document.querySelectorAll(".band"));
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+
+  function setActiveNav(id) {
+    for (const link of navLinks) {
+      const target = (link.getAttribute("href") || "").slice(1);
+      link.setAttribute("aria-current", target === id ? "true" : "false");
+    }
+  }
+
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const revealObs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+        }
+      }
+    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+
+    for (const band of bands) revealObs.observe(band);
+  } else {
+    for (const band of bands) band.classList.add("in-view");
+  }
+
+  function updateScrollProgress() {
+    const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / maxY));
+    root.style.setProperty("--scroll-p", p.toFixed(4));
+
+    const triggerY = window.innerHeight * 0.9;
+    for (const band of bands) {
+      if (!band.classList.contains("in-view") && band.getBoundingClientRect().top < triggerY) {
+        band.classList.add("in-view");
+      }
+    }
+
+    const probe = window.scrollY + window.innerHeight * 0.36;
+    let active = "technologies";
+    const productsEl = document.getElementById("products");
+    const connectEl = document.getElementById("connect");
+    if (connectEl && probe >= connectEl.offsetTop - 40) {
+      active = "connect";
+    } else if (productsEl && probe >= productsEl.offsetTop - 40) {
+      active = "products";
+    }
+    setActiveNav(active);
+  }
+
+  /*
+   * Floating Momentum Wheel-Scroll Engine
+   * Active scroll-wheel impulses smoothly ramp acceleration while wheel input continues,
+   * then decelerate gracefully with viscous inertia once input stops.
+   * Preserves native scrollbar, keyboard, touch, anchor jumps, and reduced-motion accessibility.
+   */
+  let currentY = window.scrollY;
+  let velocity = 0;
+  let rafId = 0;
+  let fallbackTimer = 0;
+  let lastFrame = 0;
+  let lastWheelAt = 0;
+  let lastWheelDir = 0;
+  let wheelStreak = 0;
+  let lastProgramScrollY = window.scrollY;
+  let lastProgramScrollAt = 0;
+
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function clearScheduledFrame() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (fallbackTimer) {
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = 0;
+    }
+  }
+
+  function stopMomentum() {
+    clearScheduledFrame();
+    velocity = 0;
+    lastFrame = 0;
+    wheelStreak = 0;
+    root.style.setProperty("--scroll-v", "0");
+  }
+
+  function scheduleNextFrame() {
+    clearScheduledFrame();
+    const run = (ts) => {
+      clearScheduledFrame();
+      stepMomentum(typeof ts === "number" ? ts : performance.now());
+    };
+    rafId = window.requestAnimationFrame(run);
+    fallbackTimer = window.setTimeout(() => run(performance.now()), 20);
+  }
+
+  function normalizeWheelDelta(e) {
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 34;
+    else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
+    return dy;
+  }
+
+  function stepMomentum(now) {
+    if (!lastFrame) lastFrame = now;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+    lastFrame = now;
+
+    const maxY = maxScrollY();
+    currentY += velocity * dt;
+
+    if (currentY < 0) {
+      currentY = 0;
+      velocity = 0;
+    } else if (currentY > maxY) {
+      currentY = maxY;
+      velocity = 0;
+    }
+
+    lastProgramScrollY = currentY;
+    lastProgramScrollAt = now;
+    window.scrollTo(0, currentY);
+
+    /* Smooth viscous deceleration once wheel input disappears */
+    const inputIdleMs = now - lastWheelAt;
+    const damping = inputIdleMs < 150 ? 3.2 : 5.2;
+    velocity *= Math.exp(-damping * dt);
+
+    /* Subtle floating motion signal mapped to CSS custom property */
+    const normV = Math.max(-1, Math.min(1, velocity / 1800));
+    root.style.setProperty("--scroll-v", normV.toFixed(4));
+    updateScrollProgress();
+
+    if (Math.abs(velocity) > 8) {
+      scheduleNextFrame();
+    } else {
+      stopMomentum();
+    }
+  }
+
+  function startMomentumLoop() {
+    if (!rafId && !fallbackTimer) {
+      lastFrame = 0;
+      scheduleNextFrame();
+    }
+  }
+
+  function hasScrollableAncestor(el, dy) {
+    let node = el instanceof Element ? el : null;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const style = window.getComputedStyle(node);
+      const oy = style.overflowY;
+      if ((oy === "auto" || oy === "scroll") && node.scrollHeight > node.clientHeight + 1) {
+        const atTop = node.scrollTop <= 0;
+        const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
+        if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  window.addEventListener("wheel", (e) => {
+    if (reducedMotion.matches || e.ctrlKey || e.metaKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const rawDy = normalizeWheelDelta(e);
+    if (!rawDy) return;
+    if (hasScrollableAncestor(e.target, rawDy)) return;
+
+    e.preventDefault();
+
+    const now = performance.now();
+    const dir = Math.sign(rawDy);
+    const sameStreak = dir === lastWheelDir && (now - lastWheelAt) < 240;
+    wheelStreak = sameStreak ? Math.min(wheelStreak + 1, 14) : 1;
+    lastWheelDir = dir;
+    lastWheelAt = now;
+
+    /* Acceleration rises smoothly with sustained wheel activation */
+    const accel = 1 + Math.min(1.5, (wheelStreak - 1) * 0.16);
+    const impulse = Math.max(-240, Math.min(240, rawDy)) * 4.8 * accel;
+
+    if (!rafId && !fallbackTimer) currentY = window.scrollY;
+    if (Math.sign(velocity) !== 0 && Math.sign(velocity) !== dir) {
+      velocity *= 0.25;
+    }
+    velocity = Math.max(-4400, Math.min(4400, velocity + impulse));
+    startMomentumLoop();
+  }, { passive: false });
+
+  /* Keep native scrollbar, touch, and keyboard navigation seamlessly synced */
+  window.addEventListener("scroll", () => {
+    const now = performance.now();
+    const isOwnScroll = (now - lastProgramScrollAt) < 120 && Math.abs(window.scrollY - lastProgramScrollY) <= 4;
+    if (!isOwnScroll) {
+      currentY = window.scrollY;
+      if (rafId || fallbackTimer) stopMomentum();
+      updateScrollProgress();
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchstart", () => {
+    if (rafId || fallbackTimer) stopMomentum();
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
+      if (rafId || fallbackTimer) stopMomentum();
+    }
+  });
+
+  /* Smooth anchor jumps that hand off cleanly without fighting momentum */
+  for (const el of document.querySelectorAll("[data-jump]")) {
+    el.addEventListener("click", (e) => {
+      const sel = el.getAttribute("data-jump");
+      if (!sel || !sel.startsWith("#")) return;
+      const target = document.querySelector(sel);
+      if (!target) return;
+      e.preventDefault();
+      stopMomentum();
+      const offset = sel === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 76);
+      window.scrollTo({ top: offset, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+  }
+
+  updateScrollProgress();
 </script>
 </body>
 </html>
