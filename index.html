@@ -1471,170 +1471,18 @@ dialog.lightbox::backdrop {
   }
 
   /*
-   * Floating Momentum Wheel-Scroll Engine
-   * Sustained scroll-wheel input increases acceleration smoothly; once wheel input stops,
-   * scrolling decelerates with viscous inertia while preserving native scrollbar, touch, and keyboard input.
+   * Scrolling is fully native: wheel, trackpad, scrollbar, touch, keyboard and the
+   * browser's scroll restoration on reload. This passive listener only updates the
+   * progress bar, the nav state and the searchlight. (CC-VP-56: the old custom wheel
+   * engine cancelled native wheel events and could leave the page stuck after a reload.)
    */
-  let currentY = window.scrollY;
-  let velocity = 0;
-  let rafId = 0;
-  let fallbackTimer = 0;
-  let lastFrame = 0;
-  let lastWheelAt = 0;
-  let lastWheelDir = 0;
-  let wheelStreak = 0;
-  let lastProgramScrollY = window.scrollY;
-  let lastProgramScrollAt = 0;
-
-  function maxScrollY() {
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-
-  function clearScheduledFrame() {
-    if (rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    if (fallbackTimer) {
-      window.clearTimeout(fallbackTimer);
-      fallbackTimer = 0;
-    }
-  }
-
-  function stopMomentum() {
-    clearScheduledFrame();
-    velocity = 0;
-    lastFrame = 0;
-    wheelStreak = 0;
-    root.style.setProperty("--scroll-v", "0");
-  }
-
-  function scheduleNextFrame() {
-    clearScheduledFrame();
-    const run = (ts) => {
-      clearScheduledFrame();
-      stepMomentum(typeof ts === "number" ? ts : performance.now());
-    };
-    rafId = window.requestAnimationFrame(run);
-    fallbackTimer = window.setTimeout(() => run(performance.now()), 50);
-  }
-
-  function normalizeWheelDelta(e) {
-    let dy = e.deltaY;
-    if (e.deltaMode === 1) dy *= 34;
-    else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
-    return dy;
-  }
-
-  function stepMomentum(now) {
-    if (!lastFrame) lastFrame = now;
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
-    lastFrame = now;
-
-    const maxY = maxScrollY();
-    currentY += velocity * dt;
-
-    if (currentY < 0) {
-      currentY = 0;
-      velocity = 0;
-    } else if (currentY > maxY) {
-      currentY = maxY;
-      velocity = 0;
-    }
-
-    lastProgramScrollY = currentY;
-    lastProgramScrollAt = now;
-    window.scrollTo(0, currentY);
-
-    const inputIdleMs = now - lastWheelAt;
-    const damping = inputIdleMs < 150 ? 3.2 : 5.2;
-    velocity *= Math.exp(-damping * dt);
-
-    const normV = Math.max(-1, Math.min(1, velocity / 1800));
-    root.style.setProperty("--scroll-v", normV.toFixed(4));
-    updateScrollProgress();
-    refreshSearchlight();
-
-    if (Math.abs(velocity) > 8) {
-      scheduleNextFrame();
-    } else {
-      stopMomentum();
-    }
-  }
-
-  function startMomentumLoop() {
-    if (!rafId && !fallbackTimer) {
-      lastFrame = 0;
-      scheduleNextFrame();
-    }
-  }
-
-  function hasScrollableAncestor(el, dy) {
-    let node = el instanceof Element ? el : null;
-    while (node && node !== document.body && node !== document.documentElement) {
-      const style = window.getComputedStyle(node);
-      const oy = style.overflowY;
-      if ((oy === "auto" || oy === "scroll") && node.scrollHeight > node.clientHeight + 1) {
-        const atTop = node.scrollTop <= 0;
-        const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
-        if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return true;
-      }
-      node = node.parentElement;
-    }
-    return false;
-  }
-
-  window.addEventListener("wheel", (e) => {
-    if (reducedMotion.matches || e.ctrlKey || e.metaKey) return;
-    if (lightbox && lightbox.open) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const rawDy = normalizeWheelDelta(e);
-    if (!rawDy) return;
-    if (hasScrollableAncestor(e.target, rawDy)) return;
-
-    e.preventDefault();
-
-    const now = performance.now();
-    const dir = Math.sign(rawDy);
-    const sameStreak = dir === lastWheelDir && (now - lastWheelAt) < 240;
-    wheelStreak = sameStreak ? Math.min(wheelStreak + 1, 14) : 1;
-    lastWheelDir = dir;
-    lastWheelAt = now;
-
-    const accel = 1 + Math.min(1.5, (wheelStreak - 1) * 0.16);
-    const impulse = Math.max(-240, Math.min(240, rawDy)) * 4.8 * accel;
-
-    if (!rafId && !fallbackTimer) currentY = window.scrollY;
-    if (Math.sign(velocity) !== 0 && Math.sign(velocity) !== dir) {
-      velocity *= 0.25;
-    }
-    velocity = Math.max(-4400, Math.min(4400, velocity + impulse));
-    startMomentumLoop();
-  }, { passive: false });
-
   window.addEventListener("scroll", () => {
-    const now = performance.now();
-    scrollingUntil = now + 140;
+    scrollingUntil = performance.now() + 140;
     window.clearTimeout(shadowSettle);
     shadowSettle = window.setTimeout(refreshSearchlight, 160);
-    const isOwnScroll = (now - lastProgramScrollAt) < 120 && Math.abs(window.scrollY - lastProgramScrollY) <= 4;
-    if (!isOwnScroll) {
-      currentY = window.scrollY;
-      if (rafId || fallbackTimer) stopMomentum();
-      updateScrollProgress();
-    }
+    updateScrollProgress();
     refreshSearchlight();
   }, { passive: true });
-
-  window.addEventListener("touchstart", () => {
-    if (rafId || fallbackTimer) stopMomentum();
-  }, { passive: true });
-
-  window.addEventListener("keydown", (e) => {
-    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
-      if (rafId || fallbackTimer) stopMomentum();
-    }
-  });
 
   for (const el of document.querySelectorAll("[data-jump]")) {
     el.addEventListener("click", (e) => {
@@ -1643,7 +1491,6 @@ dialog.lightbox::backdrop {
       const target = document.querySelector(sel);
       if (!target) return;
       e.preventDefault();
-      stopMomentum();
       const offset = sel === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 76);
       window.scrollTo({ top: offset, behavior: reducedMotion.matches ? "auto" : "smooth" });
     });
