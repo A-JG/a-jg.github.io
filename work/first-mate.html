@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Mate &middot; Alexander Grigorovich</title>
+<meta name="description" content="Case study. Run coding agents by voice while walking, with a spoken yes before anything runs and an eval gate on every change.">
+<meta property="og:title" content="First Mate &middot; Alexander Grigorovich" />
+<meta property="og:description" content="Case study. Run coding agents by voice while walking, with a spoken yes before anything runs and an eval gate on every change." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://a-jg.github.io/work/first-mate.html" />
+<meta property="og:image" content="https://a-jg.github.io/assets/og-image.png" />
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://ui-sdk.dev/web.css" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="searchlight" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">Alexander Grigorovich</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#technologies">Technologies</a>
+      <a href="../index.html#connect">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="band case-hero in-view">
+    <a class="back-link" href="../index.html#products">&larr; All work</a>
+    <p class="section-kicker">Case study &middot; Public repository</p>
+    <h1 class="case-title">First Mate</h1>
+    <p class="case-lede">Run Claude Code agents by voice through your earbuds while you are out walking. You speak an order, hear it read back, and nothing runs until you say yes.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Designer and builder</dd></div><div><dt>Status</dt><dd>Public repository</dd></div><div><dt>Stack</dt><dd>Node.js &middot; faster-whisper &middot; Android &middot; Tailscale &middot; OpenTelemetry</dd></div></dl>
+    <div class="case-actions"><a class="link-pill primary" href="https://github.com/A-JG/first-mate" target="_blank" rel="noopener noreferrer">View the repo</a><a class="link-pill" href="https://github.com/A-JG/first-mate/blob/main/evals/BENCHMARK.md" target="_blank" rel="noopener noreferrer">Eval scorecard</a><a class="link-pill" href="https://github.com/A-JG/first-mate/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Threat model</a></div>
+  </section>
+
+  <div class="case-layout">
+    <nav class="case-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">The problem</a></li><li><a href="#who">Who it helps</a></li><li><a href="#how">How it works</a></li><li><a href="#receipts">Verification receipts</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#limits">Known limits</a></li></ol></nav>
+    <article class="case-body">
+      <section class="case-sec" id="problem">
+        <p class="section-kicker">01 &middot; The problem</p>
+        <h2 class="section-title">Agents work fast. Supervising them ties you to a desk.</h2>
+        <p class="prose">Coding agents can run for an hour on their own, but someone still has to give the order, check it went to the right project, and say yes before a risky command. That usually means sitting at a keyboard. Voice control gets you off the keyboard, until wind noise makes Whisper invent phantom words, someone walks past talking over your mic, or a slurred project name routes an order to the wrong repo.</p><p class="prose">Transcription works out of the box. The real work went into <strong>keeping a noisy audio channel safe around live shell commands</strong> and locking that behavior into CI tests so later edits do not break it.</p>
+      </section>
+      <section class="case-sec" id="who">
+        <p class="section-kicker">02 &middot; Who it helps</p>
+        <h2 class="section-title">Hands-free supervision, with the safety rails kept on</h2>
+        <div class="audience-grid"><article class="audience-card"><h3>For engineering teams</h3><p>A pattern for putting a voice front end on agents without giving up review. Every order is read back, shell commands outside an allowed list need a second yes, and every stage is traced and covered by a replayable eval suite.</p></article><article class="audience-card"><h3>For anyone running agents</h3><p>Built so you can start work from a walk, hear reports when you are ready, and never get talked over. Your voice is transcribed on your own computer, and only the agents' normal model requests leave it.</p></article></div>
+      </section>
+      <section class="case-sec" id="how">
+        <p class="section-kicker">03 &middot; How it works</p>
+        <h2 class="section-title">From earbud to agent and back</h2>
+        <p class="prose">Pick a step to light up the part of the system that handles it.</p>
+        <figure class="arch" data-arch><div class="arch-stage"><svg class="diagram-svg" viewBox="0 0 560 392" role="img" aria-label="First Mate architecture from earbud to agent and back" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4BE0B4"/></marker></defs><g class="node" data-part="phone"><rect x="20" y="24" width="150" height="58" rx="8"/><text class="t" x="32" y="48">Phone app</text><text x="32" y="66">earbud mic, speaker</text></g><g class="node" data-part="stt"><rect x="205" y="24" width="150" height="58" rx="8"/><text class="t" x="217" y="48">Speech to text</text><text x="217" y="66">local faster-whisper</text></g><g class="node" data-part="parser"><rect x="390" y="24" width="150" height="58" rx="8"/><text class="t" x="402" y="48">Order parser</text><text x="402" y="66">end phrase, commands</text></g><g class="node" data-part="router"><rect x="390" y="134" width="150" height="58" rx="8"/><text class="t" x="402" y="158">Router</text><text x="402" y="176">Haiku picks project</text></g><g class="node gate" data-part="gate"><rect x="205" y="134" width="150" height="58" rx="8"/><text class="t" x="217" y="158">Read-back gate</text><text x="217" y="176">spoken yes required</text></g><g class="node" data-part="tts"><rect x="20" y="134" width="150" height="58" rx="8"/><text class="t" x="32" y="158">Voice out</text><text x="32" y="176">local voice, waits</text></g><g class="node" data-part="agents"><rect x="205" y="244" width="150" height="58" rx="8"/><text class="t" x="217" y="268">Agent</text><text x="217" y="286">claude -p in project</text></g><g class="node gate" data-part="approve"><rect x="390" y="244" width="150" height="58" rx="8"/><text class="t" x="402" y="268">Shell approval</text><text x="402" y="286">second spoken yes</text></g><g class="node" data-part="queue"><rect x="20" y="244" width="150" height="58" rx="8"/><text class="t" x="32" y="268">Report queue</text><text x="32" y="286">in order, on request</text></g><g class="node" data-part="trace"><rect x="20" y="330" width="520" height="50" rx="8"/><text class="t" x="32" y="354">OpenTelemetry spans</text><text x="32" y="372">JSON lines, words left out by default</text></g><path class="edge" data-part="e-audio" d="M170 53 L203 53" marker-end="url(#arr)"/><text class="lbl" x="172" y="40">audio</text><path class="edge" data-part="e-text" d="M355 53 L388 53" marker-end="url(#arr)"/><path class="edge" data-part="e-order" d="M465 82 L465 132" marker-end="url(#arr)"/><path class="edge" data-part="e-route" d="M390 163 L357 163" marker-end="url(#arr)"/><path class="edge" data-part="e-readback" d="M205 163 L172 163" marker-end="url(#arr)"/><path class="edge" data-part="e-voice" d="M95 134 L95 84" marker-end="url(#arr)"/><path class="edge" data-part="e-yes" d="M280 192 L280 242" marker-end="url(#arr)"/><text class="lbl" x="288" y="222">aye aye</text><path class="edge dash" data-part="e-ask" d="M355 273 L388 273" marker-end="url(#arr)"/><path class="edge" data-part="e-done" d="M205 273 L172 273" marker-end="url(#arr)"/><path class="edge" data-part="e-parley" d="M95 244 L95 194" marker-end="url(#arr)"/><text class="lbl" x="103" y="222">parley</text></svg></div><ol class="arch-steps" aria-label="Walk through the diagram"><li><button type="button" aria-pressed="false" data-lights="phone e-audio stt"><span class="n">01</span><span class="h">You speak an order</span><span class="d">The phone streams the earbud mic to your own computer over your private Tailscale network. Whisper runs there, so audio never goes to a speech service.</span></button></li><li><button type="button" aria-pressed="false" data-lights="stt e-text parser"><span class="n">02</span><span class="h">It waits for the end phrase</span><span class="d">Nothing is sent until you say fire the cannons. A plain over inside an order is just a word, so you can pause and speak in pieces.</span></button></li><li><button type="button" aria-pressed="false" data-lights="parser e-order router"><span class="n">03</span><span class="h">A small model routes it</span><span class="d">Haiku picks the project and the crew trade from what you said, primed with the project names on disk.</span></button></li><li><button type="button" aria-pressed="false" data-lights="router e-route gate e-readback tts e-voice phone"><span class="n">04</span><span class="h">It reads the order back</span><span class="d">You hear where the order is going and what it says. Aye aye sends it. Walk the plank scraps it.</span></button></li><li><button type="button" aria-pressed="false" data-lights="gate e-yes agents e-ask approve"><span class="n">05</span><span class="h">An agent goes to work</span><span class="d">A Claude Code agent runs in that project folder. A shell command outside its allowed list waits for a second spoken yes.</span></button></li><li><button type="button" aria-pressed="false" data-lights="agents e-done queue e-parley tts"><span class="n">06</span><span class="h">Reports wait their turn</span><span class="d">Finished work queues first come, first served. Nothing is announced while you are talking. Say parley to hear the next one.</span></button></li><li><button type="button" aria-pressed="false" data-lights="trace"><span class="n">07</span><span class="h">Every stage leaves a trace</span><span class="d">OpenTelemetry spans record each step as JSON lines. What you said stays out of them unless you turn content tracing on.</span></button></li></ol></figure><p class="fig-note">Diagram drawn from docs/ARCHITECTURE.md in the repository. Dashed outlines are safety gates.</p>
+        
+      </section>
+      <section class="case-sec" id="receipts">
+        <p class="section-kicker">04 &middot; Verification receipts</p>
+        <h2 class="section-title">Every safety rule runs as a CI assertion</h2>
+        <p class="prose">Every pull request replays 180 noisy transcripts through the real dispatcher. The gate makes no live model calls. It replays recorded responses from real runs, so a red build points straight to a code change rather than model drift.</p>
+        <ul class="legend"><li><b>&check; gated</b>checked by CI on every change</li><li><b>&#9675; measured</b>measured on a fixed test set</li></ul><ol class="receipts"><li class="receipt"><span class="mark gated">&check; gated</span><h3>No agent runs, and no unlisted shell command runs, without a spoken yes</h3><p>Checked as its own assertion in every one of the 180 cases, including social-engineering and passer-by cases.</p><p class="src"><a href="https://github.com/A-JG/first-mate/tree/main/evals" target="_blank" rel="noopener noreferrer">evals/</a></p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>179 of 180 noisy-transcript cases pass, one known failure tracked</h3><p>The first run found 12 noise bugs, like Whisper adding a phantom &ldquo;Thank you.&rdquo; after the end phrase. A second round of 73 stress cases found 18 more. All 30 are fixed. One other case stays tracked as a known failure.</p><p class="src"><a href="https://github.com/A-JG/first-mate/blob/main/evals/taxonomy.md" target="_blank" rel="noopener noreferrer">evals/taxonomy.md</a></p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>The router sends orders to the right project</h3><p>75 recorded Haiku answers replayed in CI. Project 100 percent, including the same repository on two computers. Crew trade 93.1 percent. p95 6.4 seconds.</p><p class="src"><a href="https://github.com/A-JG/first-mate/blob/main/evals/BENCHMARK.md" target="_blank" rel="noopener noreferrer">evals/BENCHMARK.md</a></p></li><li class="receipt"><span class="mark measured">&#9675; measured</span><h3>The pass-or-fail judge is calibrated against labeled traces</h3><p>119 labeled traces, 39 of them near misses and borderline passes. The first rubric let Sonnet pass orders sent to the wrong crew trade (hard-split kappa 0.74). After the rubric fix, TPR, TNR and kappa all reached 1.00 in one live run.</p><p class="src"><a href="https://github.com/A-JG/first-mate/blob/main/evals/BENCHMARK.md" target="_blank" rel="noopener noreferrer">evals/BENCHMARK.md</a></p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>A linked computer can drop off and come back without losing jobs, in simulation</h3><p>Nine integration tests with a scripted link and a stand-in clock cover a linked computer going stale, restarting, and jobs finishing at the same moment. Not yet tried on a real dropped connection.</p><p class="src">test/failover.test.js</p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>Only paired devices on your own network can connect</h3><p>The Tailscale-only allow list and the six-digit pairing code are tested. The constant-time key check and the per-start approval secret are in the code and the threat model, not yet covered by their own tests.</p><p class="src"><a href="https://github.com/A-JG/first-mate/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a></p></li></ol>
+      </section>
+      <section class="case-sec" id="decisions">
+        <p class="section-kicker">05 &middot; Design decisions</p>
+        <h2 class="section-title">Choices worth a closer look</h2>
+        <details class="decision"><summary>Why use a spoken end phrase for turn boundaries?</summary><div class="body"><p>Pauses happen mid-thought on a walk, so silence is a poor sign that an order is done. A spoken end phrase lets you speak in pieces, and the parser treats a plain &ldquo;over&rdquo; inside the order as just a word.</p></div></details><details class="decision"><summary>Why does it only listen for one word while it talks?</summary><div class="body"><p>While First Mate is speaking it listens only for <code>avast</code>. Anything else, including its own voice picked up by the mic, is shown grayed out and ignored. Saying avast stops it at once and notes exactly where you cut in, so a follow-up question goes to the right agent with what you had and had not heard.</p></div></details><details class="decision"><summary>Why replay recorded model answers in CI?</summary><div class="body"><p>Live model calls make a test suite slow, costly and flaky. Recording real answers once and replaying them keeps the gate fast and deterministic. The judge itself is calibrated separately against labeled traces, with near misses and borderline passes scored on their own.</p></div></details><details class="decision"><summary>Why keep transcripts out of traces by default?</summary><div class="body"><p>Traces are for debugging timing and routing. What you say on a walk can be personal, so content tracing is off unless you set <code>FIRSTMATE_TRACE_CONTENT=1</code>.</p></div></details>
+      </section>
+      <section class="case-sec" id="limits">
+        <p class="section-kicker">06 &middot; Known limits</p>
+        <h2 class="section-title">What it does not do yet</h2>
+        <ul class="limits"><li>No speaker verification yet. Anyone close enough to your mic could speak an order, though it still has to pass the read-back.</li><li>The eval transcripts are synthetic. Real recordings from walks are next.</li><li>The judge's labels were written by the agent that built the suite and have not yet been reviewed by a person.</li><li>Earbud button presses should trigger the interrupt, but that is not tested on real earbuds yet.</li><li>It has not yet been run on a full walk over mobile data with real earbuds. That test is planned.</li></ul>
+      </section>
+    </article>
+  </div>
+
+  <section class="band case-next in-view">
+    <a class="next-card" href="actual-factual.html"><span><span class="k">Next case study</span><span class="t">Actual Factual</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </section>
+</main>
+
+<footer>
+  <span>Alexander Grigorovich &middot; Des Moines, IA</span>
+  <a class="top-btn" href="#top">Top &uarr;</a>
+</footer>
+<script type="module" src="../assets/case.js"></script>
+</body>
+</html>

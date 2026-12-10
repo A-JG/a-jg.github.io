@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/tour.css">
 <style>
 @layer ui-sdk;
 
@@ -804,6 +805,10 @@ dialog.lightbox::backdrop {
   .product-card { padding: 20px 18px; }
 }
 
+.product-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.ops-note .product-link,
+.section-sub .product-link { display: block; width: fit-content; margin-top: 8px; }
+
 @media (prefers-reduced-motion: reduce) {
   .ambient,
   .band,
@@ -812,6 +817,46 @@ dialog.lightbox::backdrop {
     transition: none !important;
     opacity: 1 !important;
   }
+}
+/* Card light, composited (scroll performance): the glow is a fixed gradient that moves with
+   transform and fades with opacity, so the searchlight never repaints a card while scrolling.
+   Same look as the old background-image gradients (460px on product cards, 360px elsewhere). */
+.product-card,
+.tech-card,
+.connect-card {
+  background-image: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.product-card::before,
+.tech-card::before,
+.connect-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 490px;
+  height: 490px;
+  margin: -245px 0 0 -245px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(360px circle at center, rgba(75, 224, 180, 0.2), transparent 68%);
+  opacity: var(--card-spot-a, 0);
+  transform: translate3d(var(--card-spot-x, -999px), var(--card-spot-y, -999px), 0);
+  display: none;
+}
+.product-card[data-lit="1"]::before,
+.tech-card[data-lit="1"]::before,
+.connect-card[data-lit="1"]::before {
+  display: block;
+  will-change: transform, opacity;
+}
+.product-card::before {
+  width: 630px;
+  height: 630px;
+  margin: -315px 0 0 -315px;
+  background: radial-gradient(460px circle at center, rgba(75, 224, 180, 0.18), transparent 68%);
 }
 </style>
 </head>
@@ -878,10 +923,11 @@ dialog.lightbox::backdrop {
               <span class="status-tag">Pre-Sales</span>
             </div>
             <p class="thesis">Field crews should never lose work in dead zones or carry the business in their heads.</p>
-            <p class="mechanism">Offline-first SQLite outbox sync proved with Quint and fast-check, multi-tenant Postgres RLS across 109 tables and 6,104 matrix cells, and grounded HITL document intake feeding jobs and billing.</p>
+            <p class="mechanism">Offline-first SQLite outbox sync checked with Quint and fast-check, multi-tenant Postgres RLS across 109 tables and 6,104 matrix cells, and grounded HITL document intake for jobs and billing.</p>
           </div>
           <div class="product-foot">
             <span class="stack-line">TypeScript &middot; React Native &middot; Postgres RLS &middot; Quint</span>
+            <a class="product-link" href="work/actual-factual.html">Read the case study &rarr;</a>
           </div>
         </div>
 
@@ -984,14 +1030,17 @@ dialog.lightbox::backdrop {
           <div>
             <div class="product-head">
               <h3>First Mate</h3>
-              <span class="status-tag">Open Source</span>
+              <span class="status-tag">Public Repo</span>
             </div>
             <p class="thesis">Coding agents should work hands-free without trading away safety gates or test discipline.</p>
             <p class="mechanism">Voice interface over Tailscale running local Whisper transcription, spoken confirmation before risky actions, OpenTelemetry tracing, and a 180-case CI eval harness.</p>
           </div>
           <div class="product-foot">
-            <span class="stack-line">Python &middot; Whisper &middot; Tailscale &middot; OTel</span>
-            <a class="product-link" href="https://github.com/A-JG/first-mate" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+            <span class="stack-line">Node.js &middot; Whisper &middot; Tailscale &middot; OTel</span>
+            <span class="product-links">
+              <a class="product-link" href="work/first-mate.html">Read the case study &rarr;</a>
+              <a class="product-link" href="https://github.com/A-JG/first-mate" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+            </span>
           </div>
         </div>
 
@@ -1065,7 +1114,7 @@ dialog.lightbox::backdrop {
               <h3>Mokosh</h3>
               <span class="status-tag">Self-Hosted</span>
             </div>
-            <p class="thesis">Multi-agent teams should route across spare hardware under hard boundaries instead of fragile glue.</p>
+            <p class="thesis">Runs agent jobs across spare Linux boxes under fixed file and queue boundaries.</p>
             <p class="mechanism">Zero-dependency Linux orchestration hub over Tailscale and Syncthing with read-only sandbox extraction, deterministic grounding appliers, and a Quint-verified capture and lease queue.</p>
           </div>
           <div class="product-foot">
@@ -1142,15 +1191,15 @@ dialog.lightbox::backdrop {
         </div>
       </article>
 
-      <!-- SHMEDLY -->
+      <!-- SHMEDLEY -->
       <article class="product-card reveal" style="--d:240ms" data-product-card>
         <div class="product-info">
           <div>
             <div class="product-head">
-              <h3>SHMEDLY</h3>
+              <h3>SHMEDLEY</h3>
               <span class="status-tag">Pre-Launch MVP</span>
             </div>
-            <p class="thesis">Hiring breaks when keyword-filtered resumes hide builders who can actually do the work.</p>
+            <p class="thesis">Keyword filters screen out people who can do the work before anyone watches them build.</p>
             <p class="mechanism">Short-video mock-task matching backed by private-until-shared Vault guardrails, fail-closed identity reveal caps, and live Postgres 18 row-level security end-to-end verification.</p>
           </div>
           <div class="product-foot">
@@ -1159,13 +1208,13 @@ dialog.lightbox::backdrop {
         </div>
 
         <div class="product-visual">
-          <div class="visual-tabs" role="tablist" aria-label="SHMEDLY views">
+          <div class="visual-tabs" role="tablist" aria-label="SHMEDLEY views">
             <button class="vtab" type="button" role="tab" aria-selected="true" data-pane="sh-diagram">Privacy &amp; Match Map</button>
             <button class="vtab" type="button" role="tab" aria-selected="false" data-pane="sh-demo">Partner Demo UI</button>
           </div>
           <div class="visual-stage">
             <div class="visual-pane active" id="sh-diagram" role="tabpanel">
-              <svg class="diagram-svg" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SHMEDLY mock-task submission, privacy vault guardrail, and reveal-cap state flow">
+              <svg class="diagram-svg" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SHMEDLEY mock-task submission, privacy vault guardrail, and reveal-cap state flow">
                 <defs>
                   <marker id="arr-sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M0 1.5 L8 5 L0 8.5 z" fill="#4BE0B4"/>
@@ -1215,8 +1264,8 @@ dialog.lightbox::backdrop {
               </svg>
             </div>
             <div class="visual-pane" id="sh-demo" role="tabpanel">
-              <button class="shot-btn" type="button" data-zoom-src="assets/screens/shmedly-demo.png" data-zoom-cap="SHMEDLY interactive partner demo on invented sample data (Candidate Maya / Alias COBALT-FOX)">
-                <img class="shot-img" src="assets/screens/shmedly-demo.png" alt="SHMEDLY partner demo showing candidate home, Vault guardrail, and guided live rules on synthetic data">
+              <button class="shot-btn" type="button" data-zoom-src="assets/screens/shmedly-demo.png" data-zoom-cap="SHMEDLEY interactive partner demo on invented sample data (Candidate Maya / Alias COBALT-FOX)">
+                <img class="shot-img" src="assets/screens/shmedly-demo.png" alt="SHMEDLEY partner demo showing candidate home, Vault guardrail, and guided live rules on synthetic data">
               </button>
               <p class="shot-caption">Interactive partner demo on invented sample data (Candidate Maya / COBALT-FOX)</p>
             </div>
@@ -1226,7 +1275,7 @@ dialog.lightbox::backdrop {
     </div>
 
     <p class="ops-note reveal" style="--d:260ms">
-      <strong>Prior operational systems</strong> &middot; Applied the same engineering thesis inside commercial construction operations by shipping dual-verifier OCR document routing, hybrid RAG over MCP, and offline field inspection apps adopted daily by non-technical crews.
+      <strong>Prior operational systems</strong> &middot; Applied the same engineering thesis inside commercial construction operations by shipping dual-verifier OCR document routing, hybrid RAG over MCP, and offline field inspection apps.
     </p>
   </section>
 
@@ -1234,7 +1283,8 @@ dialog.lightbox::backdrop {
     <p class="section-kicker reveal" style="--d:0ms">Technologies &amp; Methods</p>
     <h2 class="section-title reveal" style="--d:50ms">How these products are engineered</h2>
     <p class="section-sub reveal" style="--d:90ms">
-      The verification methods, security boundaries, and runtime systems used across Actual Factual, First Mate, Mokosh, and SHMEDLY.
+      The verification methods, security boundaries, and runtime systems used across Actual Factual, First Mate, Mokosh, and SHMEDLEY.
+      <a class="product-link" href="work/spec-driven-verification.html">How agent-built code gets verified &rarr;</a>
     </p>
 
     <div class="tech-grid">
@@ -1244,7 +1294,7 @@ dialog.lightbox::backdrop {
       </article>
       <article class="tech-card reveal" style="--d:145ms">
         <h3 class="tech-name">Multi-Tenant Postgres RLS</h3>
-        <p class="tech-desc">Database-enforced row-level isolation and RBAC proven by exhaustive role-matrix suites.</p>
+        <p class="tech-desc">Database-enforced row-level isolation and RBAC checked across every role and table in CI.</p>
       </article>
       <article class="tech-card reveal" style="--d:180ms">
         <h3 class="tech-name">Dual-Verifier Doc Pipelines</h3>
@@ -1466,7 +1516,7 @@ dialog.lightbox::backdrop {
       stepMomentum(typeof ts === "number" ? ts : performance.now());
     };
     rafId = window.requestAnimationFrame(run);
-    fallbackTimer = window.setTimeout(() => run(performance.now()), 20);
+    fallbackTimer = window.setTimeout(() => run(performance.now()), 50);
   }
 
   function normalizeWheelDelta(e) {
@@ -1564,6 +1614,9 @@ dialog.lightbox::backdrop {
 
   window.addEventListener("scroll", () => {
     const now = performance.now();
+    scrollingUntil = now + 140;
+    window.clearTimeout(shadowSettle);
+    shadowSettle = window.setTimeout(refreshSearchlight, 160);
     const isOwnScroll = (now - lastProgramScrollAt) < 120 && Math.abs(window.scrollY - lastProgramScrollY) <= 4;
     if (!isOwnScroll) {
       currentY = window.scrollY;
@@ -1629,13 +1682,30 @@ dialog.lightbox::backdrop {
     }
   }
 
-  function paintSearchlight(lx, ly) {
-    root.style.setProperty("--spot-x", lx.toFixed(1) + "px");
-    root.style.setProperty("--spot-y", ly.toFixed(1) + "px");
+  // While the page is scrolling, only the cheap composited card glow follows the light; the
+  // blurred text and card shadows (full repaints) wait until scrolling settles.
+  let scrollingUntil = 0;
+  let shadowSettle = 0;
 
+  let paintedX = NaN;
+  let paintedY = NaN;
+
+  function paintSearchlight(lx, ly) {
     const vh = window.innerHeight;
-    for (const el of litTargets) {
-      const rect = el.getBoundingClientRect();
+    const cheap = performance.now() < scrollingUntil;
+    // Read every rect first, then write: interleaving reads and style writes forced a
+    // style recalculation per element on every scroll frame.
+    const targetRects = cheap ? [] : litTargets.map((el) => el.getBoundingClientRect());
+    const cardRects = litCards.map((card) => card.getBoundingClientRect());
+    if (lx !== paintedX || ly !== paintedY) {
+      paintedX = lx;
+      paintedY = ly;
+      root.style.setProperty("--spot-x", lx.toFixed(1) + "px");
+      root.style.setProperty("--spot-y", ly.toFixed(1) + "px");
+    }
+    for (let i = 0; i < targetRects.length; i++) {
+      const el = litTargets[i];
+      const rect = targetRects[i];
       if (rect.bottom < -160 || rect.top > vh + 160) {
         if (el.dataset.lit === "1") {
           el.style.textShadow = "";
@@ -1675,8 +1745,9 @@ dialog.lightbox::backdrop {
       el.dataset.lit = "1";
     }
 
-    for (const card of litCards) {
-      const rect = card.getBoundingClientRect();
+    for (let i = 0; i < litCards.length; i++) {
+      const card = litCards[i];
+      const rect = cardRects[i];
       if (rect.bottom < -220 || rect.top > vh + 220) {
         if (card.dataset.lit === "1") {
           card.style.boxShadow = "";
@@ -1712,6 +1783,8 @@ dialog.lightbox::backdrop {
       card.style.setProperty("--card-spot-x", (lx - rect.left).toFixed(1) + "px");
       card.style.setProperty("--card-spot-y", (ly - rect.top).toFixed(1) + "px");
       card.style.setProperty("--card-spot-a", strength.toFixed(3));
+      card.dataset.lit = "1";
+      if (cheap) continue;
       card.style.boxShadow =
         "inset " + (-nx * 1.6).toFixed(1) + "px " + (-ny * 1.6).toFixed(1) + "px 0px rgba(150, 242, 214, " + (0.34 * strength).toFixed(2) + "), " +
         "inset " + (-nx * 9).toFixed(1) + "px " + (-ny * 9).toFixed(1) + "px 22px rgba(75, 224, 180, " + (0.14 * strength).toFixed(2) + "), " +
@@ -1748,7 +1821,7 @@ dialog.lightbox::backdrop {
       stepSearchlight();
     };
     spotRaf = window.requestAnimationFrame(run);
-    spotFallback = window.setTimeout(run, 20);
+    spotFallback = window.setTimeout(run, 50);
   }
 
   function refreshSearchlight() {
@@ -1782,5 +1855,6 @@ dialog.lightbox::backdrop {
   paintSearchlight(spotX, spotY);
   spotDirty = false;
 </script>
+<script type="module" src="assets/tour.js"></script>
 </body>
 </html>

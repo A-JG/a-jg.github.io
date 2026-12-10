@@ -1,0 +1,213 @@
+/* Mini-Alexander: the 8-bit guide, his flashlight beam and his speech bubble. No controls.
+   He and his bubble sit on the page itself (absolute, document coordinates), so scrolling can leave him behind. */
+
+.tour-guide,
+.tour-bubble,
+.tour-beam,
+.tour-wait { display: none; }
+
+.tour-ready .tour-guide,
+.tour-ready .tour-beam { display: block; }
+.tour-ready .tour-bubble.show { display: block; }
+
+/* Escape quiets him for the rest of the visit. */
+.tour-quiet .tour-guide,
+.tour-quiet .tour-bubble,
+.tour-quiet .tour-beam,
+.tour-quiet .tour-wait { display: none !important; }
+
+.tour-guide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 48; /* under the sticky top bar (50) */
+  pointer-events: none;
+  will-change: transform;
+}
+
+.tour-sprite {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* His flashlight: a cone from his hand and a soft pool of light where it lands. */
+.tour-beam {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+  will-change: opacity;
+  /* no mix-blend-mode: blending a full-screen layer repainted the whole page on every scroll frame */
+}
+
+.tour-beam.on { opacity: 1; }
+.tour-beam.on.scrolling { opacity: 0; transition-duration: 120ms; }
+
+.tour-bubble {
+  position: absolute;
+  top: 0;
+  left: 90px;
+  z-index: 48;
+  width: min(340px, calc(100vw - 24px));
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  /* no backdrop-filter: the bubble moves with the page, and a live blur re-rendered every scroll frame */
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  animation: tour-pop 220ms var(--ease);
+}
+
+@keyframes tour-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tour-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.tour-link[hidden] { display: none; }
+
+/* Where his light lands: the same mint glow and lit border the visitor's own searchlight gives a card. */
+.tour-lit {
+  position: relative;
+  isolation: isolate;
+}
+.product-card.tour-lit,
+.tech-card.tour-lit {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.tour-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(460px circle at var(--tour-x, 50%) var(--tour-y, 50%), rgba(75, 224, 180, 0.18), transparent 68%);
+  animation: tour-light-on 360ms var(--ease);
+}
+h1.tour-lit, h2.tour-lit, .section-title.tour-lit { filter: drop-shadow(0 0 16px rgba(75, 224, 180, 0.28)); }
+h1.tour-lit::after, h2.tour-lit::after, .section-title.tour-lit::after { display: none; }
+
+/* His ambient light: the same three gradients as the page's .searchlight, behind the text
+   (main sits at z-index 2), moved with transform so it never repaints the page. */
+.tour-ambient {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 1440px;
+  margin: -720px 0 0 -720px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(190px circle at center, var(--spot-lift), transparent 72%),
+    radial-gradient(440px circle at center, var(--spot-core), var(--spot-halo) 46%, transparent 74%),
+    radial-gradient(720px circle at center, rgba(75, 224, 180, 0.08), transparent 72%);
+  transition: opacity 360ms var(--ease), transform 560ms var(--ease);
+  will-change: transform, opacity;
+}
+.tour-ready .tour-ambient { display: block; }
+.tour-ambient.on { opacity: 1; }
+.tour-ambient.on.scrolling { opacity: 0; transition-duration: 120ms; }
+.tour-quiet .tour-ambient { display: none !important; }
+@keyframes tour-light-on { from { opacity: 0; } to { opacity: 1; } }
+
+/* What he says, for screen readers; always in the page so announcements are not dropped. */
+.tour-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.tour-link { display: inline-block; margin-top: 8px; }
+
+.tour-bubble.is-greet { width: 300px; }
+
+/* Running to catch up: a slight lean and pixel speed lines trailing behind him. */
+.tour-guide.is-running .tour-sprite { transform-origin: 50% 100%; }
+.tour-guide.is-running::before {
+  content: "";
+  position: absolute;
+  left: 28%;
+  width: 44%;
+  height: 34px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 10px);
+  opacity: 0.5;
+}
+.tour-guide.is-running[data-dir="down"]::before {
+  bottom: 100%;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  mask-image: linear-gradient(to top, #000, transparent);
+}
+.tour-guide.is-running[data-dir="up"]::before {
+  /* trails below him but stays inside his box, so it can never lengthen the page */
+  top: 62%;
+  height: 38%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
+/* "Wait for me!" at the edge of the screen he is running in from. */
+.tour-wait {
+  position: fixed;
+  z-index: 67;
+  pointer-events: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.tour-ready .tour-wait.show { display: block; animation: tour-pop 200ms var(--ease); }
+.tour-wait.from-top { top: calc(var(--nav-h, 64px) + 10px); }
+.tour-wait.from-bottom { bottom: 16px; }
+
+@media (max-width: 699px) {
+  .tour-bubble {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 11px 13px;
+  }
+
+  .tour-text { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-beam,
+  .tour-ambient { transition: none; }
+  .tour-bubble,
+  .tour-lit::after,
+  .tour-ready .tour-wait.show { animation: none; }
+}
+
+@media print {
+  .tour-guide, .tour-bubble, .tour-beam, .tour-wait, .tour-ambient { display: none !important; }
+}

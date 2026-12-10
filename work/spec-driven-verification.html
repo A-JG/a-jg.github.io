@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-driven agent verification &middot; Alexander Grigorovich</title>
+<meta name="description" content="Case study. How I check software built with AI agents, using claims ledgers, blind spec tests, cross-model review and deterministic eval harnesses.">
+<meta property="og:title" content="Spec-driven agent verification &middot; Alexander Grigorovich" />
+<meta property="og:description" content="Case study. How I check software built with AI agents, using claims ledgers, blind spec tests, cross-model review and deterministic eval harnesses." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://a-jg.github.io/work/spec-driven-verification.html" />
+<meta property="og:image" content="https://a-jg.github.io/assets/og-image.png" />
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://ui-sdk.dev/web.css" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="searchlight" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">Alexander Grigorovich</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#technologies">Technologies</a>
+      <a href="../index.html#connect">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="band case-hero in-view">
+    <a class="back-link" href="../index.html#products">&larr; All work</a>
+    <p class="section-kicker">Case study &middot; Method</p>
+    <h1 class="case-title">Spec-driven verification for agent-built software</h1>
+    <p class="case-lede">AI agents write much of the code in these projects. This method keeps their claims honest. Behaviors get claim IDs that CI checks for tests, model answers are replayed so tests stay deterministic, and a feature chart says plainly what is built, planned or simulated. For risky changes, tests are written blind to the code and review comes from a different model family.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Designer of the method</dd></div><div><dt>Status</dt><dd>In use; public examples in First Mate</dd></div><div><dt>Stack</dt><dd>CI gates &middot; property tests &middot; Quint &middot; LLM judges</dd></div></dl>
+    <div class="case-actions"><a class="link-pill primary" href="https://github.com/A-JG/first-mate/blob/main/docs/FEATURES.md" target="_blank" rel="noopener noreferrer">Example feature chart</a><a class="link-pill" href="https://github.com/A-JG/first-mate/tree/main/evals" target="_blank" rel="noopener noreferrer">Example eval harness</a></div>
+  </section>
+
+  <div class="case-layout">
+    <nav class="case-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">The problem</a></li><li><a href="#who">Who it helps</a></li><li><a href="#how">How it works</a></li><li><a href="#receipts">Verification receipts</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#limits">Known limits</a></li></ol></nav>
+    <article class="case-body">
+      <section class="case-sec" id="problem">
+        <p class="section-kicker">01 &middot; The problem</p>
+        <h2 class="section-title">Agents are fast, confident, and grade their own homework</h2>
+        <p class="prose">An agent that writes the code and the tests will write tests that pass. An agent that reviews its own work, or work from its own model family, tends to share the same blind spots. Status docs written by the same agent drift toward planned features that have never run in production.</p><p class="prose">Agents already write code fast enough. <strong>Unchecked claims are where projects rot.</strong> Every feature shown as working here needs a passing test written without reading the implementation.</p>
+      </section>
+      <section class="case-sec" id="who">
+        <p class="section-kicker">02 &middot; Who it helps</p>
+        <h2 class="section-title">For teams that want agent speed without agent drift</h2>
+        <div class="audience-grid"><article class="audience-card"><h3>For startup engineering teams</h3><p>A workflow where coding agents move fast while CI checks hold final sign-off on what counts as done. It works with ordinary tools like test runners, property testing and a model checker.</p></article><article class="audience-card"><h3>For operations and delivery leads</h3><p>Clear project status on every commit. Each feature carries a built, planned, or simulated tag, and any shipped claim missing a test breaks the build before a demo ever happens.</p></article></div>
+      </section>
+      <section class="case-sec" id="how">
+        <p class="section-kicker">03 &middot; How it works</p>
+        <h2 class="section-title">A loop where nobody checks their own work</h2>
+        <p class="prose">Pick a step to light up the part of the loop it describes.</p>
+        <figure class="arch" data-arch><div class="arch-stage"><svg class="diagram-svg" viewBox="0 0 560 316" role="img" aria-label="Spec-driven multi-agent build loop" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4BE0B4"/></marker></defs><g class="node" data-part="ledger"><rect x="20" y="24" width="150" height="58" rx="8"/><text class="t" x="32" y="48">Claims ledger</text><text x="32" y="66">one ID per behavior</text></g><g class="node gate" data-part="spec"><rect x="205" y="24" width="150" height="58" rx="8"/><text class="t" x="217" y="48">Blind spec tests</text><text x="217" y="66">from the claim only</text></g><g class="node" data-part="impl"><rect x="390" y="24" width="150" height="58" rx="8"/><text class="t" x="402" y="48">Implementation</text><text x="402" y="66">a different agent</text></g><g class="node" data-part="harness"><rect x="390" y="134" width="150" height="58" rx="8"/><text class="t" x="402" y="158">Replay harness</text><text x="402" y="176">recorded answers</text></g><g class="node gate" data-part="ci"><rect x="205" y="134" width="150" height="58" rx="8"/><text class="t" x="217" y="158">CI gate</text><text x="217" y="176">claims need tests</text></g><g class="node gate" data-part="review"><rect x="20" y="134" width="150" height="58" rx="8"/><text class="t" x="32" y="158">Cross-lab review</text><text x="32" y="176">another model family</text></g><g class="node" data-part="chart"><rect x="20" y="244" width="520" height="58" rx="8"/><text class="t" x="32" y="268">Feature chart</text><text x="32" y="286">built, planned, simulated</text></g><path class="edge" data-part="e-1" d="M170 53 L203 53" marker-end="url(#arr)"/><path class="edge" data-part="e-2" d="M355 53 L388 53" marker-end="url(#arr)"/><path class="edge" data-part="e-3" d="M465 82 L465 132" marker-end="url(#arr)"/><path class="edge" data-part="e-4" d="M390 163 L357 163" marker-end="url(#arr)"/><path class="edge" data-part="e-5" d="M205 163 L172 163" marker-end="url(#arr)"/><path class="edge" data-part="e-6" d="M95 192 L95 242" marker-end="url(#arr)"/><text class="lbl" x="103" y="222">merge</text><path class="edge dash" data-part="e-7" d="M280 82 L280 132" marker-end="url(#arr)"/></svg></div><ol class="arch-steps" aria-label="Walk through the diagram"><li><button type="button" aria-pressed="false" data-lights="ledger e-1"><span class="n">01</span><span class="h">Every behavior gets a claim ID</span><span class="d">Before code, each behavior is written as a short claim with an id. The ledger is the spec.</span></button></li><li><button type="button" aria-pressed="false" data-lights="spec e-7"><span class="n">02</span><span class="h">Tests are written from the claim alone</span><span class="d">A model that has not seen the implementation writes acceptance and adversarial tests from the claim alone. For access control, money or state machines it comes from another lab.</span></button></li><li><button type="button" aria-pressed="false" data-lights="impl e-2 e-3 harness"><span class="n">03</span><span class="h">Deterministic harnesses</span><span class="d">Model calls are recorded once and replayed in CI, so a failing test means the code changed. Judges are calibrated against labeled traces, with near misses scored on their own.</span></button></li><li><button type="button" aria-pressed="false" data-lights="ci e-4"><span class="n">04</span><span class="h">CI decides what is done</span><span class="d">The build fails when a shipped claim has no citing test or a test fails. Formal models and property tests run here too.</span></button></li><li><button type="button" aria-pressed="false" data-lights="review e-5"><span class="n">05</span><span class="h">Review from another model family</span><span class="d">Before a merge or a recorded decision, a reviewer from a different model family reads the diff and the spec, never the author&rsquo;s conclusion.</span></button></li><li><button type="button" aria-pressed="false" data-lights="chart e-6"><span class="n">06</span><span class="h">Status stays honest</span><span class="d">A feature chart marks each feature built, planned or simulated, and changes in the same commit as the code.</span></button></li></ol></figure><p class="fig-note">Diagram of the method. A public example of the feature chart and eval harness is in the First Mate repository.</p>
+        
+      </section>
+      <section class="case-sec" id="receipts">
+        <p class="section-kicker">04 &middot; Verification receipts</p>
+        <h2 class="section-title">Where the method caught real problems</h2>
+        <p class="prose">These are public or describable examples from the projects on this site.</p>
+        <ul class="legend"><li><b>&check; gated</b>checked by CI on every change</li></ul><ol class="receipts"><li class="receipt"><span class="mark gated">&check; gated</span><h3>Near misses caught a lenient judge</h3><p>In First Mate, a separate split of 39 near misses and borderline passes showed the LLM judge passing orders sent to the wrong crew trade, with kappa 0.74. The rubric was fixed before the gate was trusted.</p><p class="src"><a href="https://github.com/A-JG/first-mate/blob/main/evals/BENCHMARK.md" target="_blank" rel="noopener noreferrer">first-mate/evals/BENCHMARK.md</a></p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>Stress cases found bugs the first suite missed</h3><p>A second round of 73 adversarial transcripts found 18 more handling bugs, including the three the first round left open.</p><p class="src"><a href="https://github.com/A-JG/first-mate/blob/main/evals/taxonomy.md" target="_blank" rel="noopener noreferrer">first-mate/evals/taxonomy.md</a></p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>Random simulation covers interleavings nobody would write by hand</h3><p>Actual Factual&rsquo;s Quint outbox model is run over 2,000 random traces of 40 steps against 8 safety invariants on every change.</p><p class="src">actual-factual &middot; outbox_sync.qnt &middot; pnpm formal:check in CI</p></li></ol>
+      </section>
+      <section class="case-sec" id="decisions">
+        <p class="section-kicker">05 &middot; Design decisions</p>
+        <h2 class="section-title">Choices worth a closer look</h2>
+        <details class="decision"><summary>Why a reviewer from another model family?</summary><div class="body"><p>Models from the same family share training and tend to share mistakes. A reviewer from another lab is more likely to question what the author took for granted, especially on schema, security and money.</p></div></details><details class="decision"><summary>Why write tests blind to the implementation?</summary><div class="body"><p>Tests written after reading the implementation mirror the author's assumptions and miss the requirement. Writing them from the claim alone turns the spec into the referee.</p></div></details><details class="decision"><summary>Why mark features as simulated?</summary><div class="body"><p>Demos blur the line between working and staged. Marking each feature built, planned or simulated, in the same commit that changes it, keeps the public picture honest and makes gaps easy to find.</p></div></details>
+      </section>
+      <section class="case-sec" id="limits">
+        <p class="section-kicker">06 &middot; Known limits</p>
+        <h2 class="section-title">What it does not do yet</h2>
+        <ul class="limits"><li>The method slows the first version of a feature.</li><li>Blind tests and cross-model review catch a lot, but they do not replace a person reading the labels and the edge cases.</li><li>Some receipts come from private repositories and are described here rather than linked.</li></ul>
+      </section>
+    </article>
+  </div>
+
+  <section class="band case-next in-view">
+    <a class="next-card" href="first-mate.html"><span><span class="k">Next case study</span><span class="t">First Mate</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </section>
+</main>
+
+<footer>
+  <span>Alexander Grigorovich &middot; Des Moines, IA</span>
+  <a class="top-btn" href="#top">Top &uarr;</a>
+</footer>
+<script type="module" src="../assets/case.js"></script>
+</body>
+</html>

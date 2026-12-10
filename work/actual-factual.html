@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actual Factual &middot; Alexander Grigorovich</title>
+<meta name="description" content="Case study. Offline-first field software for roofing and restoration crews, with sync and tenant isolation checked in CI before they ship.">
+<meta property="og:title" content="Actual Factual &middot; Alexander Grigorovich" />
+<meta property="og:description" content="Case study. Offline-first field software for roofing and restoration crews, with sync and tenant isolation checked in CI before they ship." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://a-jg.github.io/work/actual-factual.html" />
+<meta property="og:image" content="https://a-jg.github.io/assets/og-image.png" />
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://ui-sdk.dev/web.css" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="searchlight" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">Alexander Grigorovich</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#technologies">Technologies</a>
+      <a href="../index.html#connect">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="band case-hero in-view">
+    <a class="back-link" href="../index.html#products">&larr; All work</a>
+    <p class="section-kicker">Case study &middot; Pre-sales product</p>
+    <h1 class="case-title">Actual Factual</h1>
+    <p class="case-lede">Field software for roofing and restoration contractors. Crews work in dead zones and in gloves, so the app works fully offline, is built not to lose an edit, and keeps every company's data walled off in the database itself.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Co-founder and engineer</dd></div><div><dt>Status</dt><dd>Pre-sales, no paying customers yet</dd></div><div><dt>Stack</dt><dd>TypeScript &middot; React Native &middot; Supabase Postgres &middot; SQLite &middot; Cloudflare</dd></div></dl>
+    <div class="case-actions"></div>
+  </section>
+
+  <div class="case-layout">
+    <nav class="case-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">The problem</a></li><li><a href="#who">Who it helps</a></li><li><a href="#how">How it works</a></li><li><a href="#receipts">Verification receipts</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#limits">Known limits</a></li></ol></nav>
+    <article class="case-body">
+      <section class="case-sec" id="problem">
+        <p class="section-kicker">01 &middot; The problem</p>
+        <h2 class="section-title">Job-site photos and office records drift apart</h2>
+        <p class="prose">Roofing crews often work without signal, take photos on personal phones, and fill in paper reports. The owner and production manager carry the state of every job in their heads. Off-the-shelf tools assume a signal, a desk, and someone patient with software.</p><p class="prose">Two failures mattered most. <strong>Losing a crew&rsquo;s work to a dropped connection</strong> destroys trust in a tool on day one. And in software shared by competing companies, <strong>one tenant seeing another&rsquo;s data</strong> ends the business. Both had to be designed out, then checked in CI on every change.</p>
+      </section>
+      <section class="case-sec" id="who">
+        <p class="section-kicker">02 &middot; Who it helps</p>
+        <h2 class="section-title">What changes for crews and office staff</h2>
+        <div class="audience-grid"><article class="audience-card"><h3>For crews in the field</h3><p>Glove-sized touch targets, full offline operation, cached aerial site maps, plain-English errors, and eight languages. Clock-in positions clear themselves a set time after payroll, or 180 days after clock-out if never paid.</p></article><article class="audience-card"><h3>For owners and office staff</h3><p>A console where jobs, photos and reports land without chasing anyone. Export of their data, managed company devices, and an opt-in assistant that only sees their own records.</p></article></div>
+      </section>
+      <section class="case-sec" id="how">
+        <p class="section-kicker">03 &middot; How it works</p>
+        <h2 class="section-title">An outbox on the phone, rules in the database</h2>
+        <p class="prose">Pick a step to light up the part that handles it. Dashed outlines are the checks that run before anything ships.</p>
+        <figure class="arch" data-arch><div class="arch-stage"><svg class="diagram-svg" viewBox="0 0 560 316" role="img" aria-label="Actual Factual architecture from field app through outbox to Postgres row-level security" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4BE0B4"/></marker></defs><g class="node" data-part="field"><rect x="20" y="24" width="150" height="58" rx="8"/><text class="t" x="32" y="48">Field app</text><text x="32" y="66">React Native, offline</text></g><g class="node" data-part="outbox"><rect x="205" y="24" width="150" height="58" rx="8"/><text class="t" x="217" y="48">SQLite outbox</text><text x="217" y="66">every edit, in order</text></g><g class="node" data-part="sync"><rect x="390" y="24" width="150" height="58" rx="8"/><text class="t" x="402" y="48">Sync worker</text><text x="402" y="66">in order, backoff</text></g><g class="node gate" data-part="fastcheck"><rect x="20" y="134" width="150" height="58" rx="8"/><text class="t" x="32" y="158">fast-check</text><text x="32" y="176">real SQLite code</text></g><g class="node gate" data-part="quint"><rect x="205" y="134" width="150" height="58" rx="8"/><text class="t" x="217" y="158">Quint model</text><text x="217" y="176">8 safety invariants</text></g><g class="node" data-part="pg"><rect x="390" y="134" width="150" height="58" rx="8"/><text class="t" x="402" y="158">Postgres</text><text x="402" y="176">Supabase, per tenant</text></g><g class="node" data-part="console"><rect x="20" y="244" width="150" height="58" rx="8"/><text class="t" x="32" y="268">Office console</text><text x="32" y="286">React, same rules</text></g><g class="node" data-part="rls"><rect x="205" y="244" width="150" height="58" rx="8"/><text class="t" x="217" y="268">Row-level security</text><text x="217" y="286">role, tenant, table</text></g><g class="node gate" data-part="matrix"><rect x="390" y="244" width="150" height="58" rx="8"/><text class="t" x="402" y="268">Policy matrix</text><text x="402" y="286">6,104 cells in CI</text></g><path class="edge" data-part="e-save" d="M170 53 L203 53" marker-end="url(#arr)"/><path class="edge" data-part="e-drain" d="M355 53 L388 53" marker-end="url(#arr)"/><text class="lbl" x="357" y="46">signal</text><path class="edge dash" data-part="e-fc" d="M150 134 L230 84" marker-end="url(#arr)"/><path class="edge dash" data-part="e-q" d="M280 134 L280 84" marker-end="url(#arr)"/><path class="edge" data-part="e-up" d="M465 82 L465 132" marker-end="url(#arr)"/><path class="edge" data-part="e-pol" d="M465 192 L465 216 L280 216 L280 242" marker-end="url(#arr)"/><path class="edge" data-part="e-read" d="M205 273 L172 273" marker-end="url(#arr)"/><path class="edge dash" data-part="e-mx" d="M390 273 L357 273" marker-end="url(#arr)"/></svg></div><ol class="arch-steps" aria-label="Walk through the diagram"><li><button type="button" aria-pressed="false" data-lights="field e-save outbox"><span class="n">01</span><span class="h">Work saves on the phone first</span><span class="d">Every edit lands in a local SQLite outbox before anything else, so a dead zone costs nothing.</span></button></li><li><button type="button" aria-pressed="false" data-lights="outbox e-drain sync e-up pg"><span class="n">02</span><span class="h">The outbox drains when signal returns</span><span class="d">Uploads go in order, parents before children, with backoff. If a crew edits a record mid-upload, the newer change re-queues and waits its turn.</span></button></li><li><button type="button" aria-pressed="false" data-lights="quint e-q fastcheck e-fc outbox"><span class="n">03</span><span class="h">The sync logic is checked against a model</span><span class="d">A Quint model of the outbox is checked against 8 safety invariants. fast-check runs 5 properties against the real SQLite code.</span></button></li><li><button type="button" aria-pressed="false" data-lights="pg e-pol rls console e-read"><span class="n">04</span><span class="h">Postgres decides who sees what</span><span class="d">Row-level security enforces role and company in the database. The app and the assistant run under the caller&rsquo;s identity, so neither can see past it.</span></button></li><li><button type="button" aria-pressed="false" data-lights="matrix e-mx rls"><span class="n">05</span><span class="h">Every policy is checked in CI</span><span class="d">A matrix of every role, company, table and operation is evaluated on each change, and must match the live catalog one to one.</span></button></li></ol></figure><p class="fig-note">Diagram drawn from the repository's architecture notes. The repository is private. A walkthrough is available on request.</p>
+        <div class="shots"><figure><img src="../assets/screens/af-console.png" alt="Actual Factual office console on synthetic test data"><figcaption>Office console, synthetic test tenant</figcaption></figure><figure><img class="phone" src="../assets/screens/af-mobile.png" alt="Actual Factual field app with 14 uploads waiting in the offline outbox, synthetic data"><figcaption>Field app with 14 queued uploads, synthetic data</figcaption></figure></div>
+      </section>
+      <section class="case-sec" id="receipts">
+        <p class="section-kicker">04 &middot; Verification receipts</p>
+        <h2 class="section-title">Three layers of checks on the two failures that matter</h2>
+        <p class="prose">Each layer runs in CI. Together they cover the sync logic in the abstract, the sync code as written, and the database rules as deployed.</p>
+        <ul class="legend"><li><b>&check; gated</b>checked by CI on every change</li></ul><ol class="receipts"><li class="receipt"><span class="mark gated">&check; gated</span><h3>Mid-upload edits re-queue without losing the newer change</h3><p>Quint model of outbox sync checked over 2,000 random traces of 40 steps against 8 safety invariants, including no parent-child deadlock and eventual convergence.</p><p class="src">docs/formal/outbox_sync.qnt &middot; pnpm formal:check</p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>The real sync code behaves like the model</h3><p>fast-check runs 5 properties over 1,250 randomized traces on real SQLite. They cover offline edits interleaved with uploads, duplicate enqueues, parent-before-child ordering, backoff bounds and single-flight scheduling.</p><p class="src">pnpm test, run in CI</p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>No company can read or write another company&rsquo;s rows</h3><p>Every combination of six roles, two companies, each tenant table and each operation is evaluated, 6,104 cells in all. The policy catalog must match the matrix one to one.</p><p class="src">rls-policy-matrix.json &middot; pnpm db:verify</p></li><li class="receipt"><span class="mark gated">&check; gated</span><h3>Shipped claims need a test that cites them</h3><p>Each behavior in the ledger carries a claim ID. CI fails when a shipped claim marked for automatic proof has no test citing it, or a test cites a claim that does not exist. Manual checks require a written verification procedure. Design choices are written down as decision records.</p><p class="src">docs/claims &middot; pnpm claims:check</p></li></ol>
+      </section>
+      <section class="case-sec" id="decisions">
+        <p class="section-kicker">05 &middot; Design decisions</p>
+        <h2 class="section-title">Choices worth a closer look</h2>
+        <details class="decision"><summary>Why build a custom SQLite outbox?</summary><div class="body"><p>The failure I cared about was specific. A crew edits a record while its last version is still uploading. Generic sync libraries default to last-write-wins, which wipes out the crew&rsquo;s newer field edit with no warning. Writing an explicit outbox lets the app re-queue mid-upload changes and keeps the state machine compact enough to model-check in Quint.</p></div></details><details class="decision"><summary>Why enforce access rules inside Postgres?</summary><div class="body"><p>App-level checks have to be right in every code path, forever. Row-level security is enforced once, where the data lives, and applies to the console, the field app and the assistant alike. It also makes the rules testable as data, which is what the policy matrix does.</p></div></details><details class="decision"><summary>Why formal methods for a small product?</summary><div class="body"><p>Sync bugs show up as rare interleavings that a person will not think to test. Random simulation of a model explores thousands of them in seconds. The cost was one spec file, and it states the rules more clearly than prose would.</p></div></details>
+      </section>
+      <section class="case-sec" id="limits">
+        <p class="section-kicker">06 &middot; Known limits</p>
+        <h2 class="section-title">What it does not do yet</h2>
+        <ul class="limits"><li>No paying customers and no production deployment yet.</li><li>The checks cover the outbox and the access rules. UI flows rely on standard unit and integration tests outside the Quint model.</li><li>The assistant is off on every plan until the product&rsquo;s operators switch it on for a company.</li></ul>
+      </section>
+    </article>
+  </div>
+
+  <section class="band case-next in-view">
+    <a class="next-card" href="spec-driven-verification.html"><span><span class="k">Next case study</span><span class="t">Spec-driven agent verification</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </section>
+</main>
+
+<footer>
+  <span>Alexander Grigorovich &middot; Des Moines, IA</span>
+  <a class="top-btn" href="#top">Top &uarr;</a>
+</footer>
+<script type="module" src="../assets/case.js"></script>
+</body>
+</html>
